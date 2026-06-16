@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Contador de Água",
+    "slug": "water-tracker",
+    "owner": "felipennunes04",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "watertracker",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.felipennunes04.watertracker",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "br.com.felipennunes04.watertracker",
+      "adaptiveIcon": {
+        "backgroundColor": "#0891B2",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e6b9e2e0-d5e5-4ffe-8310-6a3b128e6203"
+      }
+    }
+  }
+}

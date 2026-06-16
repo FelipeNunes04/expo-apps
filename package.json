@@ -1,0 +1,17 @@
+{
+  "name": "expo-apps",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "tip-calculator",
+    "water-tracker",
+    "password-generator"
+  ],
+  "scripts": {
+    "tip": "npm run start --workspace=tip-calculator",
+    "water": "npm run start --workspace=water-tracker",
+    "password": "npm run start --workspace=password-generator",
+    "lint": "npm run lint --workspaces --if-present",
+    "eas:init": "npm run eas:init --workspaces --if-present"
+  }
+}
