@@ -7,7 +7,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "tsc --noEmit --skipLibCheck",
+    "lint": "tsc --noEmit --skipLibCheck && eslint .",
     "eas:build:ios": "eas build --platform ios --profile production --non-interactive",
     "eas:build:android": "eas build --platform android --profile production --non-interactive",
     "eas:submit:ios": "eas submit --platform ios --profile production --latest --non-interactive",

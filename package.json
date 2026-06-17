@@ -13,5 +13,9 @@
     "password": "npm run start --workspace=password-generator",
     "lint": "npm run lint --workspaces --if-present",
     "eas:init": "npm run eas:init --workspaces --if-present"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.4",
+    "eslint-config-expo": "^56.0.4"
   }
 }
