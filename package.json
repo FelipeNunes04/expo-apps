@@ -12,7 +12,11 @@
     "water": "npm run start --workspace=water-tracker",
     "password": "npm run start --workspace=password-generator",
     "lint": "npm run lint --workspaces --if-present",
-    "eas:init": "npm run eas:init --workspaces --if-present"
+    "eas:init": "npm run eas:init --workspaces --if-present",
+    "deploy": "npm run eas:deploy:ios --workspaces --if-present",
+    "deploy:tip": "npm run eas:deploy:ios --workspace=tip-calculator",
+    "deploy:water": "npm run eas:deploy:ios --workspace=water-tracker",
+    "deploy:password": "npm run eas:deploy:ios --workspace=password-generator"
   },
   "devDependencies": {
     "eslint": "^9.39.4",
