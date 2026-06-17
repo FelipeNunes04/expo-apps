@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
+import * as Crypto from 'expo-crypto';
 import { Button, Card, spacing, themes, typography } from '../shared/src';
 
 const theme = themes.password;
@@ -31,13 +32,14 @@ function buildCharset(options: Options): string {
 }
 
 function generatePassword(length: number, options: Options): string {
+
   const charset = buildCharset(options);
-  if (!charset) return '';
 
-  const array = new Uint32Array(length);
-  crypto.getRandomValues(array);
+  const bytes = Crypto.getRandomBytes(length);
 
-  return Array.from(array, (n) => charset[n % charset.length]).join('');
+  return Array.from(bytes)
+    .map((n) => charset[n % charset.length])
+    .join('');
 }
 
 function strengthLabel(password: string, options: Options): { label: string; color: string } {
