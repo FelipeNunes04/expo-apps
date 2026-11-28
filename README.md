@@ -1,42 +1,29 @@
-# Expo Apps Portfolio
+# Contador de Água
 
-A collection of lightweight mobile applications built with **Expo** and **React Native**.
+App de hidratação feito com **Expo** e **React Native** (TypeScript).
 
-This repository serves as a playground for publishing production-ready apps to the App Store and Google Play while experimenting with different ideas, user experiences, and monetization strategies.
+- App Store: Apple ID 6780695653
+- Bundle id / package: `br.com.felipennunes04.watertracker`
+- Projeto EAS: `felipennunes04/water-tracker`
 
-## Overview
-
-Each application is fully isolated and can be developed, built, and released independently.
-
-### Current Apps
-
-| App | Directory | Description |
-|------|-----------|-------------|
-| Tip Calculator | `tip-calculator/` | Calculate tips and split bills between multiple people |
-| Water Tracker | `water-tracker/` | Track daily water intake and hydration goals |
-| Password Generator | `password-generator/` | Generate secure passwords with customizable rules |
-
-## Tech Stack
-
-- React Native
-- Expo
-- TypeScript
-- Expo Router
-- EAS Build & Submit
-- AsyncStorage
-- Shared component library
-
-## Project Structure
+## Estrutura
 
 ```text
-expo-apps/
-├── tip-calculator/
-├── water-tracker/
-├── password-generator/
-├── shared/
-│   └── src/
-│       ├── components/
-│       ├── theme/
-│       ├── storage/
-│       └── utils/
-└── expo-apps.code-workspace
+App.tsx              tela principal
+src/
+  components/        componentes de tela
+  hooks/             estado (useWaterTracker)
+  types/             tipos
+  ui/                Button, Card, tema
+  utils/             armazenamento
+assets/              ícones e splash
+```
+
+## Comandos
+
+```bash
+npm install
+npm start            # Metro
+npm run lint         # tsc + eslint
+npm run eas:deploy:ios
+```

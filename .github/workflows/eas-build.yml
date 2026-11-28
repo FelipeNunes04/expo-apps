@@ -1,19 +1,8 @@
 name: EAS Build
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
-      app:
-        description: 'App to build'
-        required: true
-        default: 'tip-calculator'
-        type: choice
-        options:
-          - tip-calculator
-          - water-tracker
-          - password-generator
       platform:
         description: 'Platform'
         required: true
@@ -37,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint & typecheck
+        run: npm run lint
+
       - name: Setup EAS
         uses: expo/expo-github-action@v8
         with:
@@ -44,5 +36,4 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
 
       - name: Build
-        working-directory: ${{ github.event.inputs.app || 'tip-calculator' }}
-        run: eas build --platform ${{ github.event.inputs.platform || 'ios' }} --profile production --non-interactive
+        run: eas build --platform ${{ github.event.inputs.platform }} --profile production --non-interactive
