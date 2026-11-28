@@ -1,0 +1,150 @@
+{
+  "common": {
+    "continue": "Continuar",
+    "back": "Voltar",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "done": "Concluir",
+    "notNow": "Agora não",
+    "delete": "Apagar"
+  },
+  "onboarding": {
+    "step": "Passo {{n}} de {{total}}",
+    "weight": {
+      "title": "Quanto você pesa?",
+      "subtitle": "Usamos seu peso só para calcular a meta. Ele fica apenas no seu aparelho.",
+      "unitKg": "kg",
+      "unitLb": "lb",
+      "skip": "Prefiro não informar"
+    },
+    "schedule": {
+      "title": "Qual é a sua rotina?",
+      "subtitle": "Os lembretes só aparecem enquanto você está acordado.",
+      "existingTitle": "Novidade: lembretes no horário certo",
+      "existingSubtitle": "Sua meta e seus registros continuam aqui. Conte quando você acorda e dorme para receber lembretes só nesse período.",
+      "wake": "Acordo às",
+      "sleep": "Durmo às"
+    },
+    "goal": {
+      "title": "Sua meta diária",
+      "fromWeight": "Calculada com 35 ml por kg de peso. Você pode ajustar quando quiser.",
+      "default": "Uma boa meta para começar. Você pode ajustar quando quiser.",
+      "start": "Começar"
+    }
+  },
+  "home": {
+    "greeting": "Contador de Água",
+    "of": "de {{goal}}",
+    "remaining": "Faltam {{amount}}",
+    "reached": "Meta batida! 🎉",
+    "percent": "{{pct}}% da meta",
+    "quickAdd": "Adicionar",
+    "custom": "Outro",
+    "customTitle": "Quanto você bebeu?",
+    "streak_one": "{{count}} dia seguido",
+    "streak_other": "{{count}} dias seguidos",
+    "streakZero": "Bata a meta hoje para começar sua sequência",
+    "streakHint": "Bata a meta todo dia para manter a sequência",
+    "challengeCta": "Desafio 30 dias",
+    "challengeCtaJoined": "Desafio: dia {{day}} de 30",
+    "today_one": "Hoje · {{count}} registro",
+    "today_other": "Hoje · {{count}} registros",
+    "empty": "Nenhum registro ainda. Toque em um copo acima para começar.",
+    "deleteTitle": "Apagar registro?",
+    "deleteMessage": "{{amount}} às {{time}}",
+    "source": {
+      "widget": "widget",
+      "siri": "Siri",
+      "notification_action": "notificação",
+      "legacy": "",
+      "app": ""
+    },
+    "notificationsOffTitle": "Lembretes desligados",
+    "notificationsOffBody": "Ative as notificações nos Ajustes para receber lembretes.",
+    "openSettings": "Abrir Ajustes"
+  },
+  "notificationPrompt": {
+    "title": "Quer que eu te lembre de beber água ao longo do dia?",
+    "body": "Mando um lembrete leve a cada {{interval}}, só entre {{wake}} e {{sleep}}. Quando você bater a meta, eu paro por hoje.",
+    "bullet1": "Registre direto da notificação com “Bebi um copo”",
+    "bullet2": "Sem spam: nada enquanto você dorme",
+    "allow": "Sim, me lembre",
+    "later": "Agora não"
+  },
+  "celebration": {
+    "title": "Meta batida!",
+    "body": "Você bebeu {{amount}} hoje.",
+    "streak_one": "🔥 {{count}} dia seguido",
+    "streak_other": "🔥 {{count}} dias seguidos",
+    "achievement": "Nova conquista: {{days}} dias seguidos!",
+    "cta": "Continuar"
+  },
+  "challenge": {
+    "title": "Desafio 30 dias",
+    "subtitle": "Bata sua meta de água 30 dias seguidos.",
+    "join": "Começar o desafio hoje",
+    "restart": "Recomeçar desafio",
+    "progress": "{{done}} de 30 dias",
+    "failed": "Um dia ficou sem a meta. Recomece quando quiser, sua melhor marca continua salva.",
+    "finished": "Você completou o Desafio 30 dias! 🏆",
+    "achievements": "Conquistas",
+    "achievement": "{{days}} dias",
+    "locked": "Bloqueada",
+    "unlocked": "Conquistada"
+  },
+  "settings": {
+    "title": "Configurações",
+    "goal": "Meta diária",
+    "recalculate": "Recalcular pelo peso",
+    "weight": "Peso",
+    "cup": "Copo padrão",
+    "cupHint": "Usado no widget, na notificação e na Siri.",
+    "schedule": "Horários",
+    "wake": "Acordo às",
+    "sleep": "Durmo às",
+    "reminders": "Lembretes",
+    "remindersEnabled": "Lembrar de beber água",
+    "interval": "Intervalo",
+    "intervalValue": "A cada {{value}}",
+    "notificationsDenied": "As notificações estão desativadas para o app.",
+    "enableInSettings": "Ativar nos Ajustes",
+    "nextReminder": "Próximo lembrete: {{time}}",
+    "noReminder": "Nenhum lembrete agendado para hoje.",
+    "about": "Sobre",
+    "version": "Versão {{version}}"
+  },
+  "duration": {
+    "minutes": "{{n}} min",
+    "hours_one": "{{count}} hora",
+    "hours_other": "{{count}} horas",
+    "hoursMinutes": "{{h}} h {{m}} min"
+  },
+  "native": {
+    "reminderTitles": [
+      "Hora de beber água 💧",
+      "Um gole agora? 💧",
+      "Seu corpo agradece 💙",
+      "Pausa para a água",
+      "Bora hidratar? 🚰",
+      "Lembrete amigo 💧",
+      "Água: a melhor pausa do dia",
+      "Copo cheio, cabeça leve"
+    ],
+    "reminderBodies": [
+      "Um copo agora e você fica mais perto da sua meta.",
+      "Que tal um copo de água? Toque em “Bebi um copo” para registrar.",
+      "Beber água ajuda na concentração e na disposição.",
+      "Pequenos goles ao longo do dia fazem diferença.",
+      "Sua sequência está esperando por você. 🔥",
+      "Hidratação em dia, energia em dia.",
+      "Já bebeu água nas últimas horas?",
+      "Mais um copo e você está mais perto da meta."
+    ],
+    "actionDrink": "Bebi um copo",
+    "widgetOf": "de",
+    "widgetGoalReached": "Meta batida!",
+    "widgetAddCup": "+1 copo",
+    "widgetStreakDays": "dias"
+  }
+}

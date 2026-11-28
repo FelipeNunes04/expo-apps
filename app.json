@@ -11,8 +11,14 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "br.com.felipennunes04.watertracker",
+      "appleTeamId": "UZBGRC8T87",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.br.com.felipennunes04.watertracker"
+        ]
       }
     },
     "android": {
@@ -34,7 +40,9 @@
       }
     },
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-localization",
+      "@bacons/apple-targets"
     ]
   }
 }

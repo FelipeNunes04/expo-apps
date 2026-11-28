@@ -1,0 +1,154 @@
+import { useCallback, useEffect, useState } from "react";
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import type { Settings } from "../../modules/hydration-core";
+import { HydrationCore } from "../../modules/hydration-core";
+import { analytics } from "../analytics";
+import { Chips, Stepper } from "../components/Controls";
+import { clamp, formatAmount, formatCup, fromMinutes, goalFromWeight, MAX_GOAL_ML, MIN_GOAL_ML, toMinutes } from "../domain/hydration";
+import { locale, t } from "../i18n";
+import { formatDateTime, formatInterval } from "../i18n/format";
+import { useHydration } from "../state/HydrationProvider";
+import { Card, radius, spacing, theme, typography } from "../ui";
+
+const CUP_OPTIONS = [150, 200, 250, 300, 350, 400, 500];
+const INTERVAL_OPTIONS = [60, 90, 120, 150, 180, 240];
+
+type Props = { onClose: () => void };
+
+export function SettingsScreen({ onClose }: Props) {
+  const { snapshot, updateSettings, notificationStatus, requestNotifications } = useHydration();
+  const settings = snapshot!.settings;
+  const unit = settings.unit;
+  const [nextReminder, setNextReminder] = useState<number | null | undefined>(undefined);
+
+  const loadNext = useCallback(() => {
+    HydrationCore.getPendingReminders().then((dates) => setNextReminder(dates.find((d) => d > Date.now()) ?? null));
+  }, []);
+  useEffect(loadNext, [loadNext, snapshot]);
+
+  function change<K extends keyof Settings>(key: K, value: Settings[K]) {
+    updateSettings({ [key]: value } as Partial<Settings>);
+    analytics.track("settings_changed", { setting: key, value: typeof value === "number" || typeof value === "boolean" ? value : String(value) });
+  }
+
+  const toggleReminders = async (on: boolean) => {
+    if (on && notificationStatus === "undetermined") await requestNotifications();
+    change("notificationsEnabled", on);
+  };
+
+  return (
+    <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
+      <View style={styles.header}>
+        <Text style={styles.title} accessibilityRole="header">
+          {t("settings.title")}
+        </Text>
+        <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button" style={styles.close}>
+          <Text style={styles.closeText}>{t("common.done")}</Text>
+        </Pressable>
+      </View>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.section}>{t("settings.goal")}</Text>
+        <Card theme={theme}>
+          <Stepper
+            large
+            value={formatAmount(settings.goalMl, unit, locale)}
+            onDecrement={() => change("goalMl", clamp(settings.goalMl - 100, MIN_GOAL_ML, MAX_GOAL_ML))}
+            onIncrement={() => change("goalMl", clamp(settings.goalMl + 100, MIN_GOAL_ML, MAX_GOAL_ML))}
+          />
+          {settings.weightKg ? (
+            <Pressable
+              onPress={() => change("goalMl", goalFromWeight(settings.weightKg!))}
+              style={styles.link}
+              accessibilityRole="button"
+            >
+              <Text style={styles.linkText}>
+                {t("settings.recalculate")} ({formatAmount(goalFromWeight(settings.weightKg), unit, locale)})
+              </Text>
+            </Pressable>
+          ) : null}
+        </Card>
+
+        <Text style={styles.section}>{t("settings.cup")}</Text>
+        <Card theme={theme}>
+          <Chips options={CUP_OPTIONS} value={settings.cupMl} onChange={(v) => change("cupMl", v)} format={(v) => formatCup(v, unit, locale).slice(1)} />
+          <Text style={styles.hint}>{t("settings.cupHint")}</Text>
+        </Card>
+
+        <Text style={styles.section}>{t("settings.schedule")}</Text>
+        <Card theme={theme}>
+          <Stepper
+            label={`☀️  ${t("settings.wake")}`}
+            value={settings.wakeTime}
+            onDecrement={() => change("wakeTime", fromMinutes(toMinutes(settings.wakeTime) - 15))}
+            onIncrement={() => change("wakeTime", fromMinutes(toMinutes(settings.wakeTime) + 15))}
+          />
+          <View style={styles.divider} />
+          <Stepper
+            label={`🌙  ${t("settings.sleep")}`}
+            value={settings.sleepTime}
+            onDecrement={() => change("sleepTime", fromMinutes(toMinutes(settings.sleepTime) - 15))}
+            onIncrement={() => change("sleepTime", fromMinutes(toMinutes(settings.sleepTime) + 15))}
+          />
+        </Card>
+
+        <Text style={styles.section}>{t("settings.reminders")}</Text>
+        <Card theme={theme}>
+          <View style={styles.switchRow}>
+            <Text style={styles.label}>{t("settings.remindersEnabled")}</Text>
+            <Switch
+              value={settings.notificationsEnabled && notificationStatus !== "denied"}
+              onValueChange={toggleReminders}
+              disabled={notificationStatus === "denied"}
+              trackColor={{ true: theme.primary, false: undefined }}
+            />
+          </View>
+          {notificationStatus === "denied" ? (
+            <Pressable onPress={() => Linking.openSettings()} style={styles.denied} accessibilityRole="button">
+              <Text style={styles.deniedText}>{t("settings.notificationsDenied")}</Text>
+              <Text style={styles.linkText}>{t("settings.enableInSettings")} ›</Text>
+            </Pressable>
+          ) : settings.notificationsEnabled ? (
+            <>
+              <Text style={[styles.label, styles.spaced]}>{t("settings.interval")}</Text>
+              <Chips
+                options={__DEV__ ? [1, ...INTERVAL_OPTIONS] : INTERVAL_OPTIONS}
+                value={settings.reminderIntervalMin}
+                onChange={(v) => change("reminderIntervalMin", v)}
+                format={formatInterval}
+              />
+              {nextReminder !== undefined && (
+                <Text style={styles.hint}>
+                  {nextReminder ? t("settings.nextReminder", { time: formatDateTime(nextReminder) }) : t("settings.noReminder")}
+                </Text>
+              )}
+            </>
+          ) : null}
+        </Card>
+
+        <Text style={styles.section}>{t("settings.about")}</Text>
+        <Text style={styles.version}>{t("settings.version", { version: snapshot!.appVersion })}</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: theme.background },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: spacing.lg, paddingBottom: spacing.sm },
+  title: { fontSize: 28, fontWeight: "800", color: theme.text },
+  close: { paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
+  closeText: { color: theme.primary, fontWeight: "700", fontSize: 17 },
+  content: { padding: spacing.lg, paddingTop: 0, paddingBottom: spacing.xl * 2 },
+  section: { ...typography.section, color: theme.textSecondary, marginTop: spacing.lg, marginBottom: spacing.sm },
+  hint: { color: theme.textSecondary, marginTop: spacing.md, fontSize: 13 },
+  label: { color: theme.text, fontSize: 16, fontWeight: "600" },
+  spaced: { marginTop: spacing.md, marginBottom: spacing.sm },
+  divider: { height: 1, backgroundColor: theme.border, marginVertical: spacing.md },
+  switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  link: { alignItems: "center", marginTop: spacing.sm },
+  linkText: { color: theme.primary, fontWeight: "700" },
+  denied: { marginTop: spacing.md, padding: spacing.md, backgroundColor: "#FEF3C7", borderRadius: radius.md },
+  deniedText: { color: "#92400E", marginBottom: spacing.xs },
+  version: { color: theme.muted, fontSize: 13 },
+});

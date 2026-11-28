@@ -1,0 +1,95 @@
+import { useEffect, useState } from "react";
+import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { theme } from "../ui";
+
+type Props = {
+  progress: number;
+  title: string;
+  subtitle: string;
+  caption: string;
+  size?: number;
+};
+
+/** Round "glass" whose water level animates to `progress` (0..1). */
+export function WaterGlass({ progress, title, subtitle, caption, size = 240 }: Props) {
+  const [level] = useState(() => new Animated.Value(progress));
+  const [wave] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    Animated.timing(level, {
+      toValue: Math.min(Math.max(progress, 0), 1),
+      duration: 700,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    }).start();
+  }, [progress, level]);
+
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.timing(wave, { toValue: 1, duration: 3200, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [wave]);
+
+  const height = level.interpolate({ inputRange: [0, 1], outputRange: [0, size] });
+  const translateX = wave.interpolate({ inputRange: [0, 0.5, 1], outputRange: [-size * 0.25, 0, -size * 0.25] });
+  const waveOpacity = level.interpolate({ inputRange: [0, 0.03], outputRange: [0, 1], extrapolate: "clamp" });
+  const filled = progress >= 0.55;
+
+  return (
+    <View
+      style={[styles.glass, { width: size, height: size, borderRadius: size / 2 }]}
+      accessible
+      accessibilityRole="progressbar"
+      accessibilityLabel={`${title}, ${subtitle}, ${caption}`}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(Math.min(progress, 1) * 100) }}
+    >
+      <Animated.View style={[styles.water, { height }]}>
+        <Animated.View
+          style={[
+            styles.wave,
+            {
+              width: size * 1.6,
+              height: size * 0.18,
+              top: -size * 0.07,
+              borderRadius: size,
+              opacity: waveOpacity,
+              transform: [{ translateX }],
+            },
+          ]}
+        />
+      </Animated.View>
+      <View style={styles.labels} pointerEvents="none">
+        <Text style={[styles.title, filled && styles.onWater]} adjustsFontSizeToFit numberOfLines={1}>
+          {title}
+        </Text>
+        <Text style={[styles.subtitle, filled && styles.onWaterSoft]}>{subtitle}</Text>
+        <Text style={[styles.caption, filled && styles.onWaterSoft]}>{caption}</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  glass: {
+    backgroundColor: theme.surface,
+    borderWidth: 6,
+    borderColor: theme.primaryLight,
+    overflow: "hidden",
+    alignSelf: "center",
+    justifyContent: "flex-end",
+    shadowColor: theme.primary,
+    shadowOpacity: 0.18,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
+  },
+  water: { width: "100%", backgroundColor: theme.primary },
+  wave: { position: "absolute", left: 0, backgroundColor: "#22B8D6" },
+  labels: { position: "absolute", top: 0, left: 0, right: 0, bottom: "16%", alignItems: "center", justifyContent: "center", paddingHorizontal: 24 },
+  title: { fontSize: 44, fontWeight: "800", color: theme.primaryDark, fontVariant: ["tabular-nums"] },
+  subtitle: { fontSize: 16, fontWeight: "600", color: theme.textSecondary, marginTop: 2 },
+  caption: { fontSize: 14, fontWeight: "500", color: theme.textSecondary, marginTop: 6 },
+  onWater: { color: "#FFFFFF" },
+  onWaterSoft: { color: "#E0FBFF" },
+});

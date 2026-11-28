@@ -8,26 +8,42 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "tsc --noEmit --skipLibCheck && eslint .",
+    "lint": "tsc --noEmit --skipLibCheck && eslint . && node scripts/check-core-links.mjs",
     "eas:build:ios": "eas build --platform ios --profile production --non-interactive",
     "eas:build:android": "eas build --platform android --profile production --non-interactive",
     "eas:submit:ios": "eas submit --platform ios --profile production --latest --non-interactive",
-    "eas:deploy:ios": "eas build --platform ios --profile production --non-interactive --auto-submit"
+    "eas:deploy:ios": "eas build --platform ios --profile production --non-interactive --auto-submit",
+    "test": "TZ=America/Sao_Paulo jest",
+    "test:core": "sh scripts/test-core.sh"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.0",
     "expo-haptics": "~58.0.8",
+    "expo-localization": "~58.0.5",
     "expo-status-bar": "~58.0.5",
+    "expo-store-review": "~58.0.3",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1"
   },
   "devDependencies": {
+    "@bacons/apple-targets": "^5.0.0",
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
     "eas-cli": "^18.4.0",
     "eslint": "^9.39.4",
     "eslint-config-expo": "~58.0.4",
+    "jest": "^30.5.2",
+    "jest-expo": "^58.0.16",
     "typescript": "~6.0.3"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/ios/",
+      "/android/"
+    ]
   }
 }

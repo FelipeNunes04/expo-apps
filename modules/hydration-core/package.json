@@ -1,0 +1,7 @@
+{
+  "name": "hydration-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native hydration store, reminders and widget bridge for Contador de Água",
+  "main": "index.ts"
+}

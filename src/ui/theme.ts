@@ -10,6 +10,7 @@ export const radius = {
   sm: 8,
   md: 12,
   lg: 16,
+  xl: 24,
   full: 999,
 } as const;
 
@@ -19,10 +20,12 @@ export const typography = {
   body: { fontSize: 15, fontWeight: "400" as const },
   caption: { fontSize: 13, fontWeight: "400" as const },
   large: { fontSize: 36, fontWeight: "700" as const },
+  section: { fontSize: 13, fontWeight: "600" as const, letterSpacing: 0.5, textTransform: "uppercase" as const },
 };
 
 export type AppTheme = {
   primary: string;
+  primaryDark: string;
   primaryLight: string;
   background: string;
   surface: string;
@@ -31,10 +34,14 @@ export type AppTheme = {
   border: string;
   success: string;
   danger: string;
+  streak: string;
+  streakLight: string;
+  muted: string;
 };
 
 export const theme: AppTheme = {
   primary: "#0891B2",
+  primaryDark: "#0E7490",
   primaryLight: "#CFFAFE",
   background: "#F0FDFA",
   surface: "#FFFFFF",
@@ -43,4 +50,7 @@ export const theme: AppTheme = {
   border: "#CCFBF1",
   success: "#059669",
   danger: "#DC2626",
+  streak: "#F97316",
+  streakLight: "#FFEDD5",
+  muted: "#94A3B8",
 };
