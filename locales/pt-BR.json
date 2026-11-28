@@ -151,6 +151,20 @@
     "widgetOf": "de",
     "widgetGoalReached": "Meta batida!",
     "widgetAddCup": "+1 copo",
-    "widgetStreakDays": "dias"
+    "widgetStreakDays": "dias",
+    "siriLogged": "Registrei {{added}}. Hoje você já bebeu {{total}} de {{goal}}.",
+    "siriToday": "Hoje você bebeu {{total}} de {{goal}} ({{pct}}% da meta).",
+    "siriNotReady": "Abra o Contador de Água uma vez para configurar sua meta."
+  },
+  "health": {
+    "title": "Apple Health",
+    "toggle": "Salvar no Apple Health",
+    "hint": "Cada copo registrado aqui também aparece no app Saúde, em Nutrição › Água.",
+    "denied": "O acesso foi negado. Ative em Ajustes › Saúde › Acesso a Dados e Dispositivos › Contador de Água.",
+    "unavailable": "O Apple Health não está disponível neste aparelho.",
+    "suggestionTitle": "Conectar ao Apple Health?",
+    "suggestionBody": "Salve automaticamente cada copo no app Saúde. Você pode desligar quando quiser.",
+    "connect": "Conectar",
+    "later": "Agora não"
   }
 }

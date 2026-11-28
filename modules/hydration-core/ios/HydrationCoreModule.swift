@@ -73,6 +73,7 @@ public class HydrationCoreModule: Module {
         return state
       }) else { return nil }
       HydrationBridge.didChange(state)
+      HydrationBridge.flushHealth()
       return HydrationBridge.json(HydrationBridge.snapshot(state))
     }
 
@@ -123,6 +124,7 @@ public class HydrationCoreModule: Module {
         return state
       }) else { return nil }
       HydrationBridge.didChange(state)
+      HydrationBridge.flushHealth() // entries logged from the widget while the app was closed
       return HydrationBridge.json(HydrationBridge.snapshot(state))
     }
 
@@ -178,6 +180,31 @@ public class HydrationCoreModule: Module {
         case .failure: promise.resolve(0)
         }
       }
+    }
+
+    /// { available, enabled, authorized } for Apple Health.
+    Function("getHealthStatus") { () -> [String: Bool] in
+      [
+        "available": HealthSync.isAvailable,
+        "enabled": HydrationBridge.store.load()?.settings.healthKitEnabled ?? false,
+        "authorized": HealthSync.shared.canWrite,
+      ]
+    }
+
+    /// Asks write permission for dietaryWater. On success enables sync and queues today's entries.
+    AsyncFunction("connectHealth") { () async -> Bool in
+      let granted = await HealthSync.shared.requestAuthorization()
+      if granted {
+        HydrationBridge.store.mutate { state in
+          state.settings.healthKitEnabled = true
+          let today = Hydration.today(state)
+          for e in today.entries where e.hk == nil && !state.pendingHealthSync.contains(e.id) {
+            state.pendingHealthSync.append(e.id)
+          }
+        }
+        await HealthSync.shared.flush()
+      }
+      return granted
     }
 
     Function("reloadWidgets") {

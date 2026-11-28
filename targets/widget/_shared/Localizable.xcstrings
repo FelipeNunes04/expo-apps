@@ -1,0 +1,108 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Log a glass of water": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar um copo de água"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar un vaso de agua"
+          }
+        }
+      }
+    },
+    "How much water did I drink today": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto bebi de água hoje"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánta agua tomé hoy"
+          }
+        }
+      }
+    },
+    "Water today": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Água de hoje"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agua de hoy"
+          }
+        }
+      }
+    },
+    "Amount (ml)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantidade (ml)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantidad (ml)"
+          }
+        }
+      }
+    },
+    "Adds your default glass (or the amount you say) to today's water.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona seu copo padrão (ou a quantidade que você disser) à água de hoje."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega tu vaso habitual (o la cantidad que digas) al agua de hoy."
+          }
+        }
+      }
+    },
+    "Tells how much water you drank today and how far you are from your goal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diz quanto você bebeu hoje e quanto falta para a meta."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dice cuánta agua tomaste hoy y cuánto falta para tu meta."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

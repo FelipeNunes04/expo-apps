@@ -128,15 +128,76 @@ enum HydrationBridge {
     let snapshot: Snapshot
   }
 
+  /// Logs water from any app-process source (JS, notification action, Siri) and runs the side
+  /// effects: reminders, widget, Apple Health. `completion` fires after all of them.
   static func log(ml: Int, source: String, completion: (() -> Void)? = nil) -> LogResultDTO? {
     guard let (result, state) = store.mutate({ state -> (LogResult, AppState) in
       let r = Hydration.log(&state, ml: ml, source: source)
+      if state.settings.healthKitEnabled { state.pendingHealthSync.append(r.entry.id) }
       return (r, state)
     }) else { completion?(); return nil }
     ReminderScheduler.clearDelivered()
-    didChange(state, completion: completion)
+    let group = DispatchGroup()
+    group.enter()
+    didChange(state) { group.leave() }
+    group.enter()
+    Task { await HealthSync.shared.flush(); group.leave() }
+    group.notify(queue: .main) { completion?() }
     return LogResultDTO(entry: result.entry, reachedGoalNow: result.reachedGoalNow, streak: result.streak,
                         unlockedAchievement: result.unlockedAchievement, goalReachedCount: result.goalReachedCount,
                         snapshot: snapshot(state))
+  }
+
+  static func flushHealth() {
+    Task { await HealthSync.shared.flush() }
+  }
+}
+
+/// Summary used by Siri / Shortcuts answers. Texts come from locales/*.json (NativeTexts).
+public struct HydrationSummary {
+  public let addedMl: Int
+  public let totalMl: Int
+  public let goalMl: Int
+  public let unit: String
+  public let texts: NativeTexts
+
+  public var percent: Int { goalMl > 0 ? Int((Double(totalMl) / Double(goalMl) * 100).rounded()) : 0 }
+
+  /// Fills {{added}}, {{total}}, {{goal}}, {{pct}} in a NativeTexts template.
+  public func render(_ template: String) -> String {
+    template
+      .replacingOccurrences(of: "{{added}}", with: HydrationFormat.amount(addedMl, unit: unit))
+      .replacingOccurrences(of: "{{total}}", with: HydrationFormat.amount(totalMl, unit: unit))
+      .replacingOccurrences(of: "{{goal}}", with: HydrationFormat.amount(goalMl, unit: unit))
+      .replacingOccurrences(of: "{{pct}}", with: String(percent))
+  }
+}
+
+/// Public entry points for code outside this pod that runs in the app process (App Intents).
+public enum HydrationActions {
+  /// Logs `ml` (or the default cup). Nil when the app was never opened (store not initialized).
+  public static func log(ml: Int? = nil, source: String) async -> HydrationSummary? {
+    guard let cup = HydrationStore.shared.load()?.settings.cupMl else { return nil }
+    let amount = ml.map { max(1, min($0, 3000)) } ?? cup
+    return await withCheckedContinuation { cont in
+      DispatchQueue.main.async {
+        var dto: HydrationBridge.LogResultDTO?
+        // The completion runs later on the main queue (group.notify), after `dto` is assigned.
+        // When logging fails it runs synchronously with `dto` still nil: the check below resumes.
+        dto = HydrationBridge.log(ml: amount, source: source) {
+          guard let dto else { return }
+          let s = dto.snapshot
+          cont.resume(returning: HydrationSummary(addedMl: amount, totalMl: s.today.totalMl, goalMl: s.today.goalMl,
+                                                  unit: s.settings.unit, texts: HydrationStore.shared.load()?.texts ?? NativeTexts()))
+        }
+        if dto == nil { cont.resume(returning: nil) }
+      }
+    }
+  }
+
+  public static func today() -> HydrationSummary? {
+    guard let state = HydrationStore.shared.load() else { return nil }
+    let day = Hydration.today(state)
+    return HydrationSummary(addedMl: 0, totalMl: day.totalMl, goalMl: day.goalMl, unit: state.settings.unit, texts: state.texts)
   }
 }

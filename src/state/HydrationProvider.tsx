@@ -34,6 +34,8 @@ type HydrationContext = {
   updateOnboarding: (patch: Partial<Onboarding>) => void;
   updateProgress: (patch: Partial<Progress>) => void;
   requestNotifications: () => Promise<boolean>;
+  /** Optional Apple Health connection (write-only). Never required to use the app. */
+  connectHealth: () => Promise<boolean>;
   refreshNotificationStatus: () => Promise<NotificationStatus>;
   dismissCelebration: () => void;
   dismissNotificationPrompt: () => void;
@@ -50,6 +52,9 @@ function nativeTexts() {
     widgetGoalReached: t("native.widgetGoalReached"),
     widgetAddCup: t("native.widgetAddCup"),
     widgetStreakDays: t("native.widgetStreakDays"),
+    siriLogged: t("native.siriLogged"),
+    siriToday: t("native.siriToday"),
+    siriNotReady: t("native.siriNotReady"),
     locale: language,
   };
 }
@@ -227,6 +232,14 @@ export function HydrationProvider({ children }: { children: ReactNode }) {
         if (s) setSnapshot(s);
       },
       requestNotifications,
+      connectHealth: async () => {
+        const granted = await HydrationCore.connectHealth();
+        analytics.track("healthkit_permission_result", { granted });
+        analytics.setUserProperty("healthkit_enabled", String(granted));
+        const s = HydrationCore.getSnapshot();
+        if (s) setSnapshot(s);
+        return granted;
+      },
       refreshNotificationStatus,
       dismissCelebration,
       dismissNotificationPrompt: () => setShowNotificationPrompt(false),

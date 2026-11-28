@@ -1,0 +1,4 @@
+{
+  "NSHealthUpdateUsageDescription": "Water Tracker saves each glass you log to Apple Health (Water) so your intake shows up alongside your other health data.",
+  "NSHealthShareUsageDescription": "Water Tracker only writes water to Apple Health. It does not read your health data."
+}

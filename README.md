@@ -26,6 +26,8 @@ modules/hydration-core/         módulo Expo local (Swift)
   ios-tests/                    testes do núcleo (npm run test:core)
 targets/widget/                 widget iOS 17+ (WidgetKit + AppIntents) via @bacons/apple-targets
   Core/                         1 symlink por arquivo de modules/hydration-core/ios/Core
+  _shared/                      linkado também no TARGET DO APP: Siri/Atalhos (WaterIntents.swift),
+                                frases localizadas (*.lproj/AppShortcuts.strings) e Localizable.xcstrings
 ```
 
 ### Dados
@@ -52,6 +54,21 @@ enviados quando o app abre (`HydrationCore.drainEvents`).
   um symlink por arquivo. Ao criar/renomear um arquivo em `modules/hydration-core/ios/Core`, rode
   `node scripts/check-core-links.mjs --fix` e depois `npx expo prebuild` (o `npm run lint` acusa
   links faltando).
+
+### Apple Health e Siri
+
+- Apple Health (opcional, só escrita de `dietaryWater`): `modules/hydration-core/ios/HealthSync.swift`.
+  Cada registro vira uma amostra com `HKMetadataKeySyncIdentifier` = id do registro (sem duplicatas
+  em retentativas); apagar no app apaga no Saúde. Registros feitos no widget (onde o HealthKit não
+  existe) ficam em fila e sincronizam quando o app abre.
+- Siri/Atalhos: `LogWaterIntent` ("Registrar um copo de água") e `TodayWaterIntent` ("Quanto bebi
+  hoje"). As respostas usam os textos `native.siri*` de `locales/*.json`.
+- `AppShortcuts.xcstrings` exige iOS 17; como o app suporta iOS 16.4, as frases ficam em
+  `*.lproj/AppShortcuts.strings`.
+- **Testar intents no simulador**: o sistema só executa App Intents de apps assinados com Team ID.
+  O build local de simulador é ad-hoc, então assine de novo o `.app` (frameworks → widget → app) com
+  `codesign --force --sign "Apple Development: …" --entitlements <*.xcent>` antes de instalar.
+  Builds do EAS/App Store já saem assinados.
 
 ## Comandos
 

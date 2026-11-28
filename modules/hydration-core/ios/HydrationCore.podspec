@@ -12,7 +12,7 @@ Pod::Spec.new do |s|
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
-  s.frameworks = 'UserNotifications', 'WidgetKit'
+  s.frameworks = 'UserNotifications', 'WidgetKit', 'HealthKit'
 
   s.source_files = '*.swift', 'Core/*.swift'
   s.pod_target_xcconfig = {

@@ -1,0 +1,4 @@
+{
+  "NSHealthUpdateUsageDescription": "O Contador de Água salva cada copo registrado no app Saúde (Água), junto com seus outros dados de saúde.",
+  "NSHealthShareUsageDescription": "O Contador de Água só grava água no app Saúde. Ele não lê seus dados de saúde."
+}

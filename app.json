@@ -16,13 +16,17 @@
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": [
           "remote-notification"
-        ]
+        ],
+        "NSHealthUpdateUsageDescription": "Water Tracker saves each glass you log to Apple Health (Water) so your intake shows up alongside your other health data.",
+        "NSHealthShareUsageDescription": "Water Tracker only writes water to Apple Health. It does not read your health data."
       },
       "entitlements": {
         "com.apple.security.application-groups": [
           "group.br.com.felipennunes04.watertracker"
         ],
-        "aps-environment": "development"
+        "aps-environment": "development",
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": []
       }
     },
     "android": {
@@ -47,6 +51,11 @@
       "expo-status-bar",
       "expo-localization",
       "@bacons/apple-targets"
-    ]
+    ],
+    "locales": {
+      "pt-BR": "./locales/ios/pt-BR.json",
+      "es": "./locales/ios/es.json",
+      "en": "./locales/ios/en.json"
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { EntryList } from "../components/EntryList";
+import { HealthSuggestionCard } from "../components/HealthSuggestionCard";
 import { QuickAddButtons } from "../components/QuickAddButtons";
 import { StreakCard } from "../components/StreakCard";
 import { WaterGlass } from "../components/WaterGlass";
@@ -64,6 +65,8 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
 
         <Text style={styles.section}>{t("home.quickAdd")}</Text>
         <QuickAddButtons cupMl={settings.cupMl} unit={unit} onAdd={(ml) => log(ml, "app")} />
+
+        <HealthSuggestionCard />
 
         <StreakCard streak={streak} reachedToday={today.reached} challengeDay={challengeDay} onOpenChallenge={onOpenChallenge} />
 

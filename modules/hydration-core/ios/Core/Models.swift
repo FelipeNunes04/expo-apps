@@ -163,12 +163,17 @@ public struct NativeTexts: Codable, Equatable {
   public var widgetGoalReached = "Meta batida!"
   public var widgetAddCup = "+1 copo"
   public var widgetStreakDays = "dias"
+  /// Siri / Shortcuts answers. Placeholders: {{added}} {{total}} {{goal}} {{pct}}.
+  public var siriLogged = "Registrei {{added}}. Hoje você já bebeu {{total}} de {{goal}}."
+  public var siriToday = "Hoje você bebeu {{total}} de {{goal}} ({{pct}}% da meta)."
+  public var siriNotReady = "Abra o Contador de Água uma vez para configurar sua meta."
   public var locale = "pt-BR"
 
   public init() {}
 
   enum CodingKeys: String, CodingKey {
     case reminderTitles, reminderBodies, actionDrink, widgetOf, widgetGoalReached, widgetAddCup, widgetStreakDays, locale
+    case siriLogged, siriToday, siriNotReady
   }
   public init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -180,6 +185,9 @@ public struct NativeTexts: Codable, Equatable {
     widgetGoalReached = c.value(.widgetGoalReached, d.widgetGoalReached)
     widgetAddCup = c.value(.widgetAddCup, d.widgetAddCup)
     widgetStreakDays = c.value(.widgetStreakDays, d.widgetStreakDays)
+    siriLogged = c.value(.siriLogged, d.siriLogged)
+    siriToday = c.value(.siriToday, d.siriToday)
+    siriNotReady = c.value(.siriNotReady, d.siriNotReady)
     locale = c.value(.locale, d.locale)
   }
 }

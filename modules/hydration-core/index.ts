@@ -67,8 +67,13 @@ export type NativeTexts = {
   widgetGoalReached: string;
   widgetAddCup: string;
   widgetStreakDays: string;
+  siriLogged: string;
+  siriToday: string;
+  siriNotReady: string;
   locale: string;
 };
+
+export type HealthStatus = { available: boolean; enabled: boolean; authorized: boolean };
 
 export type InitPayload = {
   goalMl?: number;
@@ -94,6 +99,8 @@ type NativeModule = {
   requestNotificationPermission(): Promise<boolean>;
   getPendingReminders(): Promise<number[]>;
   getWidgetCount(): Promise<number>;
+  getHealthStatus(): HealthStatus;
+  connectHealth(): Promise<boolean>;
   reloadWidgets(): void;
   addListener(event: "onStateChanged", listener: () => void): EventSubscription;
 };
@@ -126,6 +133,8 @@ export const HydrationCore = {
   getPendingReminders: () => mod().getPendingReminders(),
   getWidgetCount: () => (native ? native.getWidgetCount() : Promise.resolve(0)),
   reloadWidgets: () => native?.reloadWidgets(),
+  getHealthStatus: (): HealthStatus => native?.getHealthStatus() ?? { available: false, enabled: false, authorized: false },
+  connectHealth: () => mod().connectHealth(),
   addStateListener: (listener: () => void): EventSubscription | null =>
     native ? native.addListener("onStateChanged", listener) : null,
 };

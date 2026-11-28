@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Settings } from "../../modules/hydration-core";
 import { HydrationCore } from "../../modules/hydration-core";
@@ -17,7 +17,8 @@ const INTERVAL_OPTIONS = [60, 90, 120, 150, 180, 240];
 type Props = { onClose: () => void };
 
 export function SettingsScreen({ onClose }: Props) {
-  const { snapshot, updateSettings, notificationStatus, requestNotifications } = useHydration();
+  const { snapshot, updateSettings, notificationStatus, requestNotifications, connectHealth } = useHydration();
+  const [health, setHealth] = useState(() => HydrationCore.getHealthStatus());
   const settings = snapshot!.settings;
   const unit = settings.unit;
   const [nextReminder, setNextReminder] = useState<number | null | undefined>(undefined);
@@ -51,6 +52,14 @@ export function SettingsScreen({ onClose }: Props) {
       analytics.track("settings_changed", { setting: "analyticsEnabled", value: true });
     }
   };
+
+  const toggleHealth = async (on: boolean) => {
+    if (on) await connectHealth();
+    else change("healthKitEnabled", false);
+    setHealth(HydrationCore.getHealthStatus());
+  };
+  // Write permission was asked before but is now denied (user changed it in the Health app).
+  const healthDenied = settings.healthKitEnabled && !health.authorized;
 
   const toggleReminders = async (on: boolean) => {
     if (on && notificationStatus === "undetermined") await requestNotifications();
@@ -145,6 +154,26 @@ export function SettingsScreen({ onClose }: Props) {
             </>
           ) : null}
         </Card>
+
+        {Platform.OS === "ios" && (
+          <>
+            <Text style={styles.section}>{t("health.title")}</Text>
+            <Card theme={theme}>
+              <View style={styles.switchRow}>
+                <Text style={[styles.label, styles.flex]}>❤️  {t("health.toggle")}</Text>
+                <Switch
+                  value={settings.healthKitEnabled && health.authorized}
+                  onValueChange={toggleHealth}
+                  disabled={!health.available}
+                  trackColor={{ true: theme.primary, false: undefined }}
+                />
+              </View>
+              <Text style={styles.hint}>
+                {!health.available ? t("health.unavailable") : healthDenied ? t("health.denied") : t("health.hint")}
+              </Text>
+            </Card>
+          </>
+        )}
 
         <Text style={styles.section}>{t("settings.marketing")}</Text>
         <Card theme={theme}>

@@ -1,0 +1,5 @@
+"Log a glass of water in ${applicationName}" = "Registrar un vaso de agua en ${applicationName}";
+"Log water in ${applicationName}" = "Registrar agua en ${applicationName}";
+"I drank water in ${applicationName}" = "Tomé agua en ${applicationName}";
+"How much water did I drink in ${applicationName}" = "Cuánta agua tomé en ${applicationName}";
+"My water today in ${applicationName}" = "Mi agua de hoy en ${applicationName}";
