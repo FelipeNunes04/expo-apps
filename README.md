@@ -55,6 +55,25 @@ enviados quando o app abre (`HydrationCore.drainEvents`).
   `node scripts/check-core-links.mjs --fix` e depois `npx expo prebuild` (o `npm run lint` acusa
   links faltando).
 
+### Localização
+
+- Idiomas: **pt-BR** (base do conteúdo), **en** e **es**. O idioma do sistema é detectado com
+  `expo-localization`; idiomas não suportados caem para inglês (mesma regra do iOS, cuja região de
+  desenvolvimento é `en`).
+- **Fonte única**: `locales/{pt-BR,en,es}.json`.
+  - Textos da interface: `t("chave")`.
+  - Textos usados pelo código nativo (notificações, widget, Siri): seção `native`, gravada no
+    App Group a cada abertura.
+  - Textos estáticos de plataforma (nome do app, permissões do Info.plist, galeria do widget,
+    títulos e frases da Siri): seção `platform` → `npm run strings` gera `locales/ios/*.json`
+    (InfoPlist.strings), `targets/widget/_shared/Localizable.xcstrings` e
+    `*.lproj/AppShortcuts.strings`. Na Fase 7 o mesmo script gera o `strings.xml` do Android.
+  - `npm test` garante que en/es têm as mesmas chaves e placeholders do pt-BR; `npm run lint`
+    acusa arquivos gerados desatualizados.
+- Nome na tela inicial localizado: Contador de Água / Water Tracker / Beber Agua.
+- Unidades: armazenamento sempre em ml. Novos usuários nos EUA começam em **oz** (copo de 8 oz,
+  peso em lb no onboarding); demais em ml. Troca em Configurações › Unidade.
+
 ### Apple Health e Siri
 
 - Apple Health (opcional, só escrita de `dietaryWater`): `modules/hydration-core/ios/HealthSync.swift`.

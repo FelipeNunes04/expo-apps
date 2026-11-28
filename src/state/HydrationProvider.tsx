@@ -19,7 +19,8 @@ import { reportUserProperties } from "../analytics/userProperties";
 import { getConfig, refreshRemoteConfig } from "../config/remoteConfig";
 import { listenPushOpens, syncPushTopics } from "../push";
 import { LEGACY_KEY, legacyToImport } from "../domain/legacy";
-import { language, tList, t } from "../i18n";
+import { language, region, tList, t } from "../i18n";
+import { DEFAULT_CUP_OZ_ML, defaultUnit } from "../domain/hydration";
 
 type HydrationContext = {
   snapshot: Snapshot | null;
@@ -73,8 +74,10 @@ async function boot(): Promise<Snapshot> {
     // Import 1.0 data if present. The old key is left in place on purpose (rollback safety).
     const legacy = legacyToImport(await AsyncStorage.getItem(LEGACY_KEY));
     const cfg = getConfig();
+    const unit = defaultUnit(region);
     snap = HydrationCore.initialize({
-      cupMl: cfg.default_cup_ml,
+      unit,
+      cupMl: unit === "oz" ? DEFAULT_CUP_OZ_ML : cfg.default_cup_ml,
       reminderIntervalMin: cfg.reminder_interval_minutes,
       ...(legacy ?? {}),
     });

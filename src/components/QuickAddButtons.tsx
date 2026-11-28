@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import type { Unit } from "../../modules/hydration-core";
-import { formatCup, ML_PER_OZ } from "../domain/hydration";
+import { formatCup, ML_PER_OZ, quickAmounts } from "../domain/hydration";
 import { locale, t } from "../i18n";
 import { Button, radius, spacing, theme } from "../ui";
 
@@ -13,7 +13,7 @@ type Props = {
 
 export function QuickAddButtons({ cupMl, unit, onAdd }: Props) {
   const [customOpen, setCustomOpen] = useState(false);
-  const amounts = Array.from(new Set([cupMl, 500, 750])).sort((a, b) => a - b).slice(0, 3);
+  const amounts = quickAmounts(cupMl, unit);
 
   return (
     <View style={styles.row}>

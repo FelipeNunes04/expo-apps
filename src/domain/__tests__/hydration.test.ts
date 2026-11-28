@@ -58,3 +58,18 @@ describe("challengeGrid", () => {
     expect(g.days[1].status).toBe("missed");
   });
 });
+
+describe("units", () => {
+  it("defaults to oz only in the US", () => {
+    const { defaultUnit } = jest.requireActual("../hydration") as typeof import("../hydration");
+    expect(defaultUnit("US")).toBe("oz");
+    expect(defaultUnit("BR")).toBe("ml");
+    expect(defaultUnit(null)).toBe("ml");
+  });
+  it("quick amounts follow the unit and include the user's cup", () => {
+    const { quickAmounts } = jest.requireActual("../hydration") as typeof import("../hydration");
+    expect(quickAmounts(250, "ml")).toEqual([250, 500, 750]);
+    expect(quickAmounts(237, "oz")).toEqual([237, 473, 710]);
+    expect(quickAmounts(500, "ml")).toEqual([500, 750]);
+  });
+});

@@ -184,8 +184,8 @@ struct WaterWidget: Widget {
     StaticConfiguration(kind: kind, provider: WaterProvider()) { entry in
       WaterWidgetView(entry: entry)
     }
-    .configurationDisplayName(String(localized: "widget.name", defaultValue: "Contador de Água"))
-    .description(String(localized: "widget.description", defaultValue: "Seu progresso do dia e um toque para registrar um copo."))
+    .configurationDisplayName(String(localized: "widget.name", defaultValue: "Water Tracker"))
+    .description(String(localized: "widget.description", defaultValue: "Today's progress and one tap to log a glass."))
     .supportedFamilies([.systemSmall, .systemMedium])
   }
 }

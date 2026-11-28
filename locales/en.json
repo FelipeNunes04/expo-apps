@@ -1,1 +1,193 @@
-{}
+{
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "notNow": "Not now",
+    "delete": "Delete"
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}",
+    "weight": {
+      "title": "How much do you weigh?",
+      "subtitle": "We only use your weight to calculate your goal. It stays on your device.",
+      "unitKg": "kg",
+      "unitLb": "lb",
+      "skip": "I'd rather not say"
+    },
+    "schedule": {
+      "title": "What's your routine?",
+      "subtitle": "Reminders only show up while you're awake.",
+      "existingTitle": "New: reminders at the right time",
+      "existingSubtitle": "Your goal and your logs are still here. Tell us when you wake up and go to bed to get reminders only in that window.",
+      "wake": "I wake up at",
+      "sleep": "I go to bed at"
+    },
+    "goal": {
+      "title": "Your daily goal",
+      "fromWeight": "Calculated at 35 ml per kg of body weight. You can adjust it anytime.",
+      "default": "A good goal to start with. You can adjust it anytime.",
+      "start": "Let's go"
+    }
+  },
+  "home": {
+    "greeting": "Water Tracker",
+    "of": "of {{goal}}",
+    "remaining": "{{amount}} to go",
+    "reached": "Goal reached! 🎉",
+    "percent": "{{pct}}% of goal",
+    "quickAdd": "Add",
+    "custom": "Other",
+    "customTitle": "How much did you drink?",
+    "streak_one": "{{count}} day in a row",
+    "streak_other": "{{count}} days in a row",
+    "streakZero": "Hit your goal today to start a streak",
+    "streakHint": "Hit your goal every day to keep your streak",
+    "challengeCta": "30-day challenge",
+    "challengeCtaJoined": "Challenge: day {{day}} of 30",
+    "today_one": "Today · {{count}} entry",
+    "today_other": "Today · {{count}} entries",
+    "empty": "No entries yet. Tap a glass above to start.",
+    "deleteTitle": "Delete entry?",
+    "deleteMessage": "{{amount}} at {{time}}",
+    "source": {
+      "widget": "widget",
+      "siri": "Siri",
+      "notification_action": "notification",
+      "legacy": "",
+      "app": ""
+    },
+    "notificationsOffTitle": "Reminders are off",
+    "notificationsOffBody": "Turn on notifications in Settings to get reminders.",
+    "openSettings": "Open Settings"
+  },
+  "notificationPrompt": {
+    "title": "Want me to remind you to drink water during the day?",
+    "body": "I'll send a gentle reminder every {{interval}}, only between {{wake}} and {{sleep}}. Once you hit your goal, I stop for the day.",
+    "bullet1": "Log right from the notification with “I drank a glass”",
+    "bullet2": "No spam: nothing while you sleep",
+    "allow": "Yes, remind me",
+    "later": "Not now"
+  },
+  "celebration": {
+    "title": "Goal reached!",
+    "body": "You drank {{amount}} today.",
+    "streak_one": "🔥 {{count}} day in a row",
+    "streak_other": "🔥 {{count}} days in a row",
+    "achievement": "New achievement: {{days}} days in a row!",
+    "cta": "Continue"
+  },
+  "challenge": {
+    "title": "30-day challenge",
+    "subtitle": "Hit your water goal 30 days in a row.",
+    "join": "Start the challenge today",
+    "restart": "Restart challenge",
+    "progress": "{{done}} of 30 days",
+    "failed": "One day missed the goal. Restart whenever you want, your best streak stays saved.",
+    "finished": "You completed the 30-day challenge! 🏆",
+    "achievements": "Achievements",
+    "achievement": "{{days}} days",
+    "locked": "Locked",
+    "unlocked": "Unlocked"
+  },
+  "settings": {
+    "title": "Settings",
+    "goal": "Daily goal",
+    "recalculate": "Recalculate from weight",
+    "weight": "Weight",
+    "cup": "Default glass",
+    "cupHint": "Used by the widget, the notification and Siri.",
+    "schedule": "Schedule",
+    "wake": "I wake up at",
+    "sleep": "I go to bed at",
+    "reminders": "Reminders",
+    "remindersEnabled": "Remind me to drink water",
+    "interval": "Interval",
+    "intervalValue": "Every {{value}}",
+    "notificationsDenied": "Notifications are turned off for this app.",
+    "enableInSettings": "Turn on in Settings",
+    "nextReminder": "Next reminder: {{time}}",
+    "noReminder": "No reminder scheduled for today.",
+    "about": "About",
+    "version": "Version {{version}}",
+    "marketing": "Tips and news",
+    "marketingHint": "Hydration tips and app news, at most once a week.",
+    "marketingNeedsPermission": "Turn on notifications to get tips and news.",
+    "privacy": "Privacy",
+    "analytics": "Share usage data",
+    "analyticsHint": "Anonymous usage data (like screens and features used) helps us improve the app. We never send your exact weight or personal data.",
+    "unit": "Unit",
+    "unitMl": "Milliliters (ml)",
+    "unitOz": "Ounces (oz)"
+  },
+  "duration": {
+    "minutes": "{{n}} min",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "hoursMinutes": "{{h}} h {{m}} min"
+  },
+  "native": {
+    "reminderTitles": [
+      "Time to drink water 💧",
+      "A sip now? 💧",
+      "Your body says thanks 💙",
+      "Water break",
+      "Let's hydrate? 🚰",
+      "Friendly reminder 💧",
+      "Water: the best break of the day",
+      "Full glass, clear head"
+    ],
+    "reminderBodies": [
+      "One glass now and you're closer to your goal.",
+      "How about a glass of water? Tap “I drank a glass” to log it.",
+      "Drinking water helps you stay focused and energized.",
+      "Small sips throughout the day make a difference.",
+      "Your streak is waiting for you. 🔥",
+      "Hydrated body, energized day.",
+      "Have you had water in the last few hours?",
+      "One more glass and you're closer to your goal."
+    ],
+    "actionDrink": "I drank a glass",
+    "widgetOf": "of",
+    "widgetGoalReached": "Goal reached!",
+    "widgetAddCup": "+1 glass",
+    "widgetStreakDays": "days",
+    "siriLogged": "Logged {{added}}. Today you've had {{total}} of {{goal}}.",
+    "siriToday": "Today you drank {{total}} of {{goal}} ({{pct}}% of your goal).",
+    "siriNotReady": "Open Water Tracker once to set up your goal."
+  },
+  "health": {
+    "title": "Apple Health",
+    "toggle": "Save to Apple Health",
+    "hint": "Every glass you log here also shows up in the Health app, under Nutrition › Water.",
+    "denied": "Access was denied. Turn it on in Settings › Health › Data Access & Devices › Water Tracker.",
+    "unavailable": "Apple Health is not available on this device.",
+    "suggestionTitle": "Connect to Apple Health?",
+    "suggestionBody": "Automatically save every glass to the Health app. You can turn it off anytime.",
+    "connect": "Connect",
+    "later": "Not now"
+  },
+  "platform": {
+    "appName": "Water Tracker",
+    "healthUpdateUsage": "Water Tracker saves each glass you log to Apple Health (Water) so your intake shows up alongside your other health data.",
+    "healthShareUsage": "Water Tracker only writes water to Apple Health. It does not read your health data.",
+    "widgetName": "Water Tracker",
+    "widgetDescription": "Today's progress and one tap to log a glass.",
+    "intentLogCupTitle": "Log a glass",
+    "intentLogTitle": "Log a glass of water",
+    "intentLogDescription": "Adds your default glass (or the amount you say) to today's water.",
+    "intentLogAmount": "Amount (ml)",
+    "intentLogShortTitle": "Log a glass of water",
+    "intentTodayTitle": "How much water did I drink today",
+    "intentTodayDescription": "Tells how much water you drank today and how far you are from your goal.",
+    "intentTodayShortTitle": "Water today",
+    "phraseLog1": "Log a glass of water in ${applicationName}",
+    "phraseLog2": "Log water in ${applicationName}",
+    "phraseLog3": "I drank water in ${applicationName}",
+    "phraseToday1": "How much water did I drink in ${applicationName}",
+    "phraseToday2": "My water today in ${applicationName}"
+  }
+}

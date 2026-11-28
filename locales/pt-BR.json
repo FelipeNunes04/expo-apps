@@ -118,7 +118,10 @@
     "marketingNeedsPermission": "Ative as notificações para receber dicas e novidades.",
     "privacy": "Privacidade",
     "analytics": "Enviar dados de uso",
-    "analyticsHint": "Dados anônimos de uso (como telas e recursos usados) nos ajudam a melhorar o app. Nunca enviamos seu peso exato nem dados pessoais."
+    "analyticsHint": "Dados anônimos de uso (como telas e recursos usados) nos ajudam a melhorar o app. Nunca enviamos seu peso exato nem dados pessoais.",
+    "unit": "Unidade",
+    "unitMl": "Mililitros (ml)",
+    "unitOz": "Onças (oz)"
   },
   "duration": {
     "minutes": "{{n}} min",
@@ -166,5 +169,25 @@
     "suggestionBody": "Salve automaticamente cada copo no app Saúde. Você pode desligar quando quiser.",
     "connect": "Conectar",
     "later": "Agora não"
+  },
+  "platform": {
+    "appName": "Contador de Água",
+    "healthUpdateUsage": "O Contador de Água salva cada copo registrado no app Saúde (Água), junto com seus outros dados de saúde.",
+    "healthShareUsage": "O Contador de Água só grava água no app Saúde. Ele não lê seus dados de saúde.",
+    "widgetName": "Contador de Água",
+    "widgetDescription": "Seu progresso do dia e um toque para registrar um copo.",
+    "intentLogCupTitle": "Registrar um copo",
+    "intentLogTitle": "Registrar um copo de água",
+    "intentLogDescription": "Adiciona seu copo padrão (ou a quantidade que você disser) à água de hoje.",
+    "intentLogAmount": "Quantidade (ml)",
+    "intentLogShortTitle": "Registrar um copo de água",
+    "intentTodayTitle": "Quanto bebi de água hoje",
+    "intentTodayDescription": "Diz quanto você bebeu hoje e quanto falta para a meta.",
+    "intentTodayShortTitle": "Água de hoje",
+    "phraseLog1": "Registrar um copo de água no ${applicationName}",
+    "phraseLog2": "Registrar água no ${applicationName}",
+    "phraseLog3": "Bebi água no ${applicationName}",
+    "phraseToday1": "Quanto bebi de água no ${applicationName}",
+    "phraseToday2": "Minha água de hoje no ${applicationName}"
   }
 }

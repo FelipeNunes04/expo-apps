@@ -8,6 +8,22 @@ export const MAX_GOAL_ML = 6000;
 export const ACHIEVEMENTS = [3, 7, 14, 30] as const;
 export const CHALLENGE_DAYS = 30;
 
+/** Cup sizes offered per unit (stored in ml). oz values are whole ounces. */
+export const CUP_OPTIONS_ML = [150, 200, 250, 300, 350, 400, 500];
+export const CUP_OPTIONS_OZ = [237, 355, 473, 591, 710]; // 8, 12, 16, 20, 24 oz
+export const DEFAULT_CUP_OZ_ML = 237; // 8 oz
+
+/** Default unit for a new user: US customary for the US, metric elsewhere. */
+export function defaultUnit(region: string | null): Unit {
+  return region === "US" ? "oz" : "ml";
+}
+
+/** Quick-add amounts: the user's cup plus two larger common sizes. */
+export function quickAmounts(cupMl: number, unit: Unit): number[] {
+  const extra = unit === "oz" ? [473, 710] : [500, 750];
+  return Array.from(new Set([cupMl, ...extra])).sort((a, b) => a - b).slice(0, 3);
+}
+
 /** Daily goal from weight: 35 ml/kg, rounded to 50 ml, clamped to a sane range. */
 export function goalFromWeight(weightKg: number): number {
   const raw = weightKg * ML_PER_KG;

@@ -1,1 +1,193 @@
-{}
+{
+  "common": {
+    "continue": "Continuar",
+    "back": "Atrás",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "done": "Listo",
+    "notNow": "Ahora no",
+    "delete": "Eliminar"
+  },
+  "onboarding": {
+    "step": "Paso {{n}} de {{total}}",
+    "weight": {
+      "title": "¿Cuánto pesas?",
+      "subtitle": "Solo usamos tu peso para calcular tu meta. Se queda en tu dispositivo.",
+      "unitKg": "kg",
+      "unitLb": "lb",
+      "skip": "Prefiero no decirlo"
+    },
+    "schedule": {
+      "title": "¿Cómo es tu rutina?",
+      "subtitle": "Los recordatorios solo aparecen mientras estás despierto.",
+      "existingTitle": "Nuevo: recordatorios a la hora correcta",
+      "existingSubtitle": "Tu meta y tus registros siguen aquí. Dinos a qué hora te despiertas y te duermes para recibir recordatorios solo en ese horario.",
+      "wake": "Me despierto a las",
+      "sleep": "Me duermo a las"
+    },
+    "goal": {
+      "title": "Tu meta diaria",
+      "fromWeight": "Calculada con 35 ml por kg de peso. Puedes ajustarla cuando quieras.",
+      "default": "Una buena meta para empezar. Puedes ajustarla cuando quieras.",
+      "start": "Empezar"
+    }
+  },
+  "home": {
+    "greeting": "Beber Agua",
+    "of": "de {{goal}}",
+    "remaining": "Faltan {{amount}}",
+    "reached": "¡Meta cumplida! 🎉",
+    "percent": "{{pct}}% de la meta",
+    "quickAdd": "Agregar",
+    "custom": "Otro",
+    "customTitle": "¿Cuánto tomaste?",
+    "streak_one": "{{count}} día seguido",
+    "streak_other": "{{count}} días seguidos",
+    "streakZero": "Cumple tu meta hoy para empezar tu racha",
+    "streakHint": "Cumple tu meta todos los días para mantener la racha",
+    "challengeCta": "Desafío de 30 días",
+    "challengeCtaJoined": "Desafío: día {{day}} de 30",
+    "today_one": "Hoy · {{count}} registro",
+    "today_other": "Hoy · {{count}} registros",
+    "empty": "Todavía no hay registros. Toca un vaso arriba para empezar.",
+    "deleteTitle": "¿Eliminar registro?",
+    "deleteMessage": "{{amount}} a las {{time}}",
+    "source": {
+      "widget": "widget",
+      "siri": "Siri",
+      "notification_action": "notificación",
+      "legacy": "",
+      "app": ""
+    },
+    "notificationsOffTitle": "Recordatorios desactivados",
+    "notificationsOffBody": "Activa las notificaciones en Ajustes para recibir recordatorios.",
+    "openSettings": "Abrir Ajustes"
+  },
+  "notificationPrompt": {
+    "title": "¿Quieres que te recuerde tomar agua durante el día?",
+    "body": "Te enviaré un recordatorio suave cada {{interval}}, solo entre las {{wake}} y las {{sleep}}. Cuando cumplas tu meta, paro por hoy.",
+    "bullet1": "Registra desde la notificación con “Tomé un vaso”",
+    "bullet2": "Sin spam: nada mientras duermes",
+    "allow": "Sí, recuérdame",
+    "later": "Ahora no"
+  },
+  "celebration": {
+    "title": "¡Meta cumplida!",
+    "body": "Tomaste {{amount}} hoy.",
+    "streak_one": "🔥 {{count}} día seguido",
+    "streak_other": "🔥 {{count}} días seguidos",
+    "achievement": "Nuevo logro: ¡{{days}} días seguidos!",
+    "cta": "Continuar"
+  },
+  "challenge": {
+    "title": "Desafío de 30 días",
+    "subtitle": "Cumple tu meta de agua 30 días seguidos.",
+    "join": "Empezar el desafío hoy",
+    "restart": "Reiniciar desafío",
+    "progress": "{{done}} de 30 días",
+    "failed": "Un día quedó sin la meta. Reinicia cuando quieras, tu mejor racha sigue guardada.",
+    "finished": "¡Completaste el desafío de 30 días! 🏆",
+    "achievements": "Logros",
+    "achievement": "{{days}} días",
+    "locked": "Bloqueado",
+    "unlocked": "Conseguido"
+  },
+  "settings": {
+    "title": "Configuración",
+    "goal": "Meta diaria",
+    "recalculate": "Recalcular por peso",
+    "weight": "Peso",
+    "cup": "Vaso habitual",
+    "cupHint": "Se usa en el widget, la notificación y Siri.",
+    "schedule": "Horarios",
+    "wake": "Me despierto a las",
+    "sleep": "Me duermo a las",
+    "reminders": "Recordatorios",
+    "remindersEnabled": "Recordarme tomar agua",
+    "interval": "Intervalo",
+    "intervalValue": "Cada {{value}}",
+    "notificationsDenied": "Las notificaciones están desactivadas para la app.",
+    "enableInSettings": "Activar en Ajustes",
+    "nextReminder": "Próximo recordatorio: {{time}}",
+    "noReminder": "No hay recordatorios programados para hoy.",
+    "about": "Acerca de",
+    "version": "Versión {{version}}",
+    "marketing": "Consejos y novedades",
+    "marketingHint": "Consejos de hidratación y novedades de la app, como máximo una vez por semana.",
+    "marketingNeedsPermission": "Activa las notificaciones para recibir consejos y novedades.",
+    "privacy": "Privacidad",
+    "analytics": "Enviar datos de uso",
+    "analyticsHint": "Los datos de uso anónimos (como pantallas y funciones usadas) nos ayudan a mejorar la app. Nunca enviamos tu peso exacto ni datos personales.",
+    "unit": "Unidad",
+    "unitMl": "Mililitros (ml)",
+    "unitOz": "Onzas (oz)"
+  },
+  "duration": {
+    "minutes": "{{n}} min",
+    "hours_one": "{{count}} hora",
+    "hours_other": "{{count}} horas",
+    "hoursMinutes": "{{h}} h {{m}} min"
+  },
+  "native": {
+    "reminderTitles": [
+      "Hora de tomar agua 💧",
+      "¿Un trago ahora? 💧",
+      "Tu cuerpo te lo agradece 💙",
+      "Pausa para el agua",
+      "¿Nos hidratamos? 🚰",
+      "Recordatorio amigo 💧",
+      "Agua: la mejor pausa del día",
+      "Vaso lleno, mente clara"
+    ],
+    "reminderBodies": [
+      "Un vaso ahora y estás más cerca de tu meta.",
+      "¿Qué tal un vaso de agua? Toca “Tomé un vaso” para registrarlo.",
+      "Tomar agua te ayuda a concentrarte y tener energía.",
+      "Pequeños tragos durante el día hacen la diferencia.",
+      "Tu racha te está esperando. 🔥",
+      "Hidratación al día, energía al día.",
+      "¿Ya tomaste agua en las últimas horas?",
+      "Un vaso más y estás más cerca de tu meta."
+    ],
+    "actionDrink": "Tomé un vaso",
+    "widgetOf": "de",
+    "widgetGoalReached": "¡Meta cumplida!",
+    "widgetAddCup": "+1 vaso",
+    "widgetStreakDays": "días",
+    "siriLogged": "Registré {{added}}. Hoy ya tomaste {{total}} de {{goal}}.",
+    "siriToday": "Hoy tomaste {{total}} de {{goal}} ({{pct}}% de tu meta).",
+    "siriNotReady": "Abre Beber Agua una vez para configurar tu meta."
+  },
+  "health": {
+    "title": "Apple Health",
+    "toggle": "Guardar en Apple Health",
+    "hint": "Cada vaso que registras aquí también aparece en la app Salud, en Nutrición › Agua.",
+    "denied": "Se negó el acceso. Actívalo en Ajustes › Salud › Acceso a datos y dispositivos › Beber Agua.",
+    "unavailable": "Apple Health no está disponible en este dispositivo.",
+    "suggestionTitle": "¿Conectar con Apple Health?",
+    "suggestionBody": "Guarda automáticamente cada vaso en la app Salud. Puedes desactivarlo cuando quieras.",
+    "connect": "Conectar",
+    "later": "Ahora no"
+  },
+  "platform": {
+    "appName": "Beber Agua",
+    "healthUpdateUsage": "Beber Agua guarda cada vaso que registras en la app Salud (Agua), junto con tus otros datos de salud.",
+    "healthShareUsage": "Beber Agua solo escribe agua en la app Salud. No lee tus datos de salud.",
+    "widgetName": "Beber Agua",
+    "widgetDescription": "Tu progreso del día y un toque para registrar un vaso.",
+    "intentLogCupTitle": "Registrar un vaso",
+    "intentLogTitle": "Registrar un vaso de agua",
+    "intentLogDescription": "Agrega tu vaso habitual (o la cantidad que digas) al agua de hoy.",
+    "intentLogAmount": "Cantidad (ml)",
+    "intentLogShortTitle": "Registrar un vaso de agua",
+    "intentTodayTitle": "Cuánta agua tomé hoy",
+    "intentTodayDescription": "Dice cuánta agua tomaste hoy y cuánto falta para tu meta.",
+    "intentTodayShortTitle": "Agua de hoy",
+    "phraseLog1": "Registrar un vaso de agua en ${applicationName}",
+    "phraseLog2": "Registrar agua en ${applicationName}",
+    "phraseLog3": "Tomé agua en ${applicationName}",
+    "phraseToday1": "Cuánta agua tomé en ${applicationName}",
+    "phraseToday2": "Mi agua de hoy en ${applicationName}"
+  }
+}

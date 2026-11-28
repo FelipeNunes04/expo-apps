@@ -5,7 +5,7 @@ import WidgetKit
 /// writes to the App Group, reschedules reminders and queues analytics. HealthKit
 /// is not available here, so the entry is queued and synced by the app later.
 struct LogCupIntent: AppIntent {
-  static var title: LocalizedStringResource = LocalizedStringResource("intent.logCup.title", defaultValue: "Registrar um copo")
+  static var title: LocalizedStringResource = LocalizedStringResource("intent.logCup.title", defaultValue: "Log a glass")
   static var isDiscoverable = false
 
   func perform() async throws -> some IntentResult {

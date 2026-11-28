@@ -5,13 +5,24 @@ import type { Settings } from "../../modules/hydration-core";
 import { HydrationCore } from "../../modules/hydration-core";
 import { analytics } from "../analytics";
 import { Chips, Stepper } from "../components/Controls";
-import { clamp, formatAmount, formatCup, fromMinutes, goalFromWeight, MAX_GOAL_ML, MIN_GOAL_ML, toMinutes } from "../domain/hydration";
+import {
+  clamp,
+  CUP_OPTIONS_ML,
+  CUP_OPTIONS_OZ,
+  DEFAULT_CUP_OZ_ML,
+  formatAmount,
+  formatCup,
+  fromMinutes,
+  goalFromWeight,
+  MAX_GOAL_ML,
+  MIN_GOAL_ML,
+  toMinutes,
+} from "../domain/hydration";
 import { locale, t } from "../i18n";
 import { formatDateTime, formatInterval } from "../i18n/format";
 import { useHydration } from "../state/HydrationProvider";
 import { Card, radius, spacing, theme, typography } from "../ui";
 
-const CUP_OPTIONS = [150, 200, 250, 300, 350, 400, 500];
 const INTERVAL_OPTIONS = [60, 90, 120, 150, 180, 240];
 
 type Props = { onClose: () => void };
@@ -32,6 +43,15 @@ export function SettingsScreen({ onClose }: Props) {
     updateSettings({ [key]: value } as Partial<Settings>);
     analytics.track("settings_changed", { setting: key, value: typeof value === "number" || typeof value === "boolean" ? value : String(value) });
   }
+
+  // Switching unit also moves the default cup to the closest size of the new unit's list.
+  const changeUnit = (next: "ml" | "oz") => {
+    if (next === unit) return;
+    const options = next === "oz" ? CUP_OPTIONS_OZ : CUP_OPTIONS_ML;
+    const closest = options.reduce((a, b) => (Math.abs(b - settings.cupMl) < Math.abs(a - settings.cupMl) ? b : a));
+    updateSettings({ unit: next, cupMl: options.includes(settings.cupMl) ? settings.cupMl : closest || DEFAULT_CUP_OZ_ML });
+    analytics.track("settings_changed", { setting: "unit", value: next });
+  };
 
   const granted = notificationStatus === "granted" || notificationStatus === "provisional" || notificationStatus === "ephemeral";
 
@@ -100,8 +120,23 @@ export function SettingsScreen({ onClose }: Props) {
 
         <Text style={styles.section}>{t("settings.cup")}</Text>
         <Card theme={theme}>
-          <Chips options={CUP_OPTIONS} value={settings.cupMl} onChange={(v) => change("cupMl", v)} format={(v) => formatCup(v, unit, locale).slice(1)} />
+          <Chips
+            options={unit === "oz" ? CUP_OPTIONS_OZ : CUP_OPTIONS_ML}
+            value={settings.cupMl}
+            onChange={(v) => change("cupMl", v)}
+            format={(v) => formatCup(v, unit, locale).slice(1)}
+          />
           <Text style={styles.hint}>{t("settings.cupHint")}</Text>
+        </Card>
+
+        <Text style={styles.section}>{t("settings.unit")}</Text>
+        <Card theme={theme}>
+          <Chips<"ml" | "oz">
+            options={["ml", "oz"]}
+            value={unit}
+            onChange={changeUnit}
+            format={(v) => (v === "ml" ? t("settings.unitMl") : t("settings.unitOz"))}
+          />
         </Card>
 
         <Text style={styles.section}>{t("settings.schedule")}</Text>
