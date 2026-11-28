@@ -15,7 +15,9 @@ import {
   type Snapshot,
 } from "../../modules/hydration-core";
 import { analytics } from "../analytics";
-import { getConfig } from "../config/remoteConfig";
+import { reportUserProperties } from "../analytics/userProperties";
+import { getConfig, refreshRemoteConfig } from "../config/remoteConfig";
+import { listenPushOpens, syncPushTopics } from "../push";
 import { LEGACY_KEY, legacyToImport } from "../domain/legacy";
 import { language, tList, t } from "../i18n";
 
@@ -60,8 +62,10 @@ function flushNativeEvents() {
 async function boot(): Promise<Snapshot> {
   let snap = HydrationCore.getSnapshot();
   if (!snap) {
-    // First launch of this version: import 1.0 data if present. The old key is
-    // left in place on purpose (rollback safety).
+    // First launch: give Remote Config a short chance so defaults (cup, interval) can be tuned
+    // remotely for new users; offline or slow networks fall back to local defaults.
+    await Promise.race([refreshRemoteConfig(), new Promise((r) => setTimeout(r, 1500))]);
+    // Import 1.0 data if present. The old key is left in place on purpose (rollback safety).
     const legacy = legacyToImport(await AsyncStorage.getItem(LEGACY_KEY));
     const cfg = getConfig();
     snap = HydrationCore.initialize({
@@ -70,9 +74,12 @@ async function boot(): Promise<Snapshot> {
       ...(legacy ?? {}),
     });
   }
+  analytics.setEnabled(snap.settings.analyticsEnabled);
   HydrationCore.setNativeTexts(nativeTexts());
   return HydrationCore.refresh() ?? snap;
 }
+
+const isGranted = (s: NotificationStatus) => s === "granted" || s === "provisional" || s === "ephemeral";
 
 export function HydrationProvider({ children }: { children: ReactNode }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -90,19 +97,24 @@ export function HydrationProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isAvailable) return;
     let mounted = true;
-    boot().then((s) => {
+    boot().then(async (s) => {
       if (!mounted) return;
       setSnapshot(s);
       flushNativeEvents();
+      refreshRemoteConfig();
+      const status = await HydrationCore.getNotificationStatus();
+      if (!mounted) return;
+      setNotificationStatus(status);
+      reportUserProperties(s, status);
     });
-    HydrationCore.getNotificationStatus().then((status) => mounted && setNotificationStatus(status));
+    const stopPushOpens = listenPushOpens();
 
     const appStateSub = AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
       const s = HydrationCore.refresh();
       if (s) setSnapshot(s);
       flushNativeEvents();
-      refreshNotificationStatus();
+      refreshNotificationStatus().then((status) => s && reportUserProperties(s, status));
     });
     // Native changes while the app is alive (e.g. "Bebi um copo" from a notification).
     const nativeSub = HydrationCore.addStateListener(() => {
@@ -111,10 +123,22 @@ export function HydrationProvider({ children }: { children: ReactNode }) {
     });
     return () => {
       mounted = false;
+      stopPushOpens();
       appStateSub.remove();
       nativeSub?.remove();
     };
   }, [refreshNotificationStatus]);
+
+  // Usage-data opt-out and push topics follow the settings and the permission.
+  const analyticsEnabled = snapshot?.settings.analyticsEnabled;
+  const marketingOptIn = snapshot?.settings.marketingOptIn ?? false;
+  useEffect(() => {
+    if (analyticsEnabled !== undefined) analytics.setEnabled(analyticsEnabled);
+  }, [analyticsEnabled]);
+  useEffect(() => {
+    if (!snapshot) return;
+    syncPushTopics({ language, marketingOptIn, permissionGranted: isGranted(notificationStatus) });
+  }, [snapshot, marketingOptIn, notificationStatus]);
 
   const maybeAskReview = useCallback(async () => {
     const snap = HydrationCore.getSnapshot();

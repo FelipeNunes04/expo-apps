@@ -1,0 +1,122 @@
+# Analytics — Contador de Água
+
+Projeto Firebase: **`contador-de-agua-app`** (apps iOS `1:659291334340:ios:a7f137ff6c38691fe90b91` e
+Android `1:659291334340:android:68f1946e9abe4132e90b91`).
+
+## Antes de tudo: ligar o Google Analytics no projeto
+
+O projeto foi criado pela CLI/MCP, que **não vincula o Google Analytics**. Sem isso nenhum evento é
+coletado:
+
+1. Console do Firebase → ⚙️ Configurações do projeto → **Integrações** → Google Analytics → **Ativar**.
+2. Crie (ou escolha) uma conta do Analytics, local de dados **Brasil**, e aceite os termos.
+3. Em *Configurações de dados → Coleta de dados*: deixe **Sinais do Google desativado** e
+   **personalização de anúncios desativada** (o app não usa IDFA/ad id).
+4. Opcional: baixe de novo o `GoogleService-Info.plist` (passa a ter `IS_ANALYTICS_ENABLED=true`) e
+   substitua em `firebase/`. O SDK atual coleta mesmo sem esse flag, mas mantém o arquivo coerente.
+
+Para ver eventos em tempo real durante testes: *Analytics → DebugView* (no Xcode, rode com o
+argumento `-FIRDebugEnabled`).
+
+## Onde está no código
+
+- `src/analytics/index.ts` — `analytics.track(evento, params)` e `analytics.setUserProperty`. É o
+  **único** lugar que fala com o SDK (via `src/firebase`). Trocar de ferramenta = mexer só aqui.
+- `src/analytics/userProperties.ts` — user properties, enviadas a cada abertura.
+- Eventos gerados **fora do app** (widget, ação da notificação, Siri) e os derivados das regras do
+  núcleo (`water_logged`, `goal_reached`, `achievement_unlocked`, `streak_broken`) são gravados numa
+  fila no App Group pelo código nativo e enviados quando o app abre (`HydrationCore.drainEvents`).
+  Por isso eles chegam com o horário de envio, não o do registro.
+
+## Privacidade
+
+- Sem IDFA/ad id: o pod usa `FirebaseAnalyticsCore` (`plugins/withFirebasePrivacy.js`) e
+  `firebase.json` desliga coleta de ad id, SSAID e sinais de personalização. Não há App Tracking
+  Transparency.
+- Nada de dados pessoais. Peso e meta só como faixas (`60-70kg`, `2-2.5L`).
+- Configurações → **Enviar dados de uso** desliga a coleta (`setAnalyticsCollectionEnabled(false)`);
+  o próprio `settings_changed` do opt-out é o último evento enviado.
+
+## Eventos
+
+| Evento | Parâmetros | Quando |
+|---|---|---|
+| `first_open` | (automático do Firebase) | primeira abertura |
+| `onboarding_started` | `mode` (`full`\|`schedule_only`) | abriu o onboarding |
+| `onboarding_completed` | `daily_goal_ml`, `weight_range`, `mode` | concluiu |
+| `notification_preprompt_shown` | — | tela própria de permissão (após o 1º registro) |
+| `notification_preprompt_declined` | — | tocou "Agora não" |
+| `notification_permission_result` | `granted` ("true"/"false") | resposta do pedido do sistema |
+| `water_logged` | `amount_ml`, `source` (`app`\|`widget`\|`siri`\|`notification_action`), `progress_pct` | cada registro |
+| `goal_reached` | `streak_days` | bateu a meta (1x por dia) |
+| `streak_broken` | `previous_streak` | ao abrir, sequência zerou |
+| `achievement_unlocked` | `days` (3, 7, 14, 30) | nova conquista |
+| `challenge_joined` | `restart` | entrou no Desafio 30 dias |
+| `review_prompt_shown` | — | pedido nativo de avaliação |
+| `healthkit_permission_result` | `granted` | resposta do Apple Health (Fase 3) |
+| `reminder_opened` | — | tocou num lembrete |
+| `reminder_action_used` | — | usou "Bebi um copo" |
+| `push_opened` | `campaign` | abriu uma push remota |
+| `settings_changed` | `setting`, `value` | mudou uma configuração |
+
+Booleans são enviados como texto `"true"`/`"false"` (limitação de parâmetros do GA4).
+
+### Registrar dimensões personalizadas
+
+GA4 só mostra parâmetros em relatórios depois de registrá-los: *Analytics → Admin → Definições
+personalizadas → Criar dimensão personalizada*:
+
+- Escopo **Evento**: `source`, `mode`, `granted`, `campaign`, `setting`, `weight_range`
+- Métricas personalizadas (escopo evento): `amount_ml` (ml), `progress_pct`, `streak_days`, `days`,
+  `previous_streak`, `daily_goal_ml`
+- Escopo **Usuário**: as user properties abaixo
+
+## User properties
+
+| Propriedade | Valores |
+|---|---|
+| `daily_goal_range` | `<1.5L`, `1.5-2L`, `2-2.5L`, `2.5-3L`, `3-3.5L`, `3.5L+` |
+| `notifications_enabled` | `true`/`false` (permissão concedida **e** lembretes ligados) |
+| `has_widget` | `true`/`false` (`WidgetCenter.getCurrentConfigurations` ao abrir) |
+| `healthkit_enabled` | `true`/`false` |
+| `current_streak_range` | `0`, `1-2`, `3-6`, `7-13`, `14-29`, `30+` |
+| `app_language` | `pt`, `en`, `es` |
+| `unit` | `ml`, `oz` |
+
+## Funil principal
+
+> Primeira abertura → onboarding concluído → primeiro registro → notificação aceita → meta batida no
+> dia 1 → retorno no D7
+
+Em *Analytics → Explorar → Exploração de funil* (nova exploração):
+
+1. **Etapas** (funil **aberto = desligado**, ou seja, ordenado):
+   1. `first_open`
+   2. `onboarding_completed` com parâmetro `mode` = `full` (exclui quem veio da 1.0)
+   3. `water_logged`
+   4. `notification_permission_result` com `granted` = `true`
+   5. `goal_reached` — marque **"dentro de 1 dia"** em relação à etapa 1 (ícone de cronômetro da etapa)
+   6. `session_start` — com restrição de tempo **"pelo menos 7 dias depois"** da etapa 1 (no GA4 use
+      *"É seguido indiretamente por" → "dentro de"*; para "D7" use a etapa 6 com janela de 7–8 dias
+      ou, mais simples, a **Exploração de coorte** abaixo)
+2. **Detalhamento**: `app_language` ou `Plataforma`.
+3. **Intervalo**: últimos 28 dias; salve como "Funil ativação".
+
+Retenção D1/D7/D28 com mais precisão: *Explorar → Exploração de coorte* — inclusão `first_open`,
+retorno `session_start`, granularidade diária, compare segmentos `notifications_enabled = true` x
+`false` e `has_widget = true` x `false` (é aí que dá para ver se lembrete/widget seguram o usuário).
+
+## Audiências (para push e Remote Config)
+
+*Analytics → Admin → Audiências → Nova audiência → Criar personalizada*:
+
+| Nome | Condição | Duração |
+|---|---|---|
+| **Inativo 3 dias** | Incluir usuários com `session_start` **e** excluir temporariamente usuários com `session_start` nos últimos **3 dias** (use "Excluir temporariamente quando" + condição de evento com janela de 3 dias) | 30 dias |
+| **Inativo 7 dias** | Igual, com janela de **7 dias** | 30 dias |
+| **Ativos com notificação** | `notifications_enabled` = `true` | máx. |
+| **Sem widget** | `has_widget` = `false` e `water_logged` contagem ≥ 5 | máx. |
+| **Sequência 7+** | `current_streak_range` ∈ `7-13`, `14-29`, `30+` | 30 dias |
+| **Idioma pt / en / es** | `app_language` = `pt` / `en` / `es` | máx. |
+
+Audiências levam até 24–48 h para começar a preencher e só contam usuários a partir da criação.

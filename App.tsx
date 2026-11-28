@@ -10,31 +10,28 @@ import { ChallengeScreen } from "./src/screens/ChallengeScreen";
 import { NotificationPromptScreen } from "./src/screens/NotificationPromptScreen";
 import { CelebrationOverlay } from "./src/screens/CelebrationOverlay";
 import { theme } from "./src/ui";
+import { openRoute, parseRoute, subscribeRoutes } from "./src/navigation/routes";
 
 type Sheet = "settings" | "challenge" | null;
-
-/** watertracker://challenge, watertracker://home (widget, push, In-App Event). */
-function routeFromUrl(url: string | null | undefined): Sheet | "home" | null {
-  if (!url) return null;
-  const path = url.replace(/^watertracker:\/\//, "").split(/[?#]/)[0].replace(/\/$/, "");
-  if (path === "challenge") return "challenge";
-  if (path === "settings") return "settings";
-  if (path === "home" || path === "") return "home";
-  return null;
-}
 
 function Root() {
   const { snapshot, supported, celebration, dismissCelebration, showNotificationPrompt } = useHydration();
   const [sheet, setSheet] = useState<Sheet>(null);
 
+  // Deep links (watertracker://home|challenge|settings from widget, In-App Event) and push
+  // payloads (data.screen) both go through the route bus.
   useEffect(() => {
-    const apply = (url: string | null | undefined) => {
-      const route = routeFromUrl(url);
-      if (route) setSheet(route === "home" ? null : route);
+    const unsubscribe = subscribeRoutes((route) => setSheet(route === "home" ? null : route));
+    const fromUrl = (url: string | null | undefined) => {
+      const route = parseRoute(url);
+      if (route) openRoute(route);
     };
-    Linking.getInitialURL().then(apply);
-    const sub = Linking.addEventListener("url", (e) => apply(e.url));
-    return () => sub.remove();
+    Linking.getInitialURL().then(fromUrl);
+    const sub = Linking.addEventListener("url", (e) => fromUrl(e.url));
+    return () => {
+      unsubscribe();
+      sub.remove();
+    };
   }, []);
 
   if (!supported) {

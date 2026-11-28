@@ -112,7 +112,13 @@
     "nextReminder": "Próximo lembrete: {{time}}",
     "noReminder": "Nenhum lembrete agendado para hoje.",
     "about": "Sobre",
-    "version": "Versão {{version}}"
+    "version": "Versão {{version}}",
+    "marketing": "Dicas e novidades",
+    "marketingHint": "Dicas de hidratação e novidades do app, no máximo uma vez por semana.",
+    "marketingNeedsPermission": "Ative as notificações para receber dicas e novidades.",
+    "privacy": "Privacidade",
+    "analytics": "Enviar dados de uso",
+    "analyticsHint": "Dados anônimos de uso (como telas e recursos usados) nos ajudam a melhorar o app. Nunca enviamos seu peso exato nem dados pessoais."
   },
   "duration": {
     "minutes": "{{n}} min",

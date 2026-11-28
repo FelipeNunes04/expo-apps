@@ -13,12 +13,16 @@
       "bundleIdentifier": "br.com.felipennunes04.watertracker",
       "appleTeamId": "UZBGRC8T87",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
       },
       "entitlements": {
         "com.apple.security.application-groups": [
           "group.br.com.felipennunes04.watertracker"
-        ]
+        ],
+        "aps-environment": "development"
       }
     },
     "android": {

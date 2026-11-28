@@ -1,7 +1,9 @@
 /**
- * Remote-tunable parameters with local defaults. Phase 1 serves the defaults;
- * Phase 2 fetches overrides from Firebase Remote Config.
+ * Remote-tunable parameters with local defaults (used offline, on first launch, or when Firebase
+ * is not configured). Overrides come from Firebase Remote Config.
  */
+import { withFirebase } from "../firebase";
+
 export type RemoteConfig = {
   reminder_interval_minutes: number;
   review_prompt_goal_count: number;
@@ -24,4 +26,24 @@ export function getConfig(): RemoteConfig {
 
 export function setConfig(values: Partial<RemoteConfig>) {
   current = { ...current, ...values };
+}
+
+/** Fetches and activates remote values (cached by the SDK, default 12 h). Never throws. */
+export async function refreshRemoteConfig(): Promise<void> {
+  await withFirebase(async ({ remoteConfig: rc }) => {
+    const instance = rc.getRemoteConfig();
+    await rc.fetchAndActivate(instance);
+    const next: Partial<RemoteConfig> = {};
+    for (const key of Object.keys(REMOTE_CONFIG_DEFAULTS) as (keyof RemoteConfig)[]) {
+      const value = rc.getValue(instance, key);
+      if (value.getSource() !== "remote") continue;
+      if (typeof REMOTE_CONFIG_DEFAULTS[key] === "boolean") {
+        (next as Record<string, unknown>)[key] = value.asBoolean();
+      } else {
+        const n = value.asNumber();
+        if (Number.isFinite(n) && n > 0) (next as Record<string, unknown>)[key] = n;
+      }
+    }
+    setConfig(next);
+  });
 }

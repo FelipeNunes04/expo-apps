@@ -1,24 +1,43 @@
 /**
- * Single entry point for product analytics. Screens call `analytics.track`
- * and never import a vendor SDK, so the backend can be swapped here alone.
- * Phase 1: logs in development only. Phase 2 wires Firebase.
+ * Single entry point for product analytics. Screens call `analytics.track` and never import a
+ * vendor SDK, so the backend can be swapped here alone (today: Firebase Analytics).
+ *
+ * Privacy rules enforced here and in callers:
+ * - no advertising identifiers (FirebaseAnalyticsCore, see plugins/withFirebasePrivacy.js);
+ * - no personal data; weight and goal are sent only as ranges (src/domain/hydration.ts);
+ * - the user can turn collection off in Settings ("Enviar dados de uso").
  */
+import { withFirebase } from "../firebase";
+
 export type EventParams = Record<string, string | number | boolean>;
 
 let enabled = true;
 
+/** Firebase params must be strings or numbers; booleans are sent as "true"/"false". */
+function normalize(params: EventParams): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
+  for (const [k, v] of Object.entries(params)) out[k] = typeof v === "boolean" ? String(v) : v;
+  return out;
+}
+
 export const analytics = {
   setEnabled(value: boolean) {
     enabled = value;
+    withFirebase(({ analytics: a }) => a.setAnalyticsCollectionEnabled(a.getAnalytics(), value));
   },
 
   track(name: string, params: EventParams = {}) {
-    if (!enabled) return;
     if (__DEV__) console.log(`[analytics] ${name}`, params);
+    if (!enabled) return;
+    withFirebase(({ analytics: a }) =>
+      // logEvent is overloaded per standard event; custom events go through the generic signature.
+      (a.logEvent as (x: unknown, n: string, p?: object) => Promise<void>)(a.getAnalytics(), name, normalize(params)),
+    );
   },
 
   setUserProperty(name: string, value: string) {
-    if (!enabled) return;
     if (__DEV__) console.log(`[analytics] user property ${name}=${value}`);
+    if (!enabled) return;
+    withFirebase(({ analytics: a }) => a.setUserProperty(a.getAnalytics(), name, value));
   },
 };

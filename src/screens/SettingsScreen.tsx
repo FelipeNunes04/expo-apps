@@ -32,6 +32,26 @@ export function SettingsScreen({ onClose }: Props) {
     analytics.track("settings_changed", { setting: key, value: typeof value === "number" || typeof value === "boolean" ? value : String(value) });
   }
 
+  const granted = notificationStatus === "granted" || notificationStatus === "provisional" || notificationStatus === "ephemeral";
+
+  const toggleMarketing = async (on: boolean) => {
+    if (on && !granted) {
+      const ok = await requestNotifications();
+      if (!ok) return;
+    }
+    change("marketingOptIn", on);
+  };
+
+  const toggleAnalytics = (on: boolean) => {
+    // Record the opt-out itself before collection stops; nothing is sent afterwards.
+    if (!on) change("analyticsEnabled", on);
+    else {
+      updateSettings({ analyticsEnabled: true });
+      analytics.setEnabled(true);
+      analytics.track("settings_changed", { setting: "analyticsEnabled", value: true });
+    }
+  };
+
   const toggleReminders = async (on: boolean) => {
     if (on && notificationStatus === "undetermined") await requestNotifications();
     change("notificationsEnabled", on);
@@ -126,6 +146,35 @@ export function SettingsScreen({ onClose }: Props) {
           ) : null}
         </Card>
 
+        <Text style={styles.section}>{t("settings.marketing")}</Text>
+        <Card theme={theme}>
+          <View style={styles.switchRow}>
+            <Text style={[styles.label, styles.flex]}>{t("settings.marketing")}</Text>
+            <Switch
+              value={settings.marketingOptIn && granted}
+              onValueChange={toggleMarketing}
+              disabled={notificationStatus === "denied"}
+              trackColor={{ true: theme.primary, false: undefined }}
+            />
+          </View>
+          <Text style={styles.hint}>
+            {notificationStatus === "denied" ? t("settings.marketingNeedsPermission") : t("settings.marketingHint")}
+          </Text>
+        </Card>
+
+        <Text style={styles.section}>{t("settings.privacy")}</Text>
+        <Card theme={theme}>
+          <View style={styles.switchRow}>
+            <Text style={[styles.label, styles.flex]}>{t("settings.analytics")}</Text>
+            <Switch
+              value={settings.analyticsEnabled}
+              onValueChange={toggleAnalytics}
+              trackColor={{ true: theme.primary, false: undefined }}
+            />
+          </View>
+          <Text style={styles.hint}>{t("settings.analyticsHint")}</Text>
+        </Card>
+
         <Text style={styles.section}>{t("settings.about")}</Text>
         <Text style={styles.version}>{t("settings.version", { version: snapshot!.appVersion })}</Text>
       </ScrollView>
@@ -145,7 +194,8 @@ const styles = StyleSheet.create({
   label: { color: theme.text, fontSize: 16, fontWeight: "600" },
   spaced: { marginTop: spacing.md, marginBottom: spacing.sm },
   divider: { height: 1, backgroundColor: theme.border, marginVertical: spacing.md },
-  switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.md },
+  flex: { flex: 1 },
   link: { alignItems: "center", marginTop: spacing.sm },
   linkText: { color: theme.primary, fontWeight: "700" },
   denied: { marginTop: spacing.md, padding: spacing.md, backgroundColor: "#FEF3C7", borderRadius: radius.md },

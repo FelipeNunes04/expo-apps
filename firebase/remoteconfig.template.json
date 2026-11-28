@@ -1,0 +1,24 @@
+{
+  "parameters": {
+    "reminder_interval_minutes": {
+      "defaultValue": { "value": "120" },
+      "description": "Intervalo padrão dos lembretes para NOVOS usuários (min). Usuários existentes mantêm a própria configuração.",
+      "valueType": "NUMBER"
+    },
+    "review_prompt_goal_count": {
+      "defaultValue": { "value": "3" },
+      "description": "Na N-ésima vez que o usuário bate a meta, pedir avaliação (no máximo 1x por versão).",
+      "valueType": "NUMBER"
+    },
+    "default_cup_ml": {
+      "defaultValue": { "value": "250" },
+      "description": "Copo padrão (ml) para NOVOS usuários: widget, notificação e Siri.",
+      "valueType": "NUMBER"
+    },
+    "show_healthkit_suggestion": {
+      "defaultValue": { "value": "true" },
+      "description": "Mostrar o card de sugestão do Apple Health / Health Connect após o onboarding.",
+      "valueType": "BOOLEAN"
+    }
+  }
+}
