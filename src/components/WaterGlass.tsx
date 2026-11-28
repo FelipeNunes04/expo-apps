@@ -34,7 +34,9 @@ export function WaterGlass({ progress, title, subtitle, caption, size = 240 }: P
 
   const height = level.interpolate({ inputRange: [0, 1], outputRange: [0, size] });
   const translateX = wave.interpolate({ inputRange: [0, 0.5, 1], outputRange: [-size * 0.25, 0, -size * 0.25] });
-  const waveOpacity = level.interpolate({ inputRange: [0, 0.03], outputRange: [0, 1], extrapolate: "clamp" });
+  // Plain value, NOT derived from `level`: the wave view is animated with the native driver
+  // (translateX) and mixing a JS-driven `level` into it crashes the next level animation.
+  const waveOpacity = progress > 0 ? 1 : 0;
   const filled = progress >= 0.55;
 
   return (
