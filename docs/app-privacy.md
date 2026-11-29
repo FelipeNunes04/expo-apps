@@ -35,7 +35,7 @@ publicidade, não usa IDFA e não compartilha com data brokers.
 
 ## Privacy Policy URL
 
-Publique `marketing/privacy-policy/pt-BR.md` (e en/es) e coloque a URL em
+A URL atual (en-US) é a página do Notion https://app.notion.com/p/Pol-tica-de-Privacidade-Contador-de-gua-38177c9c642480158d8cd837ebc8b875 — substitua o conteúdo dela pelo texto de `marketing/privacy-policy/` (pt-BR, en, es) e confira a URL em
 *App Information › Privacy Policy URL* (é por localização; pode ser a mesma URL com as 3 línguas).
 
 ## Google Play (Fase 7) — mesmo raciocínio no Data Safety

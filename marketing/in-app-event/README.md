@@ -4,7 +4,7 @@ Rascunho para App Store Connect › In-App Events. **Não publicar sem revisão.
 
 | Campo | Valor |
 |---|---|
-| Reference name | Desafio 30 dias 2027 |
+| Reference name | Desafio 30 dias 2027 (rascunho criado no ASC, id 6840787893) |
 | Event badge | **Challenge** |
 | Event deep link | `watertracker://challenge` |
 | Purpose | Attract new users + keep active users informed |
