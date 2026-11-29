@@ -87,11 +87,12 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 8 },
   },
   water: { width: "100%", backgroundColor: theme.primary },
-  wave: { position: "absolute", left: 0, backgroundColor: "#22B8D6" },
+  // Close to the water colour so text crossing the waterline stays readable.
+  wave: { position: "absolute", left: 0, backgroundColor: "#16A2BF" },
   labels: { position: "absolute", top: 0, left: 0, right: 0, bottom: "16%", alignItems: "center", justifyContent: "center", paddingHorizontal: 24 },
   title: { fontSize: 44, fontWeight: "800", color: theme.primaryDark, fontVariant: ["tabular-nums"] },
   subtitle: { fontSize: 16, fontWeight: "600", color: theme.textSecondary, marginTop: 2 },
   caption: { fontSize: 14, fontWeight: "500", color: theme.textSecondary, marginTop: 6 },
-  onWater: { color: "#FFFFFF" },
-  onWaterSoft: { color: "#E0FBFF" },
+  onWater: { color: "#FFFFFF", textShadowColor: "rgba(8,51,68,0.35)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 4 },
+  onWaterSoft: { color: "#E0FBFF", textShadowColor: "rgba(8,51,68,0.3)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
 });

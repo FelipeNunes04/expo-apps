@@ -8,6 +8,7 @@ public class HydrationAppDelegateSubscriber: ExpoAppDelegateSubscriber {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+    ScreenshotSeed.applyIfRequested()
     let center = UNUserNotificationCenter.current()
     center.delegate = HydrationNotificationDelegate.shared
     if let state = HydrationStore.shared.load() {
