@@ -168,7 +168,14 @@
     "suggestionTitle": "Conectar ao Apple Health?",
     "suggestionBody": "Salve automaticamente cada copo no app Saúde. Você pode desligar quando quiser.",
     "connect": "Conectar",
-    "later": "Agora não"
+    "later": "Agora não",
+    "androidTitle": "Health Connect",
+    "androidToggle": "Salvar no Health Connect",
+    "androidHint": "Cada copo registrado aqui também é salvo no Health Connect, em Nutrição › Hidratação.",
+    "androidDenied": "Permita o acesso em Health Connect › Permissões de apps › Contador de Água.",
+    "androidUnavailable": "Instale ou atualize o app Health Connect para usar este recurso.",
+    "androidSuggestionTitle": "Conectar ao Health Connect?",
+    "androidSuggestionBody": "Salve automaticamente cada copo no Health Connect. Você pode desligar quando quiser."
   },
   "platform": {
     "appName": "Contador de Água",
@@ -188,6 +195,10 @@
     "phraseLog2": "Registrar água no ${applicationName}",
     "phraseLog3": "Bebi água no ${applicationName}",
     "phraseToday1": "Quanto bebi de água no ${applicationName}",
-    "phraseToday2": "Minha água de hoje no ${applicationName}"
+    "phraseToday2": "Minha água de hoje no ${applicationName}",
+    "channelReminders": "Lembretes",
+    "channelTips": "Dicas e novidades",
+    "tileLabel": "+1 copo",
+    "healthName": "Health Connect"
   }
 }

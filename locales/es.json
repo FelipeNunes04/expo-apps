@@ -168,7 +168,14 @@
     "suggestionTitle": "¿Conectar con Apple Health?",
     "suggestionBody": "Guarda automáticamente cada vaso en la app Salud. Puedes desactivarlo cuando quieras.",
     "connect": "Conectar",
-    "later": "Ahora no"
+    "later": "Ahora no",
+    "androidTitle": "Health Connect",
+    "androidToggle": "Guardar en Health Connect",
+    "androidHint": "Cada vaso que registras aquí también se guarda en Health Connect, en Nutrición › Hidratación.",
+    "androidDenied": "Permite el acceso en Health Connect › Permisos de apps › Beber Agua.",
+    "androidUnavailable": "Instala o actualiza la app Health Connect para usar esta función.",
+    "androidSuggestionTitle": "¿Conectar con Health Connect?",
+    "androidSuggestionBody": "Guarda automáticamente cada vaso en Health Connect. Puedes desactivarlo cuando quieras."
   },
   "platform": {
     "appName": "Beber Agua",
@@ -188,6 +195,10 @@
     "phraseLog2": "Registrar agua en ${applicationName}",
     "phraseLog3": "Tomé agua en ${applicationName}",
     "phraseToday1": "Cuánta agua tomé en ${applicationName}",
-    "phraseToday2": "Mi agua de hoy en ${applicationName}"
+    "phraseToday2": "Mi agua de hoy en ${applicationName}",
+    "channelReminders": "Recordatorios",
+    "channelTips": "Consejos y novedades",
+    "tileLabel": "+1 vaso",
+    "healthName": "Health Connect"
   }
 }

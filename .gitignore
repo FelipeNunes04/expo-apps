@@ -42,3 +42,11 @@ yarn-error.*
 # Claude Code local settings
 .claude/settings.local.json
 firebase-debug.log
+
+# Signing keys and service accounts (never commit)
+/secrets
+credentials.json
+
+# Gradle outputs of local native modules
+modules/*/android/build/
+modules/*/android/.gradle/

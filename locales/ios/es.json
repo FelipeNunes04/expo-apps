@@ -1,5 +1,10 @@
 {
-  "CFBundleDisplayName": "Beber Agua",
-  "NSHealthUpdateUsageDescription": "Beber Agua guarda cada vaso que registras en la app Salud (Agua), junto con tus otros datos de salud.",
-  "NSHealthShareUsageDescription": "Beber Agua solo escribe agua en la app Salud. No lee tus datos de salud."
+  "ios": {
+    "CFBundleDisplayName": "Beber Agua",
+    "NSHealthUpdateUsageDescription": "Beber Agua guarda cada vaso que registras en la app Salud (Agua), junto con tus otros datos de salud.",
+    "NSHealthShareUsageDescription": "Beber Agua solo escribe agua en la app Salud. No lee tus datos de salud."
+  },
+  "android": {
+    "app_name": "Beber Agua"
+  }
 }

@@ -1,7 +1,7 @@
 import { requireOptionalNativeModule, type EventSubscription } from "expo-modules-core";
 
 export type Unit = "ml" | "oz";
-export type LogSource = "app" | "widget" | "siri" | "notification_action" | "legacy";
+export type LogSource = "app" | "widget" | "siri" | "notification_action" | "tile" | "legacy";
 export type NotificationStatus = "undetermined" | "denied" | "granted" | "provisional" | "ephemeral";
 
 export type Settings = {

@@ -1,0 +1,39 @@
+// Native core for Android: store, reminders, notification action, Glance widget, Quick Settings
+// tile and Health Connect. Mirrors modules/hydration-core/ios (same JSON schema and rules).
+buildscript {
+  repositories { google(); mavenCentral() }
+  dependencies {
+    // Compose compiler plugin for Jetpack Glance; must match the project's Kotlin version (RN 0.88: 2.2.0).
+    classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:${rootProject.ext.has('kotlinVersion') ? rootProject.ext.get('kotlinVersion') : '2.2.0'}"
+  }
+}
+
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+group = 'br.com.felipennunes04.watertracker'
+version = '1.0.0'
+
+android {
+  namespace "br.com.felipennunes04.watertracker.core"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+    consumerProguardFiles "consumer-rules.pro"
+  }
+  buildFeatures { compose true }
+}
+
+dependencies {
+  implementation "androidx.glance:glance-appwidget:1.1.1"
+  implementation "androidx.glance:glance-material3:1.1.1"
+  implementation "androidx.health.connect:connect-client:1.1.0"
+  implementation "androidx.core:core-ktx:1.15.0"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
+  // Glance 1.1 pulls WorkManager 2.7.1 (Room 2.2), whose WorkDatabase cannot be instantiated in
+  // R8-minified release builds here ("Failed to create an instance of WorkDatabase"). Pin a current one.
+  implementation "androidx.work:work-runtime-ktx:2.10.1"
+}

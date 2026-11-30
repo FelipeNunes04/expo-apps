@@ -14,7 +14,8 @@
       "banner",
       "list",
       "sound"
-    ]
+    ],
+    "messaging_android_notification_channel_id": "tips"
   },
   "remoteconfig": {
     "template": "firebase/remoteconfig.template.json"

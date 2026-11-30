@@ -8,13 +8,14 @@ import { Button, Card, spacing, theme } from "../ui";
 /** One-time, dismissible suggestion to connect Apple Health. Never blocks the app. */
 export function HealthSuggestionCard() {
   const { snapshot, connectHealth, updateOnboarding } = useHydration();
-  if (!snapshot || Platform.OS !== "ios") return null;
+  if (!snapshot || (Platform.OS !== "ios" && Platform.OS !== "android")) return null;
   const { onboarding, settings } = snapshot;
   if (onboarding.healthKitSuggestionShown || settings.healthKitEnabled) return null;
   if (!getConfig().show_healthkit_suggestion || !HydrationCore.getHealthStatus().available) return null;
   // Only after the first log, so the first screen stays focused on drinking water.
   if (snapshot.progress.totalLogs < 1) return null;
 
+  const android = Platform.OS === "android";
   const dismiss = () => updateOnboarding({ healthKitSuggestionShown: true });
 
   return (
@@ -22,8 +23,8 @@ export function HealthSuggestionCard() {
       <View style={styles.row}>
         <Text style={styles.icon}>❤️</Text>
         <View style={styles.main}>
-          <Text style={styles.title}>{t("health.suggestionTitle")}</Text>
-          <Text style={styles.body}>{t("health.suggestionBody")}</Text>
+          <Text style={styles.title}>{t(android ? "health.androidSuggestionTitle" : "health.suggestionTitle")}</Text>
+          <Text style={styles.body}>{t(android ? "health.androidSuggestionBody" : "health.suggestionBody")}</Text>
         </View>
       </View>
       <View style={styles.actions}>

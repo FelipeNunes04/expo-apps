@@ -9,8 +9,18 @@ const firebase = require("./firebase/config") as { hasIos: boolean; hasAndroid: 
 export default ({ config }: ConfigContext): ExpoConfig => {
   const plugins: NonNullable<ExpoConfig["plugins"]> = [
     ...(config.plugins ?? []),
-    // RNFirebase 27 (Firebase Apple SDK 13+, SPM only) requires dynamic frameworks.
-    ["expo-build-properties", { ios: { useFrameworks: "dynamic" } }],
+    [
+      "expo-build-properties",
+      {
+        // RNFirebase 27 (Firebase Apple SDK 13+, SPM only) requires dynamic frameworks.
+        ios: { useFrameworks: "dynamic" },
+        // minSdk 26: Health Connect client. targetSdk 36: runtime behavior / Play requirement.
+        // compileSdk 37: Expo SDK 58 modules are built against API 37 (AAR metadata check);
+        // compiling against newer APIs does not change runtime behavior.
+        android: { minSdkVersion: 26, compileSdkVersion: 37, targetSdkVersion: 36 },
+      },
+    ],
+    "./plugins/withAndroidAppName",
   ];
 
   if (firebase.hasIos || firebase.hasAndroid) {

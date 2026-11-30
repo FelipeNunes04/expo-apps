@@ -168,7 +168,14 @@
     "suggestionTitle": "Connect to Apple Health?",
     "suggestionBody": "Automatically save every glass to the Health app. You can turn it off anytime.",
     "connect": "Connect",
-    "later": "Not now"
+    "later": "Not now",
+    "androidTitle": "Health Connect",
+    "androidToggle": "Save to Health Connect",
+    "androidHint": "Every glass you log here is also saved to Health Connect, under Nutrition › Hydration.",
+    "androidDenied": "Allow access in Health Connect › App permissions › Water Tracker.",
+    "androidUnavailable": "Install or update the Health Connect app to use this feature.",
+    "androidSuggestionTitle": "Connect to Health Connect?",
+    "androidSuggestionBody": "Automatically save every glass to Health Connect. You can turn it off anytime."
   },
   "platform": {
     "appName": "Water Tracker",
@@ -188,6 +195,10 @@
     "phraseLog2": "Log water in ${applicationName}",
     "phraseLog3": "I drank water in ${applicationName}",
     "phraseToday1": "How much water did I drink in ${applicationName}",
-    "phraseToday2": "My water today in ${applicationName}"
+    "phraseToday2": "My water today in ${applicationName}",
+    "channelReminders": "Reminders",
+    "channelTips": "Tips and news",
+    "tileLabel": "+1 glass",
+    "healthName": "Health Connect"
   }
 }

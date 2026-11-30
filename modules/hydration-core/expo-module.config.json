@@ -1,7 +1,19 @@
 {
-  "platforms": ["apple"],
+  "platforms": [
+    "apple",
+    "android"
+  ],
   "apple": {
-    "modules": ["HydrationCoreModule"],
-    "appDelegateSubscribers": ["HydrationAppDelegateSubscriber"]
+    "modules": [
+      "HydrationCoreModule"
+    ],
+    "appDelegateSubscribers": [
+      "HydrationAppDelegateSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "br.com.felipennunes04.watertracker.core.HydrationCoreModule"
+    ]
   }
 }

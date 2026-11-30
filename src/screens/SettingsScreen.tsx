@@ -27,6 +27,10 @@ const INTERVAL_OPTIONS = [60, 90, 120, 150, 180, 240];
 
 type Props = { onClose: () => void };
 
+/** Apple Health on iOS, Health Connect on Android: same feature, platform names. */
+const hk = (key: string) =>
+  Platform.OS === "android" ? `health.android${key.charAt(0).toUpperCase()}${key.slice(1)}` : `health.${key}`;
+
 export function SettingsScreen({ onClose }: Props) {
   const { snapshot, updateSettings, notificationStatus, requestNotifications, connectHealth } = useHydration();
   const [health, setHealth] = useState(() => HydrationCore.getHealthStatus());
@@ -190,12 +194,12 @@ export function SettingsScreen({ onClose }: Props) {
           ) : null}
         </Card>
 
-        {Platform.OS === "ios" && (
+        {(Platform.OS === "ios" || Platform.OS === "android") && (
           <>
-            <Text style={styles.section}>{t("health.title")}</Text>
+            <Text style={styles.section}>{t(hk("title"))}</Text>
             <Card theme={theme}>
               <View style={styles.switchRow}>
-                <Text style={[styles.label, styles.flex]}>❤️  {t("health.toggle")}</Text>
+                <Text style={[styles.label, styles.flex]}>❤️  {t(hk("toggle"))}</Text>
                 <Switch
                   value={settings.healthKitEnabled && health.authorized}
                   onValueChange={toggleHealth}
@@ -204,7 +208,7 @@ export function SettingsScreen({ onClose }: Props) {
                 />
               </View>
               <Text style={styles.hint}>
-                {!health.available ? t("health.unavailable") : healthDenied ? t("health.denied") : t("health.hint")}
+                {!health.available ? t(hk("unavailable")) : healthDenied ? t(hk("denied")) : t(hk("hint"))}
               </Text>
             </Card>
           </>
