@@ -29,7 +29,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   return {
     ...config,
-    name: config.name ?? "Contador de Água",
+    name: config.name ?? "Contador de Agua",
     slug: config.slug ?? "water-tracker",
     ios: {
       ...config.ios,

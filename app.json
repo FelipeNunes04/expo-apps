@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Contador de Água",
+    "name": "Contador de Agua",
     "slug": "water-tracker",
     "owner": "felipennunes04",
     "version": "1.1.0",
@@ -18,7 +18,8 @@
           "remote-notification"
         ],
         "NSHealthUpdateUsageDescription": "Water Tracker saves each glass you log to Apple Health (Water) so your intake shows up alongside your other health data.",
-        "NSHealthShareUsageDescription": "Water Tracker only writes water to Apple Health. It does not read your health data."
+        "NSHealthShareUsageDescription": "Water Tracker only writes water to Apple Health. It does not read your health data.",
+        "CFBundleDisplayName": "Contador de Água"
       },
       "entitlements": {
         "com.apple.security.application-groups": [
