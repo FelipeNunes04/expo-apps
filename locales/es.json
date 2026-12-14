@@ -100,6 +100,7 @@
     "weight": "Peso",
     "cup": "Vaso habitual",
     "cupHint": "Se usa en el widget, la notificación y Siri.",
+    "cupHintAndroid": "Se usa en el widget, la notificación y el mosaico de configuración rápida.",
     "schedule": "Horarios",
     "wake": "Me despierto a las",
     "sleep": "Me duermo a las",

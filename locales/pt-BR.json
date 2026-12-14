@@ -100,6 +100,7 @@
     "weight": "Peso",
     "cup": "Copo padrão",
     "cupHint": "Usado no widget, na notificação e na Siri.",
+    "cupHintAndroid": "Usado no widget, na notificação e no bloco de Configurações rápidas.",
     "schedule": "Horários",
     "wake": "Acordo às",
     "sleep": "Durmo às",

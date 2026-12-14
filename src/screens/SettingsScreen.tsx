@@ -130,7 +130,7 @@ export function SettingsScreen({ onClose }: Props) {
             onChange={(v) => change("cupMl", v)}
             format={(v) => formatCup(v, unit, locale).slice(1)}
           />
-          <Text style={styles.hint}>{t("settings.cupHint")}</Text>
+          <Text style={styles.hint}>{t(Platform.OS === "android" ? "settings.cupHintAndroid" : "settings.cupHint")}</Text>
         </Card>
 
         <Text style={styles.section}>{t("settings.unit")}</Text>

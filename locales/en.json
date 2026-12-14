@@ -100,6 +100,7 @@
     "weight": "Weight",
     "cup": "Default glass",
     "cupHint": "Used by the widget, the notification and Siri.",
+    "cupHintAndroid": "Used by the widget, the notification and the Quick Settings tile.",
     "schedule": "Schedule",
     "wake": "I wake up at",
     "sleep": "I go to bed at",
