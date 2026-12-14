@@ -55,4 +55,4 @@ usage data sent to Firebase, contact us at the email below.
 
 ## Contact
 
-[CONTACT EMAIL]
+felipennunes04@icloud.com

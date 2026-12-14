@@ -57,4 +57,4 @@ dados de uso enviados ao Firebase, entre em contato pelo e-mail abaixo.
 
 ## Contato
 
-[E-MAIL DE CONTATO]
+felipennunes04@icloud.com

@@ -57,4 +57,4 @@ eliminación de los datos de uso enviados a Firebase, escríbenos al correo de a
 
 ## Contacto
 
-[CORREO DE CONTACTO]
+felipennunes04@icloud.com
