@@ -1,6 +1,6 @@
 # Privacy Policy — Water Tracker (Contador de Água)
 
-Last updated: November 28, 2026 (version 1.1)
+Last updated: December 21, 2026 (version 1.1.1)
 
 Water Tracker (the "app") helps you drink enough water. This policy explains what data the app uses and why.
 

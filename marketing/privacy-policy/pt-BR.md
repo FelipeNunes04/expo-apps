@@ -1,6 +1,6 @@
 # Política de Privacidade — Contador de Água
 
-Última atualização: 28 de novembro de 2026 (versão 1.1)
+Última atualização: 21 de dezembro de 2026 (versão 1.1.1)
 
 O Contador de Água ("app") foi feito para ajudar você a beber água. Esta política explica quais dados
 o app usa e por quê.
