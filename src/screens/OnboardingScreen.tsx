@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { analytics } from "../analytics";
+import { useScreenView } from "../analytics/useScreenView";
 import { Stepper } from "../components/Controls";
 import { clamp, formatAmount, fromMinutes, goalFromWeight, KG_PER_LB, MAX_GOAL_ML, MIN_GOAL_ML, toMinutes, weightRange } from "../domain/hydration";
 import { locale, region, t } from "../i18n";
@@ -25,6 +26,7 @@ export function OnboardingScreen() {
   const [goalFromWeightUsed, setGoalFromWeightUsed] = useState(false);
 
   const step = steps[index];
+  useScreenView(`onboarding_${step}`);
   const parsed = Number(weightText.replace(",", "."));
   const weightKg = Number.isFinite(parsed) && parsed > 0 ? (usesPounds ? parsed * KG_PER_LB : parsed) : undefined;
   const weightValid = weightKg != null && weightKg >= 25 && weightKg <= 300;

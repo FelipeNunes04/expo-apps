@@ -50,6 +50,7 @@ argumento `-FIRDebugEnabled`).
 | Evento | Parâmetros | Quando |
 |---|---|---|
 | `first_open` | (automático do Firebase) | primeira abertura |
+| `screen_view` | `screen_name`, `screen_class` (iguais) | mudou de tela ou voltou do segundo plano (ver Telas) |
 | `onboarding_started` | `mode` (`full`\|`schedule_only`) | abriu o onboarding |
 | `onboarding_completed` | `daily_goal_ml`, `weight_range`, `mode` | concluiu |
 | `notification_preprompt_shown` | — | tela própria de permissão (após o 1º registro) |
@@ -68,6 +69,17 @@ argumento `-FIRDebugEnabled`).
 | `settings_changed` | `setting`, `value` | mudou uma configuração |
 
 Booleans são enviados como texto `"true"`/`"false"` (limitação de parâmetros do GA4).
+
+### Telas
+
+`useScreenView` (`src/analytics/useScreenView.ts`) envia o nome da tela atual: `onboarding_weight`,
+`onboarding_schedule`, `onboarding_goal`, `home`, `settings`, `challenge`, `goal_celebration`,
+`notification_prompt`. Tela nova: inclua o nome em `ScreenName` e no cálculo em `App.tsx`.
+
+O relatório automático fica desligado no `firebase.json`
+(`google_analytics_automatic_screen_reporting_enabled`), porque só enxerga classes nativas como
+`ExpoRootViewController`. Mudar essa chave exige um build nativo novo. Até a 1.1.1 os relatórios
+mostram essas classes no lugar dos nomes.
 
 ### Registrar dimensões personalizadas
 

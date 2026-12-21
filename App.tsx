@@ -10,6 +10,7 @@ import { ChallengeScreen } from "./src/screens/ChallengeScreen";
 import { NotificationPromptScreen } from "./src/screens/NotificationPromptScreen";
 import { CelebrationOverlay } from "./src/screens/CelebrationOverlay";
 import { theme } from "./src/ui";
+import { useScreenView } from "./src/analytics/useScreenView";
 import { openRoute, parseRoute, subscribeRoutes } from "./src/navigation/routes";
 
 type Sheet = "settings" | "challenge" | null;
@@ -33,6 +34,14 @@ function Root() {
       sub.remove();
     };
   }, []);
+
+  const notificationPromptVisible = showNotificationPrompt && !celebration && sheet === null;
+
+  // Onboarding reports its own steps.
+  const ready = supported && snapshot?.onboarding.completed;
+  useScreenView(
+    !ready ? null : celebration ? "goal_celebration" : (sheet ?? (notificationPromptVisible ? "notification_prompt" : "home")),
+  );
 
   if (!supported) {
     return (
@@ -58,7 +67,7 @@ function Root() {
         {sheet === "challenge" && <ChallengeScreen onClose={() => setSheet(null)} />}
       </Modal>
       <CelebrationOverlay result={celebration} onClose={dismissCelebration} />
-      <NotificationPromptScreen visible={showNotificationPrompt && !celebration && sheet === null} />
+      <NotificationPromptScreen visible={notificationPromptVisible} />
     </>
   );
 }

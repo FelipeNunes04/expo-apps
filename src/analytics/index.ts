@@ -11,6 +11,17 @@ import { withFirebase } from "../firebase";
 
 export type EventParams = Record<string, string | number | boolean>;
 
+/** Screen names shown in GA4 reports. Keep them stable: renaming one splits its history. */
+export type ScreenName =
+  | "onboarding_weight"
+  | "onboarding_schedule"
+  | "onboarding_goal"
+  | "home"
+  | "settings"
+  | "challenge"
+  | "goal_celebration"
+  | "notification_prompt";
+
 let enabled = true;
 
 /** Firebase params must be strings or numbers; booleans are sent as "true"/"false". */
@@ -33,6 +44,16 @@ export const analytics = {
       // logEvent is overloaded per standard event; custom events go through the generic signature.
       (a.logEvent as (x: unknown, n: string, p?: object) => Promise<void>)(a.getAnalytics(), name, normalize(params)),
     );
+  },
+
+  /**
+   * Native automatic screen reporting is off (firebase.json): it only sees React Native's host
+   * view controllers. screen_class is sent too, otherwise Firebase fills it with that class.
+   */
+  screen(name: ScreenName) {
+    if (__DEV__) console.log(`[analytics] screen_view ${name}`);
+    if (!enabled) return;
+    withFirebase(({ analytics: a }) => a.logScreenView(a.getAnalytics(), { screen_name: name, screen_class: name }));
   },
 
   setUserProperty(name: string, value: string) {
