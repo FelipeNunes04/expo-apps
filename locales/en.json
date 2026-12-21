@@ -119,7 +119,7 @@
     "marketingNeedsPermission": "Turn on notifications to get tips and news.",
     "privacy": "Privacy",
     "analytics": "Share usage data",
-    "analyticsHint": "Anonymous usage data (like screens and features used) helps us improve the app. We never send your exact weight or personal data.",
+    "analyticsHint": "Anonymous usage data (like screens and features used) and crash reports help us improve the app. We never send your exact weight or personal data.",
     "unit": "Unit",
     "unitMl": "Milliliters (ml)",
     "unitOz": "Ounces (oz)"

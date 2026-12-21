@@ -16,6 +16,7 @@ import {
 } from "../../modules/hydration-core";
 import { analytics } from "../analytics";
 import { reportUserProperties } from "../analytics/userProperties";
+import { crash } from "../crash";
 import { getConfig, refreshRemoteConfig } from "../config/remoteConfig";
 import { listenPushOpens, syncPushTopics } from "../push";
 import { LEGACY_KEY, legacyToImport } from "../domain/legacy";
@@ -83,6 +84,7 @@ async function boot(): Promise<Snapshot> {
     });
   }
   analytics.setEnabled(snap.settings.analyticsEnabled);
+  crash.setEnabled(snap.settings.analyticsEnabled);
   HydrationCore.setNativeTexts(nativeTexts());
   return HydrationCore.refresh() ?? snap;
 }
@@ -137,11 +139,13 @@ export function HydrationProvider({ children }: { children: ReactNode }) {
     };
   }, [refreshNotificationStatus]);
 
-  // Usage-data opt-out and push topics follow the settings and the permission.
+  // Usage-data opt-out (analytics and crash reports) and push topics follow the settings and the permission.
   const analyticsEnabled = snapshot?.settings.analyticsEnabled;
   const marketingOptIn = snapshot?.settings.marketingOptIn ?? false;
   useEffect(() => {
-    if (analyticsEnabled !== undefined) analytics.setEnabled(analyticsEnabled);
+    if (analyticsEnabled === undefined) return;
+    analytics.setEnabled(analyticsEnabled);
+    crash.setEnabled(analyticsEnabled);
   }, [analyticsEnabled]);
   useEffect(() => {
     if (!snapshot) return;

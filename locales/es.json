@@ -119,7 +119,7 @@
     "marketingNeedsPermission": "Activa las notificaciones para recibir consejos y novedades.",
     "privacy": "Privacidad",
     "analytics": "Enviar datos de uso",
-    "analyticsHint": "Los datos de uso anónimos (como pantallas y funciones usadas) nos ayudan a mejorar la app. Nunca enviamos tu peso exacto ni datos personales.",
+    "analyticsHint": "Los datos de uso anónimos (como pantallas y funciones usadas) y los informes de fallos nos ayudan a mejorar la app. Nunca enviamos tu peso exacto ni datos personales.",
     "unit": "Unidad",
     "unitMl": "Mililitros (ml)",
     "unitOz": "Onzas (oz)"

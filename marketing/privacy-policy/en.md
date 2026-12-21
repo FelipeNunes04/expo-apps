@@ -27,6 +27,13 @@ model, OS and app version, and approximate location (country/city) derived from 
   other companies' apps and websites.
 - You can turn this off in **Settings › Privacy › Share usage data**.
 
+## Crash reports — Google Firebase Crashlytics
+
+When the app crashes, we send a technical report to Google Firebase Crashlytics so we can fix the
+problem: where in the code the error happened, device model, OS and app version, memory state and an
+installation identifier. The report does not include your name, email or water logs. The same
+**Share usage data** setting turns this off.
+
 ## Notifications
 
 - **Reminders** are scheduled on your device, based on the times you chose.

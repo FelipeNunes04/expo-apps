@@ -14,12 +14,17 @@ uso enviados ao Firebase podem ser excluídos por pedido no e-mail de contato da
 | Tipo de dado | Coletado | Compartilhado | Opcional? | Finalidades |
 |---|---|---|---|---|
 | **Atividade no app › Interações no app** | Sim | Não | **Sim** (Configurações › Enviar dados de uso) | Análise |
+| **Informações e desempenho do app › Registros de falhas** | Sim (Crashlytics) | Não | Sim (mesmo toggle) | Análise |
+| **Informações e desempenho do app › Diagnóstico** | Sim (Crashlytics: modelo, versão do sistema, memória) | Não | Sim (mesmo toggle) | Análise |
 | **Identificadores do dispositivo ou outros IDs** | Sim | Não | Não (necessário para notificações push) | Funcionalidade do app, Análise |
 | **Local › Local aproximado** | Sim (derivado do IP pelo Google Analytics) | Não | Sim (mesmo toggle) | Análise |
 
 Não marcar: informações pessoais, financeiras, saúde e condicionamento físico (o registro de água e o
 peso ficam no aparelho; o Health Connect é escrita local), mensagens, fotos, arquivos, agenda,
-contatos, histórico de navegação, informações de apps e desempenho (não usamos Crashlytics).
+contatos, histórico de navegação.
+
+Os dois tipos de "Informações e desempenho do app" valem a partir do primeiro build com Crashlytics
+(o 1.1.0 (6) não tem).
 
 "Compartilhado" = Não: o Google Firebase atua como **provedor de serviço** (processador), o que o Google
 Play não considera compartilhamento.

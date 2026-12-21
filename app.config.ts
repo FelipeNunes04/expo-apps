@@ -24,7 +24,12 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   ];
 
   if (firebase.hasIos || firebase.hasAndroid) {
-    plugins.push("@react-native-firebase/app", "@react-native-firebase/messaging", "./plugins/withFirebasePrivacy");
+    plugins.push(
+      "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/messaging",
+      "./plugins/withFirebasePrivacy",
+    );
   }
 
   return {

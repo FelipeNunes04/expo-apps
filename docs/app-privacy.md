@@ -1,6 +1,7 @@
 # App Privacy (App Store Connect) — respostas
 
-Base: o que o app envia para fora do aparelho na versão 1.1.0. Fonte para o Firebase:
+Base: o que o app envia para fora do aparelho a partir da primeira versão com Crashlytics (a
+1.1.0 publicada na App Store ainda não tem). Fonte para o Firebase:
 https://firebase.google.com/docs/ios/app-store-data-collection e
 https://support.google.com/analytics/answer/10285841
 
@@ -8,7 +9,6 @@ O que **não** sai do aparelho (portanto **não** é "coletado" na definição d
 - Peso, meta, registros de água, horários: ficam no App Group do aparelho.
 - Apple Health: o app só **grava** água no app Saúde, localmente. Não lê nada e não envia nada a
   servidores. Por isso **Health & Fitness não deve ser marcado**.
-- Sem Crashlytics/Performance, então **Diagnostics não deve ser marcado**.
 - Sem login, sem e-mail, sem nome, sem IDFA, sem App Tracking Transparency.
 
 ## Tela "Data Collection"
@@ -21,10 +21,11 @@ Marque exatamente estes tipos:
 |---|---|---|---|---|
 | **Identifiers › Device ID** | ID de instalação do Firebase / token FCM (push) e app instance ID do Analytics | **App Functionality** (push) e **Analytics** | **No** | **No** |
 | **Usage Data › Product Interaction** | eventos como `water_logged`, `goal_reached`, telas | **Analytics** | **No** | **No** |
+| **Diagnostics › Crash Data** | relatórios de falha do Firebase Crashlytics (pilha de chamadas, modelo, versão do sistema e do app) | **App Functionality** | **No** | **No** |
 | **Location › Coarse Location** | o Google Analytics deriva país/cidade aproximados do IP para os relatórios | **Analytics** | **No** | **No** |
 
 Não marque: Contact Info, Health & Fitness, Financial Info, Location › Precise Location, Sensitive
-Info, Contacts, User Content, Browsing/Search History, Purchases, Diagnostics, Other Data.
+Info, Contacts, User Content, Browsing/Search History, Purchases, Diagnostics › Performance Data, Other Data.
 
 Sobre "Linked to the user": o app não tem conta nem login e não associa os dados a nenhuma
 identidade (nome, e-mail, telefone). Se preferir a postura mais conservadora da Apple ("vinculado
@@ -41,7 +42,7 @@ A URL atual (en-US) é a página do Notion https://app.notion.com/p/Pol-tica-de-
 ## Google Play (Fase 7) — mesmo raciocínio no Data Safety
 
 - Coletado: **Device or other IDs** (push/analytics), **App interactions** (analytics),
-  **Approximate location** (analytics, derivado do IP). Não compartilhado com terceiros para
+  **Approximate location** (analytics, derivado do IP), **Crash logs** e **Diagnostics** (Crashlytics). Não compartilhado com terceiros para
   publicidade; criptografado em trânsito; o usuário pode desligar o envio de dados de uso.
 - Health Connect: só escrita local de hidratação, não sai do aparelho → não declarar como coletado,
   mas a **declaração de uso do Health Connect** no Play Console é obrigatória.

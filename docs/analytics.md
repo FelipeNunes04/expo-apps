@@ -3,10 +3,11 @@
 Projeto Firebase: **`contador-de-agua-app`** (apps iOS `1:659291334340:ios:a7f137ff6c38691fe90b91` e
 Android `1:659291334340:android:68f1946e9abe4132e90b91`).
 
-## Antes de tudo: ligar o Google Analytics no projeto
+## Vínculo com o Google Analytics
 
-O projeto foi criado pela CLI/MCP, que **não vincula o Google Analytics**. Sem isso nenhum evento é
-coletado:
+**Feito em 2026-12-20, 22:02** (propriedade `571133426`). O projeto foi criado pela CLI/MCP, que não
+vincula o Google Analytics, então não há dados anteriores a essa data, embora a 1.1 esteja na
+App Store desde 2026-11-30. Passos, caso precise refazer:
 
 1. Console do Firebase → ⚙️ Configurações do projeto → **Integrações** → Google Analytics → **Ativar**.
 2. Crie (ou escolha) uma conta do Analytics, local de dados **Brasil**, e aceite os termos.
@@ -36,6 +37,13 @@ argumento `-FIRDebugEnabled`).
 - Nada de dados pessoais. Peso e meta só como faixas (`60-70kg`, `2-2.5L`).
 - Configurações → **Enviar dados de uso** desliga a coleta (`setAnalyticsCollectionEnabled(false)`);
   o próprio `settings_changed` do opt-out é o último evento enviado.
+
+## Crashlytics
+
+- `src/crash/index.ts` liga/desliga a coleta junto com **Enviar dados de uso**. Falhas nativas, erros
+  de JS não tratados e promises rejeitadas são capturados pelo SDK. Builds de desenvolvimento não enviam.
+- Para testar é preciso um build de **Release**: provoque a falha e **abra o app de novo** (o envio
+  acontece na abertura seguinte).
 
 ## Eventos
 

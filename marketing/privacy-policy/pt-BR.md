@@ -28,6 +28,13 @@ aparelho, versão do sistema e do app, e localização aproximada (país/cidade)
   e sites de outras empresas.
 - Você pode desligar em **Configurações › Privacidade › Enviar dados de uso**.
 
+## Relatórios de falhas — Google Firebase Crashlytics
+
+Quando o app falha, enviamos ao Google Firebase Crashlytics um relatório técnico para corrigir o
+problema: o ponto do código em que ocorreu o erro, modelo do aparelho, versão do sistema e do app,
+estado da memória e um identificador de instalação. O relatório não inclui seu nome, e-mail nem seus
+registros de água. O mesmo ajuste **Enviar dados de uso** desliga esse envio.
+
 ## Notificações
 
 - **Lembretes** são agendados no próprio aparelho, a partir dos horários que você escolheu.

@@ -28,6 +28,13 @@ dirección IP.
   de otras empresas.
 - Puedes desactivarlo en **Configuración › Privacidad › Enviar datos de uso**.
 
+## Informes de fallos — Google Firebase Crashlytics
+
+Cuando la app falla, enviamos a Google Firebase Crashlytics un informe técnico para corregir el
+problema: el punto del código donde ocurrió el error, el modelo del dispositivo, la versión del sistema
+y de la app, el estado de la memoria y un identificador de instalación. El informe no incluye tu nombre,
+correo ni registros de agua. El mismo ajuste **Enviar datos de uso** desactiva este envío.
+
 ## Notificaciones
 
 - Los **recordatorios** se programan en tu dispositivo, según los horarios que elegiste.

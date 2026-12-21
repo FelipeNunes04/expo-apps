@@ -6,12 +6,14 @@
 import { TurboModuleRegistry } from "react-native";
 import type * as AnalyticsModule from "@react-native-firebase/analytics";
 import type * as AppModule from "@react-native-firebase/app";
+import type * as CrashlyticsModule from "@react-native-firebase/crashlytics";
 import type * as MessagingModule from "@react-native-firebase/messaging";
 import type * as RemoteConfigModule from "@react-native-firebase/remote-config";
 
 type Mods = {
   app: typeof AppModule;
   analytics: typeof AnalyticsModule;
+  crashlytics: typeof CrashlyticsModule;
   messaging: typeof MessagingModule;
   remoteConfig: typeof RemoteConfigModule;
 };
@@ -27,7 +29,7 @@ function load(): Mods | null {
   // while a module is being loaded as fatal, so a try/catch around require() is not enough.
   if (TurboModuleRegistry.get(NATIVE_APP_MODULE) == null) {
     mods = null;
-    if (__DEV__) console.log("[firebase] native module not linked: analytics/push/remote config disabled");
+    if (__DEV__) console.log("[firebase] native module not linked: analytics/crash reports/push/remote config disabled");
     return mods;
   }
   try {
@@ -37,13 +39,14 @@ function load(): Mods | null {
     mods = {
       app,
       analytics: require("@react-native-firebase/analytics"),
+      crashlytics: require("@react-native-firebase/crashlytics"),
       messaging: require("@react-native-firebase/messaging"),
       remoteConfig: require("@react-native-firebase/remote-config"),
     };
     /* eslint-enable @typescript-eslint/no-require-imports */
   } catch {
     mods = null;
-    if (__DEV__) console.log("[firebase] not configured on this platform: analytics/push/remote config disabled");
+    if (__DEV__) console.log("[firebase] not configured on this platform: analytics/crash reports/push/remote config disabled");
   }
   return mods;
 }

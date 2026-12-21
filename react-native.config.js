@@ -5,6 +5,7 @@ const { hasIos, hasAndroid } = require("./firebase/config");
 const packages = [
   "@react-native-firebase/app",
   "@react-native-firebase/analytics",
+  "@react-native-firebase/crashlytics",
   "@react-native-firebase/messaging",
   "@react-native-firebase/remote-config",
 ];
