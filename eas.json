@@ -28,8 +28,7 @@
       "extends": "base",
       "autoIncrement": true,
       "ios": {
-        "distribution": "store",
-        "image": "macos-tahoe-26.5-xcode-26.6"
+        "distribution": "store"
       },
       "android": {
         "buildType": "app-bundle",
