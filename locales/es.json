@@ -201,5 +201,25 @@
     "channelTips": "Consejos y novedades",
     "tileLabel": "+1 vaso",
     "healthName": "Health Connect"
+  },
+  "support": {
+    "title": "Apoya la app",
+    "settingsRow": "Apoyar Beber Agua",
+    "body": "Beber Agua es gratis, sin anuncios y sin suscripción. Si te ayuda a tomar más agua y quieres ayudar a mantenerla, deja tu apoyo. El apoyo no desbloquea nada: quien no apoya sigue usando todo igual.",
+    "loading": "Cargando los montos…",
+    "loadError": "No se pudieron cargar los montos. Revisa tu conexión e inténtalo de nuevo.",
+    "unavailable": "El apoyo no está disponible ahora. Inténtalo más tarde.",
+    "retry": "Intentar de nuevo",
+    "blocked": "Este dispositivo no permite compras, por ejemplo por una restricción en Ajustes. No pasa nada: la app sigue completa.",
+    "pending": "Tu apoyo está esperando aprobación. Cuando se apruebe, te lo agradeceremos aquí.",
+    "error": "No se pudo completar el apoyo. Inténtalo más tarde o escríbenos al correo de abajo.",
+    "refund": "Los reembolsos de compras en la App Store se piden a Apple en",
+    "contact": "Dudas o problemas:",
+    "thanksTitle": "¡Muchas gracias por tu apoyo!",
+    "thanksBody": "Esto es lo que mantiene Beber Agua gratis para todos. Ahora, a tomar agua.",
+    "pixLabel": "Clave Pix (correo)",
+    "pixCopy": "Toca para copiar",
+    "pixCopied": "¡Copiado!",
+    "pixHow": "En la app de tu banco, elige Pix, pega la clave y escribe el monto que quieras."
   }
 }

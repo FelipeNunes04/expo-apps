@@ -1,0 +1,91 @@
+{
+  "identifier": "CF0B99E7-1188-47BE-8116-3A3B18E2D773",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4.90",
+      "familyShareable": false,
+      "internalID": "3283940572",
+      "localizations": [
+        {
+          "description": "Apoio voluntário. Não desbloqueia nada.",
+          "displayName": "Apoio Gole",
+          "locale": "pt_BR"
+        },
+        {
+          "description": "A voluntary tip. It doesn't unlock anything.",
+          "displayName": "Sip Tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Apoyo voluntario. No desbloquea nada.",
+          "displayName": "Apoyo Sorbo",
+          "locale": "es_MX"
+        }
+      ],
+      "productID": "apoio_gole",
+      "referenceName": "Apoio Gole",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.90",
+      "familyShareable": false,
+      "internalID": "3181192810",
+      "localizations": [
+        {
+          "description": "Apoio voluntário. Não desbloqueia nada.",
+          "displayName": "Apoio Copo",
+          "locale": "pt_BR"
+        },
+        {
+          "description": "A voluntary tip. It doesn't unlock anything.",
+          "displayName": "Glass Tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Apoyo voluntario. No desbloquea nada.",
+          "displayName": "Apoyo Vaso",
+          "locale": "es_MX"
+        }
+      ],
+      "productID": "apoio_copo",
+      "referenceName": "Apoio Copo",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.90",
+      "familyShareable": false,
+      "internalID": "2567299586",
+      "localizations": [
+        {
+          "description": "Apoio voluntário. Não desbloqueia nada.",
+          "displayName": "Apoio Garrafa",
+          "locale": "pt_BR"
+        },
+        {
+          "description": "A voluntary tip. It doesn't unlock anything.",
+          "displayName": "Bottle Tip",
+          "locale": "en_US"
+        },
+        {
+          "description": "Apoyo voluntario. No desbloquea nada.",
+          "displayName": "Apoyo Botella",
+          "locale": "es_MX"
+        }
+      ],
+      "productID": "apoio_garrafa",
+      "referenceName": "Apoio Garrafa",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "pt_BR",
+    "_storefront": "BRA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

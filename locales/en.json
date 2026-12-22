@@ -201,5 +201,25 @@
     "channelTips": "Tips and news",
     "tileLabel": "+1 glass",
     "healthName": "Health Connect"
+  },
+  "support": {
+    "title": "Support the app",
+    "settingsRow": "Support Water Tracker",
+    "body": "Water Tracker is free, with no ads and no subscription. If it helps you drink more water and you'd like to help keep it going, you can leave a tip. Tips don't unlock anything: everyone keeps using the whole app the same way.",
+    "loading": "Loading amounts…",
+    "loadError": "Couldn't load the amounts. Check your connection and try again.",
+    "unavailable": "Tips aren't available right now. Please try again later.",
+    "retry": "Try again",
+    "blocked": "This device doesn't allow purchases, for example because of a restriction in Settings. That's fine: the app is still complete.",
+    "pending": "Your tip is waiting for approval. Once it's approved, we'll say thanks here.",
+    "error": "We couldn't complete the tip. Please try again later or write to us at the address below.",
+    "refund": "Refunds for App Store purchases are requested from Apple at",
+    "contact": "Questions or problems:",
+    "thanksTitle": "Thank you so much!",
+    "thanksBody": "Support like yours keeps Water Tracker free for everyone. Now go drink some water.",
+    "pixLabel": "Pix key (e-mail)",
+    "pixCopy": "Tap to copy",
+    "pixCopied": "Copied!",
+    "pixHow": "In your bank app, choose Pix, paste the key and enter any amount you like."
   }
 }

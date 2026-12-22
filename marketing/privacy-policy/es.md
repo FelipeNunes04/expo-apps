@@ -48,6 +48,14 @@ correo ni registros de agua. El mismo ajuste **Enviar datos de uso** desactiva e
 La app consulta Firebase Remote Config para ajustar parámetros (p. ej. tamaño habitual del vaso). Esto
 envía país, idioma, zona horaria y versión de la app.
 
+## Apoyo voluntario (propinas)
+
+El apoyo es opcional y no desbloquea nada. En el iPhone, la propina es una compra dentro de la app
+procesada por Apple: no recibimos datos de la tarjeta, nombre ni correo. En los datos de uso solo
+registramos qué monto se eligió y si la compra se completó. Los reembolsos se piden a Apple en
+reportaproblem.apple.com. En Android, en Brasil, la app muestra una clave Pix que copias en la app de tu
+banco; solo registramos que la clave se copió.
+
 ## Compartir datos
 
 No vendemos tus datos ni los compartimos con anunciantes. Los proveedores anteriores (Google Firebase)

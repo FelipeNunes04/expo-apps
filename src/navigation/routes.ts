@@ -1,5 +1,5 @@
 /** In-app destinations reachable from deep links, the widget and push payloads (`data.screen`). */
-export type Route = "home" | "challenge" | "settings";
+export type Route = "home" | "challenge" | "settings" | "support";
 
 type Listener = (route: Route) => void;
 const listeners = new Set<Listener>();
@@ -8,7 +8,7 @@ let pending: Route | null = null;
 export function parseRoute(value: string | null | undefined): Route | null {
   if (!value) return null;
   const path = value.replace(/^watertracker:\/\//, "").split(/[?#]/)[0].replace(/^\/|\/$/g, "");
-  if (path === "challenge" || path === "settings" || path === "home") return path;
+  if (path === "challenge" || path === "settings" || path === "home" || path === "support") return path;
   if (path === "") return "home";
   return null;
 }

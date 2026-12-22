@@ -22,10 +22,11 @@ Marque exatamente estes tipos:
 | **Identifiers › Device ID** | ID de instalação do Firebase / token FCM (push) e app instance ID do Analytics | **App Functionality** (push) e **Analytics** | **No** | **No** |
 | **Usage Data › Product Interaction** | eventos como `water_logged`, `goal_reached`, telas | **Analytics** | **No** | **No** |
 | **Diagnostics › Crash Data** | relatórios de falha do Firebase Crashlytics (pilha de chamadas, modelo, versão do sistema e do app) | **App Functionality** | **No** | **No** |
+| **Purchases › Purchase History** | eventos de gorjeta (`support_completed` com o ID do produto); nada de cartão, nome ou e-mail, que ficam com a Apple | **Analytics** | **No** | **No** |
 | **Location › Coarse Location** | o Google Analytics deriva país/cidade aproximados do IP para os relatórios | **Analytics** | **No** | **No** |
 
 Não marque: Contact Info, Health & Fitness, Financial Info, Location › Precise Location, Sensitive
-Info, Contacts, User Content, Browsing/Search History, Purchases, Diagnostics › Performance Data, Other Data.
+Info, Contacts, User Content, Browsing/Search History, Diagnostics › Performance Data, Other Data.
 
 Sobre "Linked to the user": o app não tem conta nem login e não associa os dados a nenhuma
 identidade (nome, e-mail, telefone). Se preferir a postura mais conservadora da Apple ("vinculado

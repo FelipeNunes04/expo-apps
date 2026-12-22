@@ -19,6 +19,7 @@ export type ScreenName =
   | "home"
   | "settings"
   | "challenge"
+  | "support"
   | "goal_celebration"
   | "notification_prompt";
 

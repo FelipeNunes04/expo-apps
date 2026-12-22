@@ -9,6 +9,7 @@ public class HydrationAppDelegateSubscriber: ExpoAppDelegateSubscriber {
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     ScreenshotSeed.applyIfRequested()
+    TipJar.shared.start()
     let center = UNUserNotificationCenter.current()
     center.delegate = HydrationNotificationDelegate.shared
     if let state = HydrationStore.shared.load() {

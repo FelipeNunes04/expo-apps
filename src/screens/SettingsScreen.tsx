@@ -18,20 +18,21 @@ import {
   MIN_GOAL_ML,
   toMinutes,
 } from "../domain/hydration";
-import { locale, t } from "../i18n";
+import { locale, region, t } from "../i18n";
 import { formatDateTime, formatInterval } from "../i18n/format";
 import { useHydration } from "../state/HydrationProvider";
+import { supportChannel } from "../support/tips";
 import { Card, radius, spacing, theme, typography } from "../ui";
 
 const INTERVAL_OPTIONS = [60, 90, 120, 150, 180, 240];
 
-type Props = { onClose: () => void };
+type Props = { onClose: () => void; onOpenSupport: () => void };
 
 /** Apple Health on iOS, Health Connect on Android: same feature, platform names. */
 const hk = (key: string) =>
   Platform.OS === "android" ? `health.android${key.charAt(0).toUpperCase()}${key.slice(1)}` : `health.${key}`;
 
-export function SettingsScreen({ onClose }: Props) {
+export function SettingsScreen({ onClose, onOpenSupport }: Props) {
   const { snapshot, updateSettings, notificationStatus, requestNotifications, connectHealth } = useHydration();
   const [health, setHealth] = useState(() => HydrationCore.getHealthStatus());
   const settings = snapshot!.settings;
@@ -244,6 +245,16 @@ export function SettingsScreen({ onClose }: Props) {
         </Card>
 
         <Text style={styles.section}>{t("settings.about")}</Text>
+        {supportChannel(Platform.OS, region) && (
+          <Pressable
+            onPress={onOpenSupport}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.supportRow, pressed && { opacity: 0.7 }]}
+          >
+            <Text style={[styles.label, styles.flex]}>{t("support.settingsRow")}</Text>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+        )}
         <Text style={styles.version}>{t("settings.version", { version: snapshot!.appVersion })}</Text>
       </ScrollView>
     </SafeAreaView>
@@ -269,4 +280,16 @@ const styles = StyleSheet.create({
   denied: { marginTop: spacing.md, padding: spacing.md, backgroundColor: "#FEF3C7", borderRadius: radius.md },
   deniedText: { color: "#92400E", marginBottom: spacing.xs },
   version: { color: theme.muted, fontSize: 13 },
+  supportRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: 52,
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.md,
+    backgroundColor: theme.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: theme.border,
+  },
+  chevron: { color: theme.muted, fontSize: 24, fontWeight: "600" },
 });

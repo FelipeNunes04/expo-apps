@@ -46,6 +46,14 @@ installation identifier. The report does not include your name, email or water l
 The app checks Firebase Remote Config to tune parameters (e.g. default glass size). This sends your
 country, language, time zone and app version.
 
+## Voluntary tips
+
+Tips are optional and unlock nothing. On iPhone, a tip is an in-app purchase processed by Apple: we
+never receive card details, names or e-mail addresses. In usage data we only record which amount was
+chosen and whether the purchase was completed. Refunds are requested from Apple at
+reportaproblem.apple.com. On Android in Brazil, the app shows a Pix key that you copy into your bank
+app; we only record that the key was copied.
+
 ## Sharing
 
 We do not sell your data or share it with advertisers. The providers above (Google Firebase) process

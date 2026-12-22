@@ -73,6 +73,11 @@ export type NativeTexts = {
   locale: string;
 };
 
+/** A tip product as the App Store returns it; `price` is already localized ("R$ 4,90"). */
+export type TipProduct = { id: string; name: string; price: string };
+export type TipProducts = { products: TipProduct[]; error?: string };
+export type TipResult = { status: "success" | "cancelled" | "pending" | "error"; code?: string };
+
 export type HealthStatus = { available: boolean; enabled: boolean; authorized: boolean };
 
 export type InitPayload = {
@@ -102,7 +107,11 @@ type NativeModule = {
   getHealthStatus(): HealthStatus;
   connectHealth(): Promise<boolean>;
   reloadWidgets(): void;
+  canMakePayments?(): boolean;
+  getTipProducts?(ids: string[]): Promise<TipProducts>;
+  purchaseTip?(id: string): Promise<TipResult>;
   addListener(event: "onStateChanged", listener: () => void): EventSubscription;
+  addListener(event: "onTipCompleted", listener: (e: { productId: string }) => void): EventSubscription;
 };
 
 const native = requireOptionalNativeModule<NativeModule>("HydrationCore");
@@ -137,4 +146,12 @@ export const HydrationCore = {
   connectHealth: () => mod().connectHealth(),
   addStateListener: (listener: () => void): EventSubscription | null =>
     native ? native.addListener("onStateChanged", listener) : null,
+  // Tips: implemented on iOS only; elsewhere they report "not available" instead of throwing.
+  canMakePayments: () => native?.canMakePayments?.() ?? false,
+  getTipProducts: (ids: string[]): Promise<TipProducts> =>
+    native?.getTipProducts ? native.getTipProducts(ids) : Promise.resolve({ products: [], error: "not_supported" }),
+  purchaseTip: (id: string): Promise<TipResult> =>
+    native?.purchaseTip ? native.purchaseTip(id) : Promise.resolve({ status: "error", code: "not_supported" }),
+  addTipListener: (listener: (productId: string) => void): EventSubscription | null =>
+    native ? native.addListener("onTipCompleted", (e) => listener(e.productId)) : null,
 };

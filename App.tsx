@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Linking, Modal, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Linking, Modal, Platform, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { HydrationProvider, useHydration } from "./src/state/HydrationProvider";
@@ -9,11 +9,14 @@ import { SettingsScreen } from "./src/screens/SettingsScreen";
 import { ChallengeScreen } from "./src/screens/ChallengeScreen";
 import { NotificationPromptScreen } from "./src/screens/NotificationPromptScreen";
 import { CelebrationOverlay } from "./src/screens/CelebrationOverlay";
+import { SupportScreen } from "./src/screens/SupportScreen";
 import { theme } from "./src/ui";
 import { useScreenView } from "./src/analytics/useScreenView";
 import { openRoute, parseRoute, subscribeRoutes } from "./src/navigation/routes";
+import { region } from "./src/i18n";
+import { supportChannel } from "./src/support/tips";
 
-type Sheet = "settings" | "challenge" | null;
+type Sheet = "settings" | "challenge" | "support" | null;
 
 function Root() {
   const { snapshot, supported, celebration, dismissCelebration, showNotificationPrompt } = useHydration();
@@ -22,7 +25,11 @@ function Root() {
   // Deep links (watertracker://home|challenge|settings from widget, In-App Event) and push
   // payloads (data.screen) both go through the route bus.
   useEffect(() => {
-    const unsubscribe = subscribeRoutes((route) => setSheet(route === "home" ? null : route));
+    const unsubscribe = subscribeRoutes((route) => {
+      // Support has no screen where neither channel exists (Android outside Brazil).
+      if (route === "support" && !supportChannel(Platform.OS, region)) return;
+      setSheet(route === "home" ? null : route);
+    });
     const fromUrl = (url: string | null | undefined) => {
       const route = parseRoute(url);
       if (route) openRoute(route);
@@ -63,7 +70,8 @@ function Root() {
     <>
       <HomeScreen onOpenSettings={() => setSheet("settings")} onOpenChallenge={() => setSheet("challenge")} />
       <Modal visible={sheet !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setSheet(null)}>
-        {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} />}
+        {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} onOpenSupport={() => setSheet("support")} />}
+        {sheet === "support" && <SupportScreen onClose={() => setSheet("settings")} />}
         {sheet === "challenge" && <ChallengeScreen onClose={() => setSheet(null)} />}
       </Modal>
       <CelebrationOverlay result={celebration} onClose={dismissCelebration} />
