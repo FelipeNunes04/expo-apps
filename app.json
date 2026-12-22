@@ -75,6 +75,7 @@
     "plugins": [
       "expo-status-bar",
       "expo-localization",
+      "./plugins/withSharedLocalizedExceptions",
       "@bacons/apple-targets"
     ],
     "locales": {
