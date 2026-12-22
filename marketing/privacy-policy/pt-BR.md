@@ -48,6 +48,14 @@ registros de água. O mesmo ajuste **Enviar dados de uso** desliga esse envio.
 O app consulta o Firebase Remote Config para ajustar parâmetros (ex.: tamanho padrão do copo). Isso
 envia país, idioma, fuso horário e versão do app.
 
+## Apoio voluntário (gorjetas)
+
+O apoio é opcional e não desbloqueia nada. No iPhone, a gorjeta é uma compra dentro do app processada
+pela Apple: não recebemos dados do cartão, nome ou e-mail. Registramos só, nos dados de uso, qual valor
+foi escolhido e se a compra foi concluída. Reembolsos são pedidos à Apple em reportaproblem.apple.com.
+No Android, no Brasil, o app mostra uma chave Pix que você copia para o app do seu banco; registramos
+só que a chave foi copiada.
+
 ## Compartilhamento
 
 Não vendemos nem compartilhamos seus dados com anunciantes. Os provedores acima (Google Firebase)

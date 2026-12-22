@@ -4,11 +4,12 @@ import WidgetKit
 
 public class HydrationCoreModule: Module {
   private var observer: NSObjectProtocol?
+  private var tipObserver: NSObjectProtocol?
 
   public func definition() -> ModuleDefinition {
     Name("HydrationCore")
 
-    Events("onStateChanged")
+    Events("onStateChanged", "onTipCompleted")
 
     OnStartObserving {
       self.observer = NotificationCenter.default.addObserver(
@@ -16,11 +17,18 @@ public class HydrationCoreModule: Module {
       ) { [weak self] _ in
         self?.sendEvent("onStateChanged", [:])
       }
+      self.tipObserver = NotificationCenter.default.addObserver(
+        forName: .tipCompleted, object: nil, queue: .main
+      ) { [weak self] note in
+        self?.sendEvent("onTipCompleted", ["productId": note.userInfo?["productId"] as? String ?? ""])
+      }
     }
 
     OnStopObserving {
       if let observer = self.observer { NotificationCenter.default.removeObserver(observer) }
       self.observer = nil
+      if let tipObserver = self.tipObserver { NotificationCenter.default.removeObserver(tipObserver) }
+      self.tipObserver = nil
     }
 
     /// Snapshot JSON, or null when the store was never initialized (first launch / 1.0 user).
@@ -209,6 +217,19 @@ public class HydrationCoreModule: Module {
 
     Function("reloadWidgets") {
       WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    // Voluntary tips (TipJar.swift). iOS only: Android offers Pix in JS.
+    Function("canMakePayments") { () -> Bool in
+      TipJar.shared.canMakePayments
+    }
+
+    AsyncFunction("getTipProducts") { (ids: [String]) async -> [String: Any] in
+      await TipJar.shared.products(ids: ids)
+    }
+
+    AsyncFunction("purchaseTip") { (id: String) async -> [String: String] in
+      await TipJar.shared.purchase(id: id)
     }
   }
 }

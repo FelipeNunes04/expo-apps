@@ -201,5 +201,25 @@
     "channelTips": "Dicas e novidades",
     "tileLabel": "+1 copo",
     "healthName": "Health Connect"
+  },
+  "support": {
+    "title": "Apoie o app",
+    "settingsRow": "Apoiar o Contador de Água",
+    "body": "O Contador de Água é grátis, sem anúncios e sem assinatura. Se ele ajuda você a beber mais água e você quiser ajudar a mantê-lo, deixe seu apoio. O apoio não desbloqueia nada: quem não apoia continua usando tudo igual.",
+    "loading": "Carregando os valores…",
+    "loadError": "Não foi possível carregar os valores. Verifique a internet e tente de novo.",
+    "unavailable": "O apoio não está disponível agora. Tente mais tarde.",
+    "retry": "Tentar de novo",
+    "blocked": "Este aparelho não permite compras, por exemplo por uma restrição nos Ajustes. Tudo bem: o app continua completo.",
+    "pending": "Seu apoio está aguardando aprovação. Quando for aprovado, a gente agradece aqui.",
+    "error": "Não deu para concluir o apoio. Tente de novo mais tarde ou fale com a gente pelo e-mail abaixo.",
+    "refund": "Reembolsos de compras na App Store são pedidos à Apple em",
+    "contact": "Dúvidas ou problemas:",
+    "thanksTitle": "Muito obrigado pelo apoio!",
+    "thanksBody": "É isso que mantém o Contador de Água grátis para todo mundo. Agora, bora beber água.",
+    "pixLabel": "Chave Pix (e-mail)",
+    "pixCopy": "Toque para copiar",
+    "pixCopied": "Copiado!",
+    "pixHow": "No app do seu banco, escolha Pix, cole a chave e digite o valor que quiser."
   }
 }

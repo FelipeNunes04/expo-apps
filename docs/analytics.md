@@ -66,6 +66,11 @@ argumento `-FIRDebugEnabled`).
 | `reminder_opened` | — | tocou num lembrete |
 | `reminder_action_used` | — | usou "Bebi um copo" |
 | `push_opened` | `campaign` | abriu uma push remota |
+| `support_viewed` | `source`, `platform` | abriu a tela de apoio |
+| `support_clicked` | `channel` (`in_app_purchase`\|`pix_android`), `product` (só iOS), `source` | tocou num valor (iOS) ou copiou a chave Pix (Android) |
+| `support_completed` | `product`, `platform` | gorjeta aprovada (inclusive pendente aprovada depois, que vem pela fila nativa) |
+| `support_canceled` | `product`, `platform` | cancelou na folha da Apple |
+| `support_error` | `product`, `platform`, `code` (código curto do StoreKit) | a compra falhou |
 | `settings_changed` | `setting`, `value` | mudou uma configuração |
 
 Booleans são enviados como texto `"true"`/`"false"` (limitação de parâmetros do GA4).
