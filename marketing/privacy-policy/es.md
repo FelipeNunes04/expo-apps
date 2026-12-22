@@ -1,6 +1,6 @@
 # Política de Privacidad — Beber Agua (Contador de Água)
 
-Última actualización: 21 de diciembre de 2026 (versión 1.1.1)
+Última actualización: 21 de diciembre de 2026 (versión 1.1.3)
 
 Beber Agua (la "app") te ayuda a tomar suficiente agua. Esta política explica qué datos usa la app y por qué.
 
