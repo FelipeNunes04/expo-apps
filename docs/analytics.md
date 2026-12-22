@@ -52,7 +52,7 @@ argumento `-FIRDebugEnabled`).
 | `first_open` | (automático do Firebase) | primeira abertura |
 | `screen_view` | `screen_name`, `screen_class` (iguais) | mudou de tela ou voltou do segundo plano (ver Telas) |
 | `onboarding_started` | `mode` (`full`\|`schedule_only`) | abriu o onboarding |
-| `onboarding_completed` | `daily_goal_ml`, `weight_range`, `mode` | concluiu |
+| `onboarding_completed` | `daily_goal_range`, `weight_range`, `mode` | concluiu |
 | `notification_preprompt_shown` | — | tela própria de permissão (após o 1º registro) |
 | `notification_preprompt_declined` | — | tocou "Agora não" |
 | `notification_permission_result` | `granted` ("true"/"false") | resposta do pedido do sistema |
@@ -71,7 +71,7 @@ argumento `-FIRDebugEnabled`).
 | `support_completed` | `product`, `platform` | gorjeta aprovada (inclusive pendente aprovada depois, que vem pela fila nativa) |
 | `support_canceled` | `product`, `platform` | cancelou na folha da Apple |
 | `support_error` | `product`, `platform`, `code` (código curto do StoreKit) | a compra falhou |
-| `settings_changed` | `setting`, `value` | mudou uma configuração |
+| `settings_changed` | `setting`, `value` (meta em faixa; sem valor para `wakeTime`/`sleepTime`) | mudou uma configuração |
 
 Booleans são enviados como texto `"true"`/`"false"` (limitação de parâmetros do GA4).
 
@@ -91,9 +91,9 @@ mostram essas classes no lugar dos nomes.
 GA4 só mostra parâmetros em relatórios depois de registrá-los: *Analytics → Admin → Definições
 personalizadas → Criar dimensão personalizada*:
 
-- Escopo **Evento**: `source`, `mode`, `granted`, `campaign`, `setting`, `weight_range`
+- Escopo **Evento**: `source`, `mode`, `granted`, `campaign`, `setting`, `weight_range`, `daily_goal_range`
 - Métricas personalizadas (escopo evento): `amount_ml` (ml), `progress_pct`, `streak_days`, `days`,
-  `previous_streak`, `daily_goal_ml`
+  `previous_streak`
 - Escopo **Usuário**: as user properties abaixo
 
 ## User properties

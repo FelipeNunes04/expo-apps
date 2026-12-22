@@ -14,6 +14,7 @@ import {
   formatCup,
   fromMinutes,
   goalFromWeight,
+  goalRange,
   MAX_GOAL_ML,
   MIN_GOAL_ML,
   toMinutes,
@@ -44,9 +45,17 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
   }, []);
   useEffect(loadNext, [loadNext, snapshot]);
 
+  // The goal (derived from weight) is sent as a range and wake/sleep times not at all, to keep
+  // personal data out of analytics (see src/analytics/index.ts).
+  function analyticsValue<K extends keyof Settings>(key: K, value: Settings[K]): { value?: string | number | boolean } {
+    if (key === "goalMl") return { value: goalRange(value as number) };
+    if (key === "wakeTime" || key === "sleepTime") return {};
+    return { value: typeof value === "number" || typeof value === "boolean" ? value : String(value) };
+  }
+
   function change<K extends keyof Settings>(key: K, value: Settings[K]) {
     updateSettings({ [key]: value } as Partial<Settings>);
-    analytics.track("settings_changed", { setting: key, value: typeof value === "number" || typeof value === "boolean" ? value : String(value) });
+    analytics.track("settings_changed", { setting: key, ...analyticsValue(key, value) });
   }
 
   // Switching unit also moves the default cup to the closest size of the new unit's list.

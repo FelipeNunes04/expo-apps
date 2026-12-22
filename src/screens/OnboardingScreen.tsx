@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { analytics } from "../analytics";
 import { useScreenView } from "../analytics/useScreenView";
 import { Stepper } from "../components/Controls";
-import { clamp, formatAmount, fromMinutes, goalFromWeight, KG_PER_LB, MAX_GOAL_ML, MIN_GOAL_ML, toMinutes, weightRange } from "../domain/hydration";
+import { clamp, formatAmount, fromMinutes, goalFromWeight, KG_PER_LB, goalRange, MAX_GOAL_ML, MIN_GOAL_ML, toMinutes, weightRange } from "../domain/hydration";
 import { locale, region, t } from "../i18n";
 import { useHydration } from "../state/HydrationProvider";
 import { Button, radius, spacing, theme } from "../ui";
@@ -61,7 +61,7 @@ export function OnboardingScreen() {
     updateSettings(patch);
     updateOnboarding({ completed: true });
     analytics.track("onboarding_completed", {
-      daily_goal_ml: existing ? settings.goalMl : goal,
+      daily_goal_range: goalRange(existing ? settings.goalMl : goal),
       weight_range: weightRange(weightValid && goalFromWeightUsed ? weightKg : settings.weightKg),
       mode: existing ? "schedule_only" : "full",
     });
