@@ -21,6 +21,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       },
     ],
     "./plugins/withAndroidAppName",
+    "./plugins/withGradleJvmArgs",
   ];
 
   if (firebase.hasIos || firebase.hasAndroid) {
