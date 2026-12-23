@@ -39,7 +39,7 @@
     "react-native-safe-area-context": "~5.11.1"
   },
   "devDependencies": {
-    "@bacons/apple-targets": "^5.0.0",
+    "@bacons/apple-targets": "~5.0.0",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.4",

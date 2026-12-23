@@ -9,6 +9,7 @@
 // registered first runs last, after apple-targets has added its exceptions.
 const fs = require("fs");
 const path = require("path");
+// Internal path: package.json pins @bacons/apple-targets to ~5.0.0 (patch releases only).
 const { withXcodeProjectBeta } = require("@bacons/apple-targets/build/with-bacons-xcode");
 
 const LPROJ = /^(.*\/)?([^/]+)\.lproj$/;
@@ -16,7 +17,10 @@ const LPROJ = /^(.*\/)?([^/]+)\.lproj$/;
 function localizedEntries(targetDir, entry) {
   const [, prefix = "", lang] = entry.match(LPROJ);
   const dir = path.join(targetDir, prefix, `${lang}.lproj`);
-  if (!fs.existsSync(dir)) return [];
+  if (!fs.existsSync(dir)) {
+    console.warn(`[withSharedLocalizedExceptions] ${dir} not found: its files are not shared with the app.`);
+    return [];
+  }
   return fs.readdirSync(dir).map((file) => `/Localized: ${prefix}${file}`);
 }
 
