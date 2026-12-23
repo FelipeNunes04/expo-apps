@@ -175,6 +175,13 @@ public struct HydrationSummary {
 
 /// Public entry points for code outside this pod that runs in the app process (App Intents).
 public enum HydrationActions {
+  /// Logs an amount said in the app's unit (oz or ml), converted to ml. Used by Siri.
+  public static func log(amountInUserUnit amount: Int?, source: String) async -> HydrationSummary? {
+    let unit = HydrationStore.shared.load()?.settings.unit
+    let ml = amount.map { unit == "oz" ? Int((Double($0) * HydrationFormat.mlPerOz).rounded()) : $0 }
+    return await log(ml: ml, source: source)
+  }
+
   /// Logs `ml` (or the default cup). Nil when the app was never opened (store not initialized).
   public static func log(ml: Int? = nil, source: String) async -> HydrationSummary? {
     guard let cup = HydrationStore.shared.load()?.settings.cupMl else { return nil }

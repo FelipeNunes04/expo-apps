@@ -10,11 +10,12 @@ struct LogWaterIntent: AppIntent {
   static var description = IntentDescription("Adds your default glass (or the amount you say) to today's water.")
   static var openAppWhenRun = false
 
-  @Parameter(title: "Amount (ml)", inclusiveRange: (1, 3000))
+  // In the app's unit: someone using oz who says "8" means 8 oz, not 8 ml.
+  @Parameter(title: "Amount", inclusiveRange: (1, 3000))
   var amount: Int?
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    guard let summary = await HydrationActions.log(ml: amount, source: "siri") else {
+    guard let summary = await HydrationActions.log(amountInUserUnit: amount, source: "siri") else {
       return .result(dialog: IntentDialog(stringLiteral: NativeTexts().siriNotReady))
     }
     return .result(dialog: IntentDialog(stringLiteral: summary.render(summary.texts.siriLogged)))

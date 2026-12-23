@@ -18,7 +18,7 @@
           "remote-notification"
         ],
         "NSHealthUpdateUsageDescription": "Water Tracker saves each glass you log to Apple Health (Water) so your intake shows up alongside your other health data.",
-        "NSHealthShareUsageDescription": "Water Tracker only writes water to Apple Health. It does not read your health data.",
+        "NSHealthShareUsageDescription": "Water Tracker doesn't read your health data. It only writes the water you log, so you can see it all in the Health app.",
         "CFBundleDisplayName": "Contador de Água"
       },
       "entitlements": {

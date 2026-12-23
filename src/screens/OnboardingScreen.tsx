@@ -7,7 +7,7 @@ import { Stepper } from "../components/Controls";
 import { clamp, formatAmount, fromMinutes, goalFromWeight, KG_PER_LB, goalRange, MAX_GOAL_ML, MIN_GOAL_ML, toMinutes, weightRange } from "../domain/hydration";
 import { locale, region, t } from "../i18n";
 import { useHydration } from "../state/HydrationProvider";
-import { Button, radius, spacing, theme } from "../ui";
+import { Button, MAX_FONT_SCALE, radius, spacing, theme } from "../ui";
 
 type Step = "weight" | "schedule" | "goal";
 
@@ -81,8 +81,8 @@ export function OnboardingScreen() {
 
           {step === "weight" && (
             <View>
-              <Text style={styles.hero}>⚖️</Text>
-              <Text style={styles.title}>{t("onboarding.weight.title")}</Text>
+              <Text style={styles.hero} importantForAccessibility="no" accessibilityElementsHidden>⚖️</Text>
+              <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>{t("onboarding.weight.title")}</Text>
               <Text style={styles.subtitle}>{t("onboarding.weight.subtitle")}</Text>
               <View style={styles.weightRow}>
                 <TextInput
@@ -91,6 +91,7 @@ export function OnboardingScreen() {
                   keyboardType="decimal-pad"
                   placeholder={usesPounds ? "150" : "70"}
                   placeholderTextColor={theme.muted}
+                  maxFontSizeMultiplier={MAX_FONT_SCALE}
                   style={styles.weightInput}
                   autoFocus
                   accessibilityLabel={t("onboarding.weight.title")}
@@ -102,8 +103,8 @@ export function OnboardingScreen() {
 
           {step === "schedule" && (
             <View>
-              <Text style={styles.hero}>{existing ? "🔔" : "⏰"}</Text>
-              <Text style={styles.title}>{existing ? t("onboarding.schedule.existingTitle") : t("onboarding.schedule.title")}</Text>
+              <Text style={styles.hero} importantForAccessibility="no" accessibilityElementsHidden>{existing ? "🔔" : "⏰"}</Text>
+              <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>{existing ? t("onboarding.schedule.existingTitle") : t("onboarding.schedule.title")}</Text>
               <Text style={styles.subtitle}>
                 {existing ? t("onboarding.schedule.existingSubtitle") : t("onboarding.schedule.subtitle")}
               </Text>
@@ -127,8 +128,8 @@ export function OnboardingScreen() {
 
           {step === "goal" && (
             <View>
-              <Text style={styles.hero}>🎯</Text>
-              <Text style={styles.title}>{t("onboarding.goal.title")}</Text>
+              <Text style={styles.hero} importantForAccessibility="no" accessibilityElementsHidden>🎯</Text>
+              <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>{t("onboarding.goal.title")}</Text>
               <Text style={styles.subtitle}>
                 {goalFromWeightUsed ? t("onboarding.goal.fromWeight") : t("onboarding.goal.default")}
               </Text>

@@ -5,7 +5,7 @@ import {
   Text,
   ViewStyle,
 } from "react-native";
-import type { AppTheme } from "./theme";
+import { MAX_FONT_SCALE, type AppTheme } from "./theme";
 
 type ButtonProps = {
   label: string;
@@ -31,9 +31,11 @@ export function Button({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
       style={({ pressed }: { pressed: boolean }) => [
         styles.base,
-        isPrimary && { backgroundColor: theme.primary },
+        isPrimary && { backgroundColor: theme.action },
         isSecondary && { backgroundColor: theme.primaryLight },
         variant === "ghost" && {
           backgroundColor: "transparent",
@@ -41,15 +43,19 @@ export function Button({
           borderColor: theme.border,
         },
         pressed && { opacity: 0.85 },
-        disabled && { opacity: 0.5 },
+        // Own colors instead of a 0.5 opacity, which made the label unreadable (1.9:1).
+        disabled && isPrimary && { backgroundColor: theme.disabledBg },
+        disabled && !isPrimary && { opacity: 0.6 },
         style,
       ]}
     >
       <Text
+        maxFontSizeMultiplier={MAX_FONT_SCALE}
         style={[
           styles.label,
-          isPrimary && { color: "#FFFFFF" },
-          (isSecondary || variant === "ghost") && { color: theme.primary },
+          isPrimary && { color: theme.onAction },
+          (isSecondary || variant === "ghost") && { color: theme.action },
+          disabled && isPrimary && { color: theme.disabledText },
         ]}
       >
         {label}
@@ -60,7 +66,8 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: {
-    paddingVertical: 14,
+    minHeight: 48,
+    paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 12,
     alignItems: "center",
@@ -69,5 +76,6 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: "600",
+    textAlign: "center",
   },
 });

@@ -24,25 +24,25 @@
         }
       }
     },
-    "Amount (ml)": {
+    "Amount": {
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quantidade (ml)"
+            "value": "Quantidade"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amount (ml)"
+            "value": "Amount"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cantidad (ml)"
+            "value": "Cantidad"
           }
         }
       }

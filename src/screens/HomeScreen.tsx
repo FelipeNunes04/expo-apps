@@ -1,4 +1,4 @@
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { EntryList } from "../components/EntryList";
 import { HealthSuggestionCard } from "../components/HealthSuggestionCard";
@@ -8,7 +8,7 @@ import { WaterGlass } from "../components/WaterGlass";
 import { challengeGrid, formatAmount } from "../domain/hydration";
 import { locale, t } from "../i18n";
 import { useHydration } from "../state/HydrationProvider";
-import { radius, spacing, theme } from "../ui";
+import { MAX_FONT_SCALE, radius, spacing, theme } from "../ui";
 
 type Props = { onOpenSettings: () => void; onOpenChallenge: () => void };
 
@@ -31,7 +31,7 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.title} accessibilityRole="header">
+          <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>
             {t("home.greeting")}
           </Text>
           <Pressable
@@ -41,7 +41,9 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
             accessibilityLabel={t("settings.title")}
             style={styles.gear}
           >
-            <Text style={styles.gearText}>⚙️</Text>
+            <Text style={styles.gearText} importantForAccessibility="no" accessibilityElementsHidden>
+              ⚙️
+            </Text>
           </Pressable>
         </View>
 
@@ -57,9 +59,16 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
 
         {settings.notificationsEnabled && notificationStatus === "denied" && (
           <Pressable style={styles.banner} onPress={() => Linking.openSettings()} accessibilityRole="button">
-            <Text style={styles.bannerTitle}>🔕 {t("home.notificationsOffTitle")}</Text>
-            <Text style={styles.bannerBody}>{t("home.notificationsOffBody")}</Text>
-            <Text style={styles.bannerLink}>{t("home.openSettings")} ›</Text>
+            <Text style={styles.bannerTitle}>
+              <Text importantForAccessibility="no" accessibilityElementsHidden>
+                🔕{" "}
+              </Text>
+              {t("home.notificationsOffTitle")}
+            </Text>
+            <Text style={styles.bannerBody}>
+              {t(Platform.OS === "android" ? "home.notificationsOffBodyAndroid" : "home.notificationsOffBody")}
+            </Text>
+            <Text style={styles.bannerLink}>{t(Platform.OS === "android" ? "home.openSettingsAndroid" : "home.openSettings")} ›</Text>
           </Pressable>
         )}
 

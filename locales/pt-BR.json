@@ -7,7 +7,10 @@
     "close": "Fechar",
     "done": "Concluir",
     "notNow": "Agora não",
-    "delete": "Apagar"
+    "delete": "Apagar",
+    "decrease": "Diminuir {{label}}",
+    "increase": "Aumentar {{label}}",
+    "unsupportedPlatform": "Esta plataforma ainda não é suportada."
   },
   "onboarding": {
     "step": "Passo {{n}} de {{total}}",
@@ -20,7 +23,7 @@
     },
     "schedule": {
       "title": "Qual é a sua rotina?",
-      "subtitle": "Os lembretes só aparecem enquanto você está acordado.",
+      "subtitle": "Os lembretes só aparecem entre a hora em que você acorda e a hora em que dorme.",
       "existingTitle": "Novidade: lembretes no horário certo",
       "existingSubtitle": "Sua meta e seus registros continuam aqui. Conte quando você acorda e dorme para receber lembretes só nesse período.",
       "wake": "Acordo às",
@@ -62,14 +65,16 @@
     },
     "notificationsOffTitle": "Lembretes desligados",
     "notificationsOffBody": "Ative as notificações nos Ajustes para receber lembretes.",
-    "openSettings": "Abrir Ajustes"
+    "openSettings": "Abrir Ajustes",
+    "notificationsOffBodyAndroid": "Ative as notificações nas Configurações do aparelho para receber lembretes.",
+    "openSettingsAndroid": "Abrir Configurações"
   },
   "notificationPrompt": {
-    "title": "Quer que eu te lembre de beber água ao longo do dia?",
-    "body": "Mando um lembrete leve a cada {{interval}}, só entre {{wake}} e {{sleep}}. Quando você bater a meta, eu paro por hoje.",
+    "title": "Quer lembretes para beber água ao longo do dia?",
+    "body": "Enviamos um lembrete leve a cada {{interval}}, só entre {{wake}} e {{sleep}}. Quando você bater a meta, paramos por hoje.",
     "bullet1": "Registre direto da notificação com “Bebi um copo”",
     "bullet2": "Sem spam: nada enquanto você dorme",
-    "allow": "Sim, me lembre",
+    "allow": "Sim, quero lembretes",
     "later": "Agora não"
   },
   "celebration": {
@@ -86,12 +91,18 @@
     "join": "Começar o desafio hoje",
     "restart": "Recomeçar desafio",
     "progress": "{{done}} de 30 dias",
-    "failed": "Um dia ficou sem a meta. Recomece quando quiser, sua melhor marca continua salva.",
+    "failed": "O desafio parou porque um dia ficou abaixo da meta. Recomece quando quiser: sua melhor sequência continua salva.",
     "finished": "Você completou o Desafio 30 dias! 🏆",
     "achievements": "Conquistas",
     "achievement": "{{days}} dias",
     "locked": "Bloqueada",
-    "unlocked": "Conquistada"
+    "unlocked": "Conquistada",
+    "day": {
+      "done": "Dia {{n}}: meta batida",
+      "missed": "Dia {{n}}: meta não batida",
+      "today": "Dia {{n}}: hoje",
+      "future": "Dia {{n}}: ainda não chegou"
+    }
   },
   "settings": {
     "title": "Configurações",
@@ -122,7 +133,8 @@
     "analyticsHint": "Dados anônimos de uso (como telas e recursos usados) e relatórios de falhas nos ajudam a melhorar o app. Nunca enviamos seu peso exato nem dados pessoais.",
     "unit": "Unidade",
     "unitMl": "Mililitros (ml)",
-    "unitOz": "Onças (oz)"
+    "unitOz": "Onças (oz)",
+    "enableInSettingsAndroid": "Ativar nas Configurações"
   },
   "duration": {
     "minutes": "{{n}} min",
@@ -146,7 +158,7 @@
       "Que tal um copo de água? Toque em “Bebi um copo” para registrar.",
       "Beber água ajuda na concentração e na disposição.",
       "Pequenos goles ao longo do dia fazem diferença.",
-      "Sua sequência está esperando por você. 🔥",
+      "Cada copo conta para o seu dia. 💧",
       "Hidratação em dia, energia em dia.",
       "Já bebeu água nas últimas horas?",
       "Mais um copo e você está mais perto da meta."
@@ -164,7 +176,7 @@
     "title": "Apple Health",
     "toggle": "Salvar no Apple Health",
     "hint": "Cada copo registrado aqui também aparece no app Saúde, em Nutrição › Água.",
-    "denied": "O acesso foi negado. Ative em Ajustes › Saúde › Acesso a Dados e Dispositivos › Contador de Água.",
+    "denied": "O acesso foi negado. Abra o app Saúde, toque no seu perfil › Apps › Contador de Água e permita gravar Água.",
     "unavailable": "O Apple Health não está disponível neste aparelho.",
     "suggestionTitle": "Conectar ao Apple Health?",
     "suggestionBody": "Salve automaticamente cada copo no app Saúde. Você pode desligar quando quiser.",
@@ -181,13 +193,13 @@
   "platform": {
     "appName": "Contador de Água",
     "healthUpdateUsage": "O Contador de Água salva cada copo registrado no app Saúde (Água), junto com seus outros dados de saúde.",
-    "healthShareUsage": "O Contador de Água só grava água no app Saúde. Ele não lê seus dados de saúde.",
+    "healthShareUsage": "O Contador de Água não lê seus dados de saúde. Ele só grava a água que você registra, para você ver tudo no app Saúde.",
     "widgetName": "Contador de Água",
     "widgetDescription": "Seu progresso do dia e um toque para registrar um copo.",
     "intentLogCupTitle": "Registrar um copo",
     "intentLogTitle": "Registrar um copo de água",
     "intentLogDescription": "Adiciona seu copo padrão (ou a quantidade que você disser) à água de hoje.",
-    "intentLogAmount": "Quantidade (ml)",
+    "intentLogAmount": "Quantidade",
     "intentLogShortTitle": "Registrar um copo de água",
     "intentTodayTitle": "Quanto bebi de água hoje",
     "intentTodayDescription": "Diz quanto você bebeu hoje e quanto falta para a meta.",
@@ -211,7 +223,7 @@
     "unavailable": "O apoio não está disponível agora. Tente mais tarde.",
     "retry": "Tentar de novo",
     "blocked": "Este aparelho não permite compras, por exemplo por uma restrição nos Ajustes. Tudo bem: o app continua completo.",
-    "pending": "Seu apoio está aguardando aprovação. Quando for aprovado, a gente agradece aqui.",
+    "pending": "Seu apoio está aguardando aprovação. Quando for aprovado, agradecemos aqui.",
     "error": "Não deu para concluir o apoio. Tente de novo mais tarde ou fale com a gente pelo e-mail abaixo.",
     "refund": "Reembolsos de compras na App Store são pedidos à Apple em",
     "contact": "Dúvidas ou problemas:",

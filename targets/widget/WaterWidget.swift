@@ -73,8 +73,8 @@ struct AddCupButton: View {
         .padding(.vertical, 7)
     }
     .buttonStyle(.plain)
-    .foregroundStyle(.white)
-    .background(Capsule().fill(Color("waterPrimary")))
+    .foregroundStyle(Color("waterOnAction"))
+    .background(Capsule().fill(Color("waterAction")))
   }
 }
 

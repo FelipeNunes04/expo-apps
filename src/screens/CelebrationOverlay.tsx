@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
-import { Animated, Dimensions, Easing, Modal, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, Dimensions, Easing, Modal, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { LogResult } from "../../modules/hydration-core";
 import { formatAmount } from "../domain/hydration";
 import { locale, t } from "../i18n";
-import { Button, radius, spacing, theme } from "../ui";
+import { Button, MAX_FONT_SCALE, radius, spacing, theme } from "../ui";
 
 const DROPS = 18;
 const { width: W, height: H } = Dimensions.get("window");
 
 /** Shown when the daily goal is reached (once per day). */
 export function CelebrationOverlay({ result, onClose }: { result: LogResult | null; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  const [reduceMotion, setReduceMotion] = useState(false);
   const [scale] = useState(() => new Animated.Value(0.6));
   const [fall] = useState(() => Array.from({ length: DROPS }, () => new Animated.Value(0)));
   const [seeds] = useState(() =>
@@ -21,39 +24,60 @@ export function CelebrationOverlay({ result, onClose }: { result: LogResult | nu
   );
 
   useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion).catch(() => {});
+    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduceMotion);
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
     if (!result) return;
+    // Reduce Motion: no falling drops and no scale spring, only the Modal's fade.
+    if (reduceMotion) {
+      scale.setValue(1);
+      return;
+    }
     scale.setValue(0.6);
     Animated.spring(scale, { toValue: 1, friction: 5, tension: 80, useNativeDriver: true }).start();
     fall.forEach((v, i) => {
       v.setValue(0);
       Animated.timing(v, { toValue: 1, duration: 2200, delay: seeds[i].delay, easing: Easing.in(Easing.quad), useNativeDriver: true }).start();
     });
-  }, [result, scale, fall, seeds]);
+  }, [result, reduceMotion, scale, fall, seeds]);
 
   if (!result) return null;
   const s = result.snapshot;
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <View style={styles.backdrop}>
-        {fall.map((v, i) => (
-          <Animated.Text
-            key={i}
-            style={[
-              styles.drop,
-              {
-                left: seeds[i].x,
-                fontSize: seeds[i].size,
-                transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [-60, H + 60] }) }],
-              },
-            ]}
-          >
-            💧
-          </Animated.Text>
-        ))}
+      <View
+        style={[
+          styles.backdrop,
+          { paddingTop: insets.top + spacing.lg, paddingBottom: insets.bottom + spacing.lg },
+        ]}
+      >
+        {!reduceMotion &&
+          fall.map((v, i) => (
+            <Animated.Text
+              key={i}
+              importantForAccessibility="no"
+              accessibilityElementsHidden
+              style={[
+                styles.drop,
+                {
+                  left: seeds[i].x,
+                  fontSize: seeds[i].size,
+                  transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [-60, H + 60] }) }],
+                },
+              ]}
+            >
+              💧
+            </Animated.Text>
+          ))}
         <Animated.View style={[styles.card, { transform: [{ scale }] }]} accessibilityViewIsModal>
-          <Text style={styles.trophy}>🎉</Text>
-          <Text style={styles.title} accessibilityRole="header">
+          <Text style={styles.trophy} importantForAccessibility="no" accessibilityElementsHidden>
+            🎉
+          </Text>
+          <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>
             {t("celebration.title")}
           </Text>
           <Text style={styles.body}>{t("celebration.body", { amount: formatAmount(s.today.totalMl, s.settings.unit, locale) })}</Text>
@@ -77,7 +101,7 @@ const styles = StyleSheet.create({
   trophy: { fontSize: 64 },
   title: { fontSize: 30, fontWeight: "800", color: theme.text, marginTop: spacing.sm },
   body: { fontSize: 17, color: theme.textSecondary, marginTop: spacing.xs },
-  streak: { fontSize: 20, fontWeight: "700", color: theme.streak, marginTop: spacing.md },
+  streak: { fontSize: 20, fontWeight: "700", color: theme.streakText, marginTop: spacing.md },
   achievement: { marginTop: spacing.md, backgroundColor: theme.streakLight, borderRadius: radius.md, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   achievementText: { color: "#9A3412", fontWeight: "700", textAlign: "center" },
   cta: { alignSelf: "stretch", marginTop: spacing.lg },

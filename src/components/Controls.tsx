@@ -1,5 +1,9 @@
+import * as Haptics from "expo-haptics";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { radius, spacing, theme } from "../ui";
+import { t } from "../i18n";
+import { MAX_FONT_SCALE, radius, spacing, theme } from "../ui";
+
+const tick = () => Haptics.selectionAsync().catch(() => {});
 
 /** − value + control, used for times, goal and weight. */
 export function Stepper({
@@ -19,11 +23,15 @@ export function Stepper({
     <View style={styles.stepper}>
       {label ? <Text style={styles.stepperLabel}>{label}</Text> : null}
       <View style={styles.stepperRow}>
-        <RoundButton symbol="−" onPress={onDecrement} accessibilityLabel={`${label ?? ""} −`} />
-        <Text style={[styles.stepperValue, large && styles.stepperValueLarge]} accessibilityLiveRegion="polite">
+        <RoundButton symbol="−" onPress={onDecrement} accessibilityLabel={t("common.decrease", { label: label ?? value })} />
+        <Text
+          style={[styles.stepperValue, large && styles.stepperValueLarge]}
+          accessibilityLiveRegion="polite"
+          maxFontSizeMultiplier={MAX_FONT_SCALE}
+        >
           {value}
         </Text>
-        <RoundButton symbol="+" onPress={onIncrement} accessibilityLabel={`${label ?? ""} +`} />
+        <RoundButton symbol="+" onPress={onIncrement} accessibilityLabel={t("common.increase", { label: label ?? value })} />
       </View>
     </View>
   );
@@ -32,13 +40,18 @@ export function Stepper({
 function RoundButton({ symbol, onPress, accessibilityLabel }: { symbol: string; onPress: () => void; accessibilityLabel: string }) {
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        tick();
+        onPress();
+      }}
       hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [styles.round, pressed && { opacity: 0.7 }]}
     >
-      <Text style={styles.roundText}>{symbol}</Text>
+      <Text style={styles.roundText} maxFontSizeMultiplier={MAX_FONT_SCALE} importantForAccessibility="no">
+        {symbol}
+      </Text>
     </Pressable>
   );
 }
@@ -62,7 +75,10 @@ export function Chips<T extends string | number>({
         return (
           <Pressable
             key={String(o)}
-            onPress={() => onChange(o)}
+            onPress={() => {
+              if (!selected) tick();
+              onChange(o);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             style={[styles.chip, selected && styles.chipSelected]}
@@ -85,6 +101,8 @@ const styles = StyleSheet.create({
   roundText: { fontSize: 26, color: theme.primaryDark, fontWeight: "600", marginTop: -2 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   chip: {
+    minHeight: 44,
+    justifyContent: "center",
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     borderRadius: radius.full,
@@ -92,7 +110,7 @@ const styles = StyleSheet.create({
     borderColor: theme.border,
     backgroundColor: theme.surface,
   },
-  chipSelected: { backgroundColor: theme.primary, borderColor: theme.primary },
-  chipText: { color: theme.primaryDark, fontWeight: "600" },
-  chipTextSelected: { color: "#FFFFFF" },
+  chipSelected: { backgroundColor: theme.action, borderColor: theme.action },
+  chipText: { color: theme.action, fontWeight: "600" },
+  chipTextSelected: { color: theme.onAction },
 });

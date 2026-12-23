@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import type { Unit } from "../../modules/hydration-core";
 import { formatCup, ML_PER_OZ, quickAmounts } from "../domain/hydration";
 import { locale, t } from "../i18n";
-import { Button, radius, spacing, theme } from "../ui";
+import { Button, MAX_FONT_SCALE, radius, spacing, theme } from "../ui";
 
 type Props = {
   cupMl: number;
@@ -25,7 +25,9 @@ export function QuickAddButtons({ cupMl, unit, onAdd }: Props) {
           accessibilityLabel={formatCup(ml, unit, locale)}
           style={({ pressed }) => [styles.btn, ml === cupMl && styles.primary, pressed && styles.pressed]}
         >
-          <Text style={styles.emoji}>{ml <= 300 ? "🥛" : ml <= 600 ? "🥤" : "🍶"}</Text>
+          <Text style={styles.emoji} importantForAccessibility="no" accessibilityElementsHidden>
+            {ml <= 300 ? "🥛" : ml <= 600 ? "🥤" : "🍶"}
+          </Text>
           <Text style={[styles.label, ml === cupMl && styles.primaryLabel]}>{formatCup(ml, unit, locale)}</Text>
         </Pressable>
       ))}
@@ -34,7 +36,9 @@ export function QuickAddButtons({ cupMl, unit, onAdd }: Props) {
         accessibilityRole="button"
         style={({ pressed }) => [styles.btn, styles.other, pressed && styles.pressed]}
       >
-        <Text style={styles.emoji}>✏️</Text>
+        <Text style={styles.emoji} importantForAccessibility="no" accessibilityElementsHidden>
+          ✏️
+        </Text>
         <Text style={styles.label}>{t("home.custom")}</Text>
       </Pressable>
       <CustomAmountModal
@@ -68,32 +72,40 @@ function CustomAmountModal({
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} onShow={() => setText("")}>
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable style={styles.sheet}>
-          <Text style={styles.sheetTitle}>{t("home.customTitle")}</Text>
-          <View style={styles.inputRow}>
-            <TextInput
-              autoFocus
-              value={text}
-              onChangeText={setText}
-              keyboardType="decimal-pad"
-              placeholder={unit === "oz" ? "8" : "300"}
-              placeholderTextColor={theme.muted}
-              style={styles.input}
-              returnKeyType="done"
-              onSubmitEditing={() => valid && onSubmit(ml)}
-            />
-            <Text style={styles.unit}>{unit}</Text>
-          </View>
-          <Button label={t("common.save")} onPress={() => onSubmit(ml)} theme={theme} disabled={!valid} />
-          <Button label={t("common.cancel")} onPress={onClose} theme={theme} variant="ghost" style={{ marginTop: spacing.sm }} />
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        {/* Tapping outside closes; screen readers use Cancel or the escape gesture instead. */}
+        <Pressable style={styles.backdrop} onPress={onClose} accessible={false} importantForAccessibility="no">
+          <Pressable style={styles.sheet} accessibilityViewIsModal>
+            <Text style={styles.sheetTitle} accessibilityRole="header">
+              {t("home.customTitle")}
+            </Text>
+            <View style={styles.inputRow}>
+              <TextInput
+                autoFocus
+                value={text}
+                onChangeText={setText}
+                keyboardType="decimal-pad"
+                placeholder={unit === "oz" ? "8" : "300"}
+                placeholderTextColor={theme.muted}
+                accessibilityLabel={`${t("home.customTitle")} (${unit})`}
+                maxFontSizeMultiplier={MAX_FONT_SCALE}
+                style={styles.input}
+                returnKeyType="done"
+                onSubmitEditing={() => valid && onSubmit(ml)}
+              />
+              <Text style={styles.unit}>{unit}</Text>
+            </View>
+            <Button label={t("common.save")} onPress={() => onSubmit(ml)} theme={theme} disabled={!valid} />
+            <Button label={t("common.cancel")} onPress={onClose} theme={theme} variant="ghost" style={{ marginTop: spacing.sm }} />
+          </Pressable>
         </Pressable>
-      </Pressable>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: { flex: 1 },
   row: { flexDirection: "row", gap: spacing.sm },
   btn: {
     flex: 1,
@@ -104,12 +116,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.border,
   },
-  primary: { backgroundColor: theme.primary, borderColor: theme.primary },
+  primary: { backgroundColor: theme.action, borderColor: theme.action },
   other: { backgroundColor: theme.surface },
   pressed: { opacity: 0.8, transform: [{ scale: 0.97 }] },
   emoji: { fontSize: 22, marginBottom: 4 },
-  label: { color: theme.primaryDark, fontWeight: "700", fontSize: 15 },
-  primaryLabel: { color: "#FFFFFF" },
+  label: { color: theme.action, fontWeight: "700", fontSize: 15 },
+  primaryLabel: { color: theme.onAction },
   backdrop: { flex: 1, backgroundColor: "rgba(15,23,42,0.4)", justifyContent: "center", padding: spacing.lg },
   sheet: { backgroundColor: theme.surface, borderRadius: radius.xl, padding: spacing.lg },
   sheetTitle: { fontSize: 20, fontWeight: "700", color: theme.text, marginBottom: spacing.md },

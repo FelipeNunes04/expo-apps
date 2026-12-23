@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Animated, Easing, StyleSheet, Text, View } from "react-native";
-import { theme } from "../ui";
+import { MAX_FONT_SCALE, theme } from "../ui";
 
 type Props = {
   progress: number;
@@ -63,7 +63,7 @@ export function WaterGlass({ progress, title, subtitle, caption, size = 240 }: P
         />
       </Animated.View>
       <View style={styles.labels} pointerEvents="none">
-        <Text style={[styles.title, filled && styles.onWater]} adjustsFontSizeToFit numberOfLines={1}>
+        <Text style={[styles.title, filled && styles.onWater]} adjustsFontSizeToFit numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_SCALE}>
           {title}
         </Text>
         <Text style={[styles.subtitle, filled && styles.onWaterSoft]}>{subtitle}</Text>

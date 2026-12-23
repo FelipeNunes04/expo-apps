@@ -24,7 +24,13 @@ export const typography = {
 };
 
 export type AppTheme = {
+  /** Decorative brand color (water, progress, dots). Not for text or filled buttons: 3.7:1 on white. */
   primary: string;
+  /** Filled buttons, selected chips and links: 5.4:1 with white, 5.1:1 on background. */
+  action: string;
+  onAction: string;
+  disabledBg: string;
+  disabledText: string;
   primaryDark: string;
   primaryLight: string;
   background: string;
@@ -36,11 +42,23 @@ export type AppTheme = {
   danger: string;
   streak: string;
   streakLight: string;
+  /** Decorative only (icons, placeholders): 2.5:1. Use mutedText for readable secondary text. */
   muted: string;
+  mutedText: string;
+  /** Text versions of streak/success (4.5:1+ on white and background). */
+  streakText: string;
+  successText: string;
 };
+
+/** Caps Dynamic Type growth for large numbers and headings so they don't overflow at AX sizes. */
+export const MAX_FONT_SCALE = 1.4;
 
 export const theme: AppTheme = {
   primary: "#0891B2",
+  action: "#0E7490",
+  onAction: "#FFFFFF",
+  disabledBg: "#E2E8F0",
+  disabledText: "#475569",
   primaryDark: "#0E7490",
   primaryLight: "#CFFAFE",
   background: "#F0FDFA",
@@ -53,4 +71,7 @@ export const theme: AppTheme = {
   streak: "#F97316",
   streakLight: "#FFEDD5",
   muted: "#94A3B8",
+  mutedText: "#64748B",
+  streakText: "#C2410C",
+  successText: "#047857",
 };

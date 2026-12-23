@@ -13,7 +13,7 @@ import { SupportScreen } from "./src/screens/SupportScreen";
 import { theme } from "./src/ui";
 import { useScreenView } from "./src/analytics/useScreenView";
 import { openRoute, parseRoute, subscribeRoutes } from "./src/navigation/routes";
-import { region } from "./src/i18n";
+import { region, t } from "./src/i18n";
 import { supportChannel } from "./src/support/tips";
 
 type Sheet = "settings" | "challenge" | "support" | null;
@@ -50,10 +50,14 @@ function Root() {
     !ready ? null : celebration ? "goal_celebration" : (sheet ?? (notificationPromptVisible ? "notification_prompt" : "home")),
   );
 
+  // Android back from Support returns to Settings, like its Close button. On iOS this also fires
+  // after the swipe-down dismissal, which must close the sheet.
+  const closeSheet = () => setSheet(Platform.OS === "android" && sheet === "support" ? "settings" : null);
+
   if (!supported) {
     return (
       <View style={styles.center}>
-        <Text>This platform is not supported yet.</Text>
+        <Text>{t("common.unsupportedPlatform")}</Text>
       </View>
     );
   }
@@ -69,7 +73,7 @@ function Root() {
   return (
     <>
       <HomeScreen onOpenSettings={() => setSheet("settings")} onOpenChallenge={() => setSheet("challenge")} />
-      <Modal visible={sheet !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setSheet(null)}>
+      <Modal visible={sheet !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeSheet}>
         {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} onOpenSupport={() => setSheet("support")} />}
         {sheet === "support" && <SupportScreen onClose={() => setSheet("settings")} />}
         {sheet === "challenge" && <ChallengeScreen onClose={() => setSheet(null)} />}
