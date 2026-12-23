@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import type { Unit } from "../../modules/hydration-core";
 import { formatCup, ML_PER_OZ, quickAmounts } from "../domain/hydration";
 import { locale, t } from "../i18n";
@@ -25,10 +25,10 @@ export function QuickAddButtons({ cupMl, unit, onAdd }: Props) {
           accessibilityLabel={formatCup(ml, unit, locale)}
           style={({ pressed }) => [styles.btn, ml === cupMl && styles.primary, pressed && styles.pressed]}
         >
-          <Text style={styles.emoji} importantForAccessibility="no" accessibilityElementsHidden>
+          <Text style={styles.emoji} importantForAccessibility="no" accessibilityElementsHidden maxFontSizeMultiplier={MAX_FONT_SCALE}>
             {ml <= 300 ? "🥛" : ml <= 600 ? "🥤" : "🍶"}
           </Text>
-          <Text style={[styles.label, ml === cupMl && styles.primaryLabel]}>{formatCup(ml, unit, locale)}</Text>
+          <Text style={[styles.label, ml === cupMl && styles.primaryLabel]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={MAX_FONT_SCALE}>{formatCup(ml, unit, locale)}</Text>
         </Pressable>
       ))}
       <Pressable
@@ -36,10 +36,12 @@ export function QuickAddButtons({ cupMl, unit, onAdd }: Props) {
         accessibilityRole="button"
         style={({ pressed }) => [styles.btn, styles.other, pressed && styles.pressed]}
       >
-        <Text style={styles.emoji} importantForAccessibility="no" accessibilityElementsHidden>
+        <Text style={styles.emoji} importantForAccessibility="no" accessibilityElementsHidden maxFontSizeMultiplier={MAX_FONT_SCALE}>
           ✏️
         </Text>
-        <Text style={styles.label}>{t("home.custom")}</Text>
+        <Text style={styles.label} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={MAX_FONT_SCALE}>
+          {t("home.custom")}
+        </Text>
       </Pressable>
       <CustomAmountModal
         visible={customOpen}
@@ -72,10 +74,10 @@ function CustomAmountModal({
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} onShow={() => setText("")}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         {/* Tapping outside closes; screen readers use Cancel or the escape gesture instead. */}
         <Pressable style={styles.backdrop} onPress={onClose} accessible={false} importantForAccessibility="no">
-          <Pressable style={styles.sheet} accessibilityViewIsModal>
+          <Pressable style={styles.sheet} accessible={false} accessibilityViewIsModal>
             <Text style={styles.sheetTitle} accessibilityRole="header">
               {t("home.customTitle")}
             </Text>

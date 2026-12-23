@@ -21,6 +21,8 @@ type Sheet = "settings" | "challenge" | "support" | null;
 function Root() {
   const { snapshot, supported, celebration, dismissCelebration, showNotificationPrompt } = useHydration();
   const [sheet, setSheet] = useState<Sheet>(null);
+  // Support opened from Settings returns there; opened from a deep link it just closes.
+  const [supportFromSettings, setSupportFromSettings] = useState(false);
 
   // Deep links (watertracker://home|challenge|settings from widget, In-App Event) and push
   // payloads (data.screen) both go through the route bus.
@@ -28,6 +30,7 @@ function Root() {
     const unsubscribe = subscribeRoutes((route) => {
       // Support has no screen where neither channel exists (Android outside Brazil).
       if (route === "support" && !supportChannel(Platform.OS, region)) return;
+      setSupportFromSettings(false);
       setSheet(route === "home" ? null : route);
     });
     const fromUrl = (url: string | null | undefined) => {
@@ -52,7 +55,7 @@ function Root() {
 
   // Android back from Support returns to Settings, like its Close button. On iOS this also fires
   // after the swipe-down dismissal, which must close the sheet.
-  const closeSheet = () => setSheet(Platform.OS === "android" && sheet === "support" ? "settings" : null);
+  const closeSheet = () => setSheet(Platform.OS === "android" && sheet === "support" && supportFromSettings ? "settings" : null);
 
   if (!supported) {
     return (
@@ -74,8 +77,11 @@ function Root() {
     <>
       <HomeScreen onOpenSettings={() => setSheet("settings")} onOpenChallenge={() => setSheet("challenge")} />
       <Modal visible={sheet !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeSheet}>
-        {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} onOpenSupport={() => setSheet("support")} />}
-        {sheet === "support" && <SupportScreen onClose={() => setSheet("settings")} />}
+        {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} onOpenSupport={() => {
+              setSupportFromSettings(true);
+              setSheet("support");
+            }} />}
+        {sheet === "support" && <SupportScreen onClose={() => setSheet(supportFromSettings ? "settings" : null)} />}
         {sheet === "challenge" && <ChallengeScreen onClose={() => setSheet(null)} />}
       </Modal>
       <CelebrationOverlay result={celebration} onClose={dismissCelebration} />

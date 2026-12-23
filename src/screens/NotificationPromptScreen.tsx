@@ -1,4 +1,4 @@
-import { Modal, StyleSheet, Text, View } from "react-native";
+import { Modal, Platform, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { analytics } from "../analytics";
 import { formatClock, formatInterval } from "../i18n/format";
@@ -24,7 +24,16 @@ export function NotificationPromptScreen({ visible }: { visible: boolean }) {
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={later}>
-      <View style={[styles.container, { paddingTop: Math.max(insets.top, spacing.lg) + spacing.lg, paddingBottom: insets.bottom + spacing.xl }]}>
+      <View
+        style={[
+          styles.container,
+          {
+            // iOS shows this as a pageSheet, which already starts below the status bar.
+            paddingTop: (Platform.OS === "ios" ? spacing.lg : insets.top + spacing.lg) + spacing.lg,
+            paddingBottom: insets.bottom + spacing.xl,
+          },
+        ]}
+      >
         <View style={styles.illustration} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <Text style={styles.bell}>🔔</Text>
           <Text style={styles.drop}>💧</Text>

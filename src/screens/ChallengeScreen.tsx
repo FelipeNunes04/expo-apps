@@ -25,12 +25,14 @@ export function ChallengeScreen({ onClose }: Props) {
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       <View style={styles.header}>
-        <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>
-          <Text importantForAccessibility="no" accessibilityElementsHidden>
+        <View style={styles.titleRow}>
+          <Text style={styles.title} importantForAccessibility="no" accessibilityElementsHidden maxFontSizeMultiplier={MAX_FONT_SCALE}>
             🏆{" "}
           </Text>
-          {t("challenge.title")}
-        </Text>
+          <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_SCALE}>
+            {t("challenge.title")}
+          </Text>
+        </View>
         <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button" style={styles.closeButton}>
           <Text style={styles.close}>{t("common.close")}</Text>
         </Pressable>
@@ -104,6 +106,7 @@ export function ChallengeScreen({ onClose }: Props) {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: theme.background },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: spacing.lg, paddingBottom: spacing.sm },
+  titleRow: { flex: 1, flexDirection: "row", alignItems: "center" },
   title: { fontSize: 26, fontWeight: "800", color: theme.text },
   closeButton: { minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end" },
   close: { color: theme.action, fontWeight: "700", fontSize: 17 },

@@ -115,6 +115,7 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
         <Card theme={theme}>
           <Stepper
             large
+            accessibilityName={t("settings.goal")}
             value={formatAmount(settings.goalMl, unit, locale)}
             onDecrement={() => change("goalMl", clamp(settings.goalMl - 100, MIN_GOAL_ML, MAX_GOAL_ML))}
             onIncrement={() => change("goalMl", clamp(settings.goalMl + 100, MIN_GOAL_ML, MAX_GOAL_ML))}
@@ -156,14 +157,16 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
         <Text style={styles.section}>{t("settings.schedule")}</Text>
         <Card theme={theme}>
           <Stepper
-            label={`☀️  ${t("settings.wake")}`}
+            icon="☀️"
+            label={t("settings.wake")}
             value={settings.wakeTime}
             onDecrement={() => change("wakeTime", fromMinutes(toMinutes(settings.wakeTime) - 15))}
             onIncrement={() => change("wakeTime", fromMinutes(toMinutes(settings.wakeTime) + 15))}
           />
           <View style={styles.divider} />
           <Stepper
-            label={`🌙  ${t("settings.sleep")}`}
+            icon="🌙"
+            label={t("settings.sleep")}
             value={settings.sleepTime}
             onDecrement={() => change("sleepTime", fromMinutes(toMinutes(settings.sleepTime) - 15))}
             onIncrement={() => change("sleepTime", fromMinutes(toMinutes(settings.sleepTime) + 15))}
@@ -210,12 +213,10 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             <Text style={styles.section}>{t(hk("title"))}</Text>
             <Card theme={theme}>
               <View style={styles.switchRow}>
-                <Text style={[styles.label, styles.flex]}>
-                  <Text importantForAccessibility="no" accessibilityElementsHidden>
-                    ❤️{"  "}
-                  </Text>
-                  {t(hk("toggle"))}
+                <Text style={styles.label} importantForAccessibility="no" accessibilityElementsHidden>
+                  ❤️{"  "}
                 </Text>
+                <Text style={[styles.label, styles.flex]}>{t(hk("toggle"))}</Text>
                 <Switch
                   value={settings.healthKitEnabled && health.authorized}
                   onValueChange={toggleHealth}

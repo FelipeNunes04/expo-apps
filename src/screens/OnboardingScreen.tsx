@@ -110,14 +110,16 @@ export function OnboardingScreen() {
               </Text>
               <View style={styles.card}>
                 <Stepper
-                  label={`☀️  ${t("onboarding.schedule.wake")}`}
+                  icon="☀️"
+                  label={t("onboarding.schedule.wake")}
                   value={fromMinutes(wake)}
                   onDecrement={() => setWake((w) => (w - 15 + 1440) % 1440)}
                   onIncrement={() => setWake((w) => (w + 15) % 1440)}
                 />
                 <View style={styles.divider} />
                 <Stepper
-                  label={`🌙  ${t("onboarding.schedule.sleep")}`}
+                  icon="🌙"
+                  label={t("onboarding.schedule.sleep")}
                   value={fromMinutes(sleep)}
                   onDecrement={() => setSleep((s) => (s - 15 + 1440) % 1440)}
                   onIncrement={() => setSleep((s) => (s + 15) % 1440)}
@@ -136,6 +138,7 @@ export function OnboardingScreen() {
               <View style={styles.card}>
                 <Stepper
                   large
+                  accessibilityName={t("onboarding.goal.title")}
                   value={formatAmount(goal, settings.unit, locale)}
                   onDecrement={() => setGoal((g) => clamp(g - 100, MIN_GOAL_ML, MAX_GOAL_ML))}
                   onIncrement={() => setGoal((g) => clamp(g + 100, MIN_GOAL_ML, MAX_GOAL_ML))}

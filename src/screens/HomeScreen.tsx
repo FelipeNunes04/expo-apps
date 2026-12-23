@@ -41,7 +41,7 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
             accessibilityLabel={t("settings.title")}
             style={styles.gear}
           >
-            <Text style={styles.gearText} importantForAccessibility="no" accessibilityElementsHidden>
+            <Text style={styles.gearText} importantForAccessibility="no" accessibilityElementsHidden maxFontSizeMultiplier={1}>
               ⚙️
             </Text>
           </Pressable>
@@ -59,12 +59,12 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
 
         {settings.notificationsEnabled && notificationStatus === "denied" && (
           <Pressable style={styles.banner} onPress={() => Linking.openSettings()} accessibilityRole="button">
-            <Text style={styles.bannerTitle}>
-              <Text importantForAccessibility="no" accessibilityElementsHidden>
+            <View style={styles.row}>
+              <Text style={styles.bannerTitle} importantForAccessibility="no" accessibilityElementsHidden>
                 🔕{" "}
               </Text>
-              {t("home.notificationsOffTitle")}
-            </Text>
+              <Text style={[styles.bannerTitle, styles.flex]}>{t("home.notificationsOffTitle")}</Text>
+            </View>
             <Text style={styles.bannerBody}>
               {t(Platform.OS === "android" ? "home.notificationsOffBodyAndroid" : "home.notificationsOffBody")}
             </Text>
@@ -90,12 +90,14 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, paddingBottom: spacing.xl * 2 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { fontSize: 28, fontWeight: "800", color: theme.text },
-  gear: { width: 40, height: 40, borderRadius: 20, backgroundColor: theme.surface, alignItems: "center", justifyContent: "center" },
+  gear: { width: 44, height: 44, borderRadius: 22, backgroundColor: theme.surface, alignItems: "center", justifyContent: "center" },
   gearText: { fontSize: 20 },
   glassWrap: { alignItems: "center", marginTop: spacing.lg, marginBottom: spacing.lg },
   percent: { marginTop: spacing.md, fontSize: 16, fontWeight: "700", color: theme.textSecondary },
   section: { fontSize: 13, fontWeight: "600", letterSpacing: 0.5, textTransform: "uppercase", color: theme.textSecondary, marginBottom: spacing.sm },
   banner: { backgroundColor: "#FEF3C7", borderRadius: radius.lg, padding: spacing.md, marginBottom: spacing.lg },
+  row: { flexDirection: "row" },
+  flex: { flex: 1 },
   bannerTitle: { fontWeight: "700", color: "#92400E", fontSize: 15 },
   bannerBody: { color: "#92400E", marginTop: 2 },
   bannerLink: { color: "#B45309", fontWeight: "700", marginTop: spacing.sm },

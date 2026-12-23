@@ -11,19 +11,35 @@ export function Stepper({
   onDecrement,
   onIncrement,
   label,
+  icon,
+  accessibilityName,
   large = false,
 }: {
   value: string;
   onDecrement: () => void;
   onIncrement: () => void;
   label?: string;
+  /** Decorative emoji shown before the label, hidden from screen readers. */
+  icon?: string;
+  /** What the − / + buttons change, when there is no visible label. */
+  accessibilityName?: string;
   large?: boolean;
 }) {
+  const name = label ?? accessibilityName ?? value;
   return (
     <View style={styles.stepper}>
-      {label ? <Text style={styles.stepperLabel}>{label}</Text> : null}
+      {label ? (
+        <View style={styles.stepperLabelRow}>
+          {icon ? (
+            <Text style={styles.stepperLabel} importantForAccessibility="no" accessibilityElementsHidden>
+              {`${icon}  `}
+            </Text>
+          ) : null}
+          <Text style={styles.stepperLabel}>{label}</Text>
+        </View>
+      ) : null}
       <View style={styles.stepperRow}>
-        <RoundButton symbol="−" onPress={onDecrement} accessibilityLabel={t("common.decrease", { label: label ?? value })} />
+        <RoundButton symbol="−" onPress={onDecrement} accessibilityLabel={t("common.decrease", { label: name })} />
         <Text
           style={[styles.stepperValue, large && styles.stepperValueLarge]}
           accessibilityLiveRegion="polite"
@@ -31,7 +47,7 @@ export function Stepper({
         >
           {value}
         </Text>
-        <RoundButton symbol="+" onPress={onIncrement} accessibilityLabel={t("common.increase", { label: label ?? value })} />
+        <RoundButton symbol="+" onPress={onIncrement} accessibilityLabel={t("common.increase", { label: name })} />
       </View>
     </View>
   );
@@ -93,6 +109,7 @@ export function Chips<T extends string | number>({
 
 const styles = StyleSheet.create({
   stepper: { alignItems: "center", marginVertical: spacing.sm },
+  stepperLabelRow: { flexDirection: "row", alignItems: "center" },
   stepperLabel: { color: theme.textSecondary, fontWeight: "600", marginBottom: spacing.xs },
   stepperRow: { flexDirection: "row", alignItems: "center", gap: spacing.lg },
   stepperValue: { fontSize: 28, fontWeight: "700", color: theme.text, minWidth: 110, textAlign: "center", fontVariant: ["tabular-nums"] },

@@ -37,7 +37,9 @@ export function WaterGlass({ progress, title, subtitle, caption, size = 240 }: P
   // Plain value, NOT derived from `level`: the wave view is animated with the native driver
   // (translateX) and mixing a JS-driven `level` into it crashes the next level animation.
   const waveOpacity = progress > 0 ? 1 : 0;
-  const filled = progress >= 0.55;
+  // The labels sit roughly between 35% and 65% of the height: switch to the on-water colours
+  // as soon as the water reaches them (dark teal on the water was 1.5:1 at 45-55%).
+  const filled = progress >= 0.38;
 
   return (
     <View
@@ -66,8 +68,8 @@ export function WaterGlass({ progress, title, subtitle, caption, size = 240 }: P
         <Text style={[styles.title, filled && styles.onWater]} adjustsFontSizeToFit numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_SCALE}>
           {title}
         </Text>
-        <Text style={[styles.subtitle, filled && styles.onWaterSoft]}>{subtitle}</Text>
-        <Text style={[styles.caption, filled && styles.onWaterSoft]}>{caption}</Text>
+        <Text style={[styles.subtitle, filled && styles.onWaterSoft]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={MAX_FONT_SCALE}>{subtitle}</Text>
+        <Text style={[styles.caption, filled && styles.onWaterSoft]} numberOfLines={2} adjustsFontSizeToFit maxFontSizeMultiplier={MAX_FONT_SCALE}>{caption}</Text>
       </View>
     </View>
   );
