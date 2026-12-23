@@ -140,6 +140,8 @@ export function OnboardingScreen() {
                   large
                   accessibilityName={t("onboarding.goal.title")}
                   value={formatAmount(goal, settings.unit, locale)}
+                  atMin={goal <= MIN_GOAL_ML}
+                  atMax={goal >= MAX_GOAL_ML}
                   onDecrement={() => setGoal((g) => clamp(g - 100, MIN_GOAL_ML, MAX_GOAL_ML))}
                   onIncrement={() => setGoal((g) => clamp(g + 100, MIN_GOAL_ML, MAX_GOAL_ML))}
                 />

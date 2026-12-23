@@ -10,6 +10,8 @@ export function Stepper({
   value,
   onDecrement,
   onIncrement,
+  atMin = false,
+  atMax = false,
   label,
   icon,
   accessibilityName,
@@ -18,6 +20,8 @@ export function Stepper({
   value: string;
   onDecrement: () => void;
   onIncrement: () => void;
+  atMin?: boolean;
+  atMax?: boolean;
   label?: string;
   /** Decorative emoji shown before the label, hidden from screen readers. */
   icon?: string;
@@ -39,7 +43,7 @@ export function Stepper({
         </View>
       ) : null}
       <View style={styles.stepperRow}>
-        <RoundButton symbol="−" onPress={onDecrement} accessibilityLabel={t("common.decrease", { label: name })} />
+        <RoundButton symbol="−" onPress={onDecrement} disabled={atMin} accessibilityLabel={t("common.decrease", { label: name })} />
         <Text
           style={[styles.stepperValue, large && styles.stepperValueLarge]}
           accessibilityLiveRegion="polite"
@@ -47,25 +51,37 @@ export function Stepper({
         >
           {value}
         </Text>
-        <RoundButton symbol="+" onPress={onIncrement} accessibilityLabel={t("common.increase", { label: name })} />
+        <RoundButton symbol="+" onPress={onIncrement} disabled={atMax} accessibilityLabel={t("common.increase", { label: name })} />
       </View>
     </View>
   );
 }
 
-function RoundButton({ symbol, onPress, accessibilityLabel }: { symbol: string; onPress: () => void; accessibilityLabel: string }) {
+function RoundButton({
+  symbol,
+  onPress,
+  disabled = false,
+  accessibilityLabel,
+}: {
+  symbol: string;
+  onPress: () => void;
+  disabled?: boolean;
+  accessibilityLabel: string;
+}) {
   return (
     <Pressable
       onPress={() => {
         tick();
         onPress();
       }}
+      disabled={disabled}
       hitSlop={8}
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [styles.round, pressed && { opacity: 0.7 }]}
+      style={({ pressed }) => [styles.round, disabled && styles.roundDisabled, pressed && { opacity: 0.7 }]}
     >
-      <Text style={styles.roundText} maxFontSizeMultiplier={MAX_FONT_SCALE} importantForAccessibility="no">
+      <Text style={[styles.roundText, disabled && styles.roundTextDisabled]} maxFontSizeMultiplier={MAX_FONT_SCALE} importantForAccessibility="no">
         {symbol}
       </Text>
     </Pressable>
@@ -115,7 +131,9 @@ const styles = StyleSheet.create({
   stepperValue: { fontSize: 28, fontWeight: "700", color: theme.text, minWidth: 110, textAlign: "center", fontVariant: ["tabular-nums"] },
   stepperValueLarge: { fontSize: 40, minWidth: 160 },
   round: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme.primaryLight, alignItems: "center", justifyContent: "center" },
+  roundDisabled: { backgroundColor: theme.disabledBg },
   roundText: { fontSize: 26, color: theme.primaryDark, fontWeight: "600", marginTop: -2 },
+  roundTextDisabled: { color: theme.disabledText },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   chip: {
     minHeight: 44,

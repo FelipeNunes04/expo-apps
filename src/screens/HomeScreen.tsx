@@ -68,7 +68,12 @@ export function HomeScreen({ onOpenSettings, onOpenChallenge }: Props) {
             <Text style={styles.bannerBody}>
               {t(Platform.OS === "android" ? "home.notificationsOffBodyAndroid" : "home.notificationsOffBody")}
             </Text>
-            <Text style={styles.bannerLink}>{t(Platform.OS === "android" ? "home.openSettingsAndroid" : "home.openSettings")} ›</Text>
+            <View style={styles.bannerLinkRow}>
+              <Text style={[styles.bannerLink, styles.flexShrink]}>{t(Platform.OS === "android" ? "home.openSettingsAndroid" : "home.openSettings")}</Text>
+              <Text style={styles.bannerLink} importantForAccessibility="no" accessibilityElementsHidden>
+                {" "}›
+              </Text>
+            </View>
           </Pressable>
         )}
 
@@ -100,5 +105,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   bannerTitle: { fontWeight: "700", color: "#92400E", fontSize: 15 },
   bannerBody: { color: "#92400E", marginTop: 2 },
-  bannerLink: { color: "#B45309", fontWeight: "700", marginTop: spacing.sm },
+  flexShrink: { flexShrink: 1 },
+  bannerLinkRow: { flexDirection: "row", alignItems: "center", marginTop: spacing.sm },
+  bannerLink: { color: "#B45309", fontWeight: "700" },
 });

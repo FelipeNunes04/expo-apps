@@ -173,19 +173,33 @@ public struct HydrationSummary {
   }
 }
 
+public enum HydrationLogResult {
+  case logged(HydrationSummary)
+  case notReady
+  case outOfRange(String)
+}
+
 /// Public entry points for code outside this pod that runs in the app process (App Intents).
 public enum HydrationActions {
+  public static let maxLogMl = 3000
+
   /// Logs an amount said in the app's unit (oz or ml), converted to ml. Used by Siri.
-  public static func log(amountInUserUnit amount: Int?, source: String) async -> HydrationSummary? {
-    let unit = HydrationStore.shared.load()?.settings.unit
-    let ml = amount.map { unit == "oz" ? Int((Double($0) * HydrationFormat.mlPerOz).rounded()) : $0 }
-    return await log(ml: ml, source: source)
+  public static func log(amountInUserUnit amount: Int?, source: String) async -> HydrationLogResult {
+    guard let state = HydrationStore.shared.load() else { return .notReady }
+    let ml = amount.map { state.settings.unit == "oz" ? Int((Double($0) * HydrationFormat.mlPerOz).rounded()) : $0 }
+    if let ml, ml < 1 || ml > maxLogMl {
+      let maxFormatted = HydrationFormat.amount(maxLogMl, unit: state.settings.unit)
+      return .outOfRange(state.texts.siriOutOfRange.replacingOccurrences(of: "{{max}}", with: maxFormatted))
+    }
+    guard let summary = await log(ml: ml, source: source) else { return .notReady }
+    return .logged(summary)
   }
 
   /// Logs `ml` (or the default cup). Nil when the app was never opened (store not initialized).
   public static func log(ml: Int? = nil, source: String) async -> HydrationSummary? {
     guard let cup = HydrationStore.shared.load()?.settings.cupMl else { return nil }
-    let amount = ml.map { max(1, min($0, 3000)) } ?? cup
+    let amount = ml ?? cup
+    guard amount >= 1 && amount <= maxLogMl else { return nil }
     return await withCheckedContinuation { cont in
       DispatchQueue.main.async {
         var dto: HydrationBridge.LogResultDTO?

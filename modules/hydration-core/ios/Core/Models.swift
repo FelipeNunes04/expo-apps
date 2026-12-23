@@ -167,13 +167,14 @@ public struct NativeTexts: Codable, Equatable {
   public var siriLogged = "Registrei {{added}}. Hoje você já bebeu {{total}} de {{goal}}."
   public var siriToday = "Hoje você bebeu {{total}} de {{goal}} ({{pct}}% da meta)."
   public var siriNotReady = "Abra o Contador de Água uma vez para configurar sua meta."
+  public var siriOutOfRange = "O máximo por vez é {{max}}."
   public var locale = "pt-BR"
 
   public init() {}
 
   enum CodingKeys: String, CodingKey {
     case reminderTitles, reminderBodies, actionDrink, widgetOf, widgetGoalReached, widgetAddCup, widgetStreakDays, locale
-    case siriLogged, siriToday, siriNotReady
+    case siriLogged, siriToday, siriNotReady, siriOutOfRange
   }
   public init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -189,6 +190,10 @@ public struct NativeTexts: Codable, Equatable {
     siriToday = c.value(.siriToday, d.siriToday)
     siriNotReady = c.value(.siriNotReady, d.siriNotReady)
     locale = c.value(.locale, d.locale)
+    // Texts saved by an older version lack this key: fall back in the saved language, not pt-BR.
+    let outOfRangeFallback = locale.hasPrefix("en") ? "The maximum per log is {{max}}."
+      : locale.hasPrefix("es") ? "El máximo por registro es {{max}}." : d.siriOutOfRange
+    siriOutOfRange = c.value(.siriOutOfRange, outOfRangeFallback)
   }
 }
 

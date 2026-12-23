@@ -109,7 +109,7 @@ struct SmallWaterView: View {
       VStack(alignment: .leading, spacing: 0) {
         Text(HydrationFormat.amount(entry.totalMl, unit: entry.unit))
           .font(.system(size: 20, weight: .bold, design: .rounded))
-          .foregroundStyle(Color("waterPrimary"))
+          .foregroundStyle(Color("waterAction"))
         Text(entry.reached ? entry.texts.widgetGoalReached
              : "\(entry.texts.widgetOf) \(HydrationFormat.amount(entry.goalMl, unit: entry.unit))")
           .font(.system(size: 12, weight: .medium, design: .rounded))
@@ -144,7 +144,7 @@ struct MediumWaterView: View {
         HStack {
           Text(HydrationFormat.amount(entry.totalMl, unit: entry.unit))
             .font(.system(size: 26, weight: .bold, design: .rounded))
-            .foregroundStyle(Color("waterPrimary"))
+            .foregroundStyle(Color("waterAction"))
           Spacer(minLength: 0)
           StreakBadge(entry: entry)
         }

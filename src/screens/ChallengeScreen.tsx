@@ -58,13 +58,21 @@ export function ChallengeScreen({ onClose }: Props) {
                     accessible
                     accessibilityLabel={t(`challenge.day.${d.status}`, { n: i + 1 })}
                   >
-                    <Text style={[styles.cellText, d.status === "done" && styles.doneText]} maxFontSizeMultiplier={MAX_FONT_SCALE}>
+                    <Text
+                      style={[styles.cellText, d.status === "done" && styles.doneText, d.status === "missed" && styles.missedText]}
+                      maxFontSizeMultiplier={MAX_FONT_SCALE}
+                    >
                       {d.status === "done" ? "✓" : d.status === "missed" ? "✕" : i + 1}
                     </Text>
                   </View>
                 ))}
               </View>
-              {grid.finished && <Text style={styles.finished}>{t("challenge.finished")}</Text>}
+              {grid.finished && (
+                // One Text so the trophy never ends up alone on a line; the label skips it.
+                <Text style={styles.finished} accessibilityLabel={t("challenge.finished")}>
+                  {t("challenge.finished")} 🏆
+                </Text>
+              )}
               {grid.failed && <Text style={styles.failed}>{t("challenge.failed")}</Text>}
               {(grid.failed || grid.finished) && (
                 <Button label={t("challenge.restart")} onPress={start} theme={theme} style={styles.cta} />
@@ -125,6 +133,7 @@ const styles = StyleSheet.create({
   today: { borderWidth: 2, borderColor: theme.primary, backgroundColor: theme.primaryLight },
   cellText: { color: theme.textSecondary, fontWeight: "700" },
   doneText: { color: "#FFFFFF", fontSize: 18 },
+  missedText: { color: theme.text },
   finished: { marginTop: spacing.md, fontSize: 16, fontWeight: "700", color: theme.successText, textAlign: "center" },
   failed: { marginTop: spacing.md, color: theme.textSecondary, textAlign: "center", lineHeight: 20 },
   cta: { marginTop: spacing.lg },

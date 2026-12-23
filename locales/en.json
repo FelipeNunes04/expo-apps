@@ -40,7 +40,7 @@
     "greeting": "Water Tracker",
     "of": "of {{goal}}",
     "remaining": "{{amount}} to go",
-    "reached": "Goal reached! 🎉",
+    "reached": "Goal reached!",
     "percent": "{{pct}}% of goal",
     "quickAdd": "Add",
     "custom": "Other",
@@ -80,8 +80,8 @@
   "celebration": {
     "title": "Goal reached!",
     "body": "You drank {{amount}} today.",
-    "streak_one": "🔥 {{count}} day in a row",
-    "streak_other": "🔥 {{count}} days in a row",
+    "streak_one": "{{count}} day in a row",
+    "streak_other": "{{count}} days in a row",
     "achievement": "New achievement: {{days}} days in a row!",
     "cta": "Continue"
   },
@@ -92,7 +92,7 @@
     "restart": "Restart challenge",
     "progress": "{{done}} of 30 days",
     "failed": "The challenge stopped because one day fell short of your goal. Restart anytime: your best streak is saved.",
-    "finished": "You completed the 30-day challenge! 🏆",
+    "finished": "You completed the 30-day challenge!",
     "achievements": "Achievements",
     "achievement": "{{days}} days",
     "locked": "Locked",
@@ -170,7 +170,8 @@
     "widgetStreakDays": "days",
     "siriLogged": "Logged {{added}}. Today you've had {{total}} of {{goal}}.",
     "siriToday": "Today you drank {{total}} of {{goal}} ({{pct}}% of your goal).",
-    "siriNotReady": "Open Water Tracker once to set up your goal."
+    "siriNotReady": "Open Water Tracker once to set up your goal.",
+    "siriOutOfRange": "The maximum per log is {{max}}."
   },
   "health": {
     "title": "Apple Health",
