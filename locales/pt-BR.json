@@ -40,7 +40,7 @@
     "greeting": "Contador de Água",
     "of": "de {{goal}}",
     "remaining": "Faltam {{amount}}",
-    "reached": "Meta batida! 🎉",
+    "reached": "Meta batida!",
     "percent": "{{pct}}% da meta",
     "quickAdd": "Adicionar",
     "custom": "Outro",
@@ -80,8 +80,8 @@
   "celebration": {
     "title": "Meta batida!",
     "body": "Você bebeu {{amount}} hoje.",
-    "streak_one": "🔥 {{count}} dia seguido",
-    "streak_other": "🔥 {{count}} dias seguidos",
+    "streak_one": "{{count}} dia seguido",
+    "streak_other": "{{count}} dias seguidos",
     "achievement": "Nova conquista: {{days}} dias seguidos!",
     "cta": "Continuar"
   },
@@ -92,7 +92,7 @@
     "restart": "Recomeçar desafio",
     "progress": "{{done}} de 30 dias",
     "failed": "O desafio parou porque um dia ficou abaixo da meta. Recomece quando quiser: sua melhor sequência continua salva.",
-    "finished": "Você completou o Desafio 30 dias! 🏆",
+    "finished": "Você completou o Desafio 30 dias!",
     "achievements": "Conquistas",
     "achievement": "{{days}} dias",
     "locked": "Bloqueada",
@@ -170,7 +170,8 @@
     "widgetStreakDays": "dias",
     "siriLogged": "Registrei {{added}}. Hoje você já bebeu {{total}} de {{goal}}.",
     "siriToday": "Hoje você bebeu {{total}} de {{goal}} ({{pct}}% da meta).",
-    "siriNotReady": "Abra o Contador de Água uma vez para configurar sua meta."
+    "siriNotReady": "Abra o Contador de Água uma vez para configurar sua meta.",
+    "siriOutOfRange": "O máximo por vez é {{max}}."
   },
   "health": {
     "title": "Apple Health",

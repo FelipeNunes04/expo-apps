@@ -57,6 +57,7 @@ function nativeTexts() {
     siriLogged: t("native.siriLogged"),
     siriToday: t("native.siriToday"),
     siriNotReady: t("native.siriNotReady"),
+    siriOutOfRange: t("native.siriOutOfRange"),
     locale: language,
   };
 }

@@ -15,10 +15,14 @@ struct LogWaterIntent: AppIntent {
   var amount: Int?
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    guard let summary = await HydrationActions.log(amountInUserUnit: amount, source: "siri") else {
+    switch await HydrationActions.log(amountInUserUnit: amount, source: "siri") {
+    case .notReady:
       return .result(dialog: IntentDialog(stringLiteral: NativeTexts().siriNotReady))
+    case .outOfRange(let message):
+      return .result(dialog: IntentDialog(stringLiteral: message))
+    case .logged(let summary):
+      return .result(dialog: IntentDialog(stringLiteral: summary.render(summary.texts.siriLogged)))
     }
-    return .result(dialog: IntentDialog(stringLiteral: summary.render(summary.texts.siriLogged)))
   }
 }
 

@@ -77,5 +77,5 @@ const styles = StyleSheet.create({
   amount: { color: theme.text, fontWeight: "700", fontSize: 16 },
   meta: { color: theme.textSecondary, fontSize: 13, marginTop: 1 },
   delete: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: "#F1F5F9" },
-  deleteText: { color: theme.mutedText, fontSize: 13, fontWeight: "700" },
+  deleteText: { color: theme.disabledText, fontSize: 13, fontWeight: "700" },
 });

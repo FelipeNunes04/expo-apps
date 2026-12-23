@@ -92,7 +92,14 @@ export function CelebrationOverlay({ result, onClose }: { result: LogResult | nu
             {t("celebration.title")}
           </Text>
           <Text style={styles.body}>{t("celebration.body", { amount: formatAmount(s.today.totalMl, s.settings.unit, locale) })}</Text>
-          {result.streak > 0 && <Text style={styles.streak}>{t("celebration.streak", { count: result.streak })}</Text>}
+          {result.streak > 0 && (
+            <View style={styles.streakRow}>
+              <Text style={styles.streak} importantForAccessibility="no" accessibilityElementsHidden>
+                🔥{" "}
+              </Text>
+              <Text style={[styles.streak, styles.shrink]}>{t("celebration.streak", { count: result.streak })}</Text>
+            </View>
+          )}
           {result.unlockedAchievement != null && (
             <View style={[styles.achievement, styles.achievementRow]}>
               <Text style={styles.achievementText} importantForAccessibility="no" accessibilityElementsHidden>
@@ -115,7 +122,8 @@ const styles = StyleSheet.create({
   trophy: { fontSize: 64 },
   title: { fontSize: 30, fontWeight: "800", color: theme.text, marginTop: spacing.sm },
   body: { fontSize: 17, color: theme.textSecondary, marginTop: spacing.xs },
-  streak: { fontSize: 20, fontWeight: "700", color: theme.streakText, marginTop: spacing.md },
+  streakRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", marginTop: spacing.md },
+  streak: { fontSize: 20, fontWeight: "700", color: theme.streakText },
   shrink: { flexShrink: 1 },
   achievementRow: { flexDirection: "row", alignItems: "center", justifyContent: "center" },
   achievement: { marginTop: spacing.md, backgroundColor: theme.streakLight, borderRadius: radius.md, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },

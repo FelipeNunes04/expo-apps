@@ -117,6 +117,8 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             large
             accessibilityName={t("settings.goal")}
             value={formatAmount(settings.goalMl, unit, locale)}
+            atMin={settings.goalMl <= MIN_GOAL_ML}
+            atMax={settings.goalMl >= MAX_GOAL_ML}
             onDecrement={() => change("goalMl", clamp(settings.goalMl - 100, MIN_GOAL_ML, MAX_GOAL_ML))}
             onIncrement={() => change("goalMl", clamp(settings.goalMl + 100, MIN_GOAL_ML, MAX_GOAL_ML))}
           />
@@ -188,7 +190,12 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
           {notificationStatus === "denied" ? (
             <Pressable onPress={() => Linking.openSettings()} style={styles.denied} accessibilityRole="button">
               <Text style={styles.deniedText}>{t("settings.notificationsDenied")}</Text>
-              <Text style={styles.linkText}>{t(Platform.OS === "android" ? "settings.enableInSettingsAndroid" : "settings.enableInSettings")} ›</Text>
+              <Text
+                style={styles.linkText}
+                accessibilityLabel={t(Platform.OS === "android" ? "settings.enableInSettingsAndroid" : "settings.enableInSettings")}
+              >
+                {t(Platform.OS === "android" ? "settings.enableInSettingsAndroid" : "settings.enableInSettings")} ›
+              </Text>
             </Pressable>
           ) : settings.notificationsEnabled ? (
             <>

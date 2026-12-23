@@ -70,6 +70,7 @@ export type NativeTexts = {
   siriLogged: string;
   siriToday: string;
   siriNotReady: string;
+  siriOutOfRange: string;
   locale: string;
 };
 

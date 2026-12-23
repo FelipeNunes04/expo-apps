@@ -28,10 +28,17 @@ export function StreakCard({ streak, reachedToday, challengeDay, onOpenChallenge
         accessibilityRole="button"
         style={({ pressed }) => [styles.challenge, pressed && { opacity: 0.85 }]}
       >
-        <Text style={styles.challengeText}>
-          🏆 {challengeDay ? t("home.challengeCtaJoined", { day: challengeDay }) : t("home.challengeCta")}
+        <View style={styles.challengeLeft}>
+          <Text style={styles.challengeText} importantForAccessibility="no" accessibilityElementsHidden>
+            🏆{" "}
+          </Text>
+          <Text style={[styles.challengeText, styles.shrink]}>
+            {challengeDay ? t("home.challengeCtaJoined", { day: challengeDay }) : t("home.challengeCta")}
+          </Text>
+        </View>
+        <Text style={styles.chevron} importantForAccessibility="no" accessibilityElementsHidden>
+          ›
         </Text>
-        <Text style={styles.chevron}>›</Text>
       </Pressable>
     </Card>
   );
@@ -64,6 +71,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm + 2,
     paddingHorizontal: spacing.md,
   },
+  shrink: { flexShrink: 1 },
+  challengeLeft: { flexDirection: "row", alignItems: "center", flex: 1 },
   challengeText: { color: theme.primaryDark, fontWeight: "700", fontSize: 15 },
   chevron: { color: theme.primaryDark, fontSize: 22, fontWeight: "600" },
 });
