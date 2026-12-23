@@ -7,7 +7,10 @@
     "close": "Close",
     "done": "Done",
     "notNow": "Not now",
-    "delete": "Delete"
+    "delete": "Delete",
+    "decrease": "Decrease {{label}}",
+    "increase": "Increase {{label}}",
+    "unsupportedPlatform": "This platform isn't supported yet."
   },
   "onboarding": {
     "step": "Step {{n}} of {{total}}",
@@ -20,7 +23,7 @@
     },
     "schedule": {
       "title": "What's your routine?",
-      "subtitle": "Reminders only show up while you're awake.",
+      "subtitle": "Reminders only show up between the time you wake up and the time you go to sleep.",
       "existingTitle": "New: reminders at the right time",
       "existingSubtitle": "Your goal and your logs are still here. Tell us when you wake up and go to bed to get reminders only in that window.",
       "wake": "I wake up at",
@@ -62,11 +65,13 @@
     },
     "notificationsOffTitle": "Reminders are off",
     "notificationsOffBody": "Turn on notifications in Settings to get reminders.",
-    "openSettings": "Open Settings"
+    "openSettings": "Open Settings",
+    "notificationsOffBodyAndroid": "Turn on notifications in your device Settings to get reminders.",
+    "openSettingsAndroid": "Open Settings"
   },
   "notificationPrompt": {
-    "title": "Want me to remind you to drink water during the day?",
-    "body": "I'll send a gentle reminder every {{interval}}, only between {{wake}} and {{sleep}}. Once you hit your goal, I stop for the day.",
+    "title": "Want reminders to drink water during the day?",
+    "body": "We'll send a gentle reminder every {{interval}}, only between {{wake}} and {{sleep}}. Once you hit your goal, we stop for the day.",
     "bullet1": "Log right from the notification with “I drank a glass”",
     "bullet2": "No spam: nothing while you sleep",
     "allow": "Yes, remind me",
@@ -86,12 +91,18 @@
     "join": "Start the challenge today",
     "restart": "Restart challenge",
     "progress": "{{done}} of 30 days",
-    "failed": "One day missed the goal. Restart whenever you want, your best streak stays saved.",
+    "failed": "The challenge stopped because one day fell short of your goal. Restart anytime: your best streak is saved.",
     "finished": "You completed the 30-day challenge! 🏆",
     "achievements": "Achievements",
     "achievement": "{{days}} days",
     "locked": "Locked",
-    "unlocked": "Unlocked"
+    "unlocked": "Unlocked",
+    "day": {
+      "done": "Day {{n}}: goal reached",
+      "missed": "Day {{n}}: goal missed",
+      "today": "Day {{n}}: today",
+      "future": "Day {{n}}: upcoming"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -122,7 +133,8 @@
     "analyticsHint": "Anonymous usage data (like screens and features used) and crash reports help us improve the app. We never send your exact weight or personal data.",
     "unit": "Unit",
     "unitMl": "Milliliters (ml)",
-    "unitOz": "Ounces (oz)"
+    "unitOz": "Ounces (oz)",
+    "enableInSettingsAndroid": "Turn on in Settings"
   },
   "duration": {
     "minutes": "{{n}} min",
@@ -136,7 +148,7 @@
       "A sip now? 💧",
       "Your body says thanks 💙",
       "Water break",
-      "Let's hydrate? 🚰",
+      "Hydration break? 🚰",
       "Friendly reminder 💧",
       "Water: the best break of the day",
       "Full glass, clear head"
@@ -146,7 +158,7 @@
       "How about a glass of water? Tap “I drank a glass” to log it.",
       "Drinking water helps you stay focused and energized.",
       "Small sips throughout the day make a difference.",
-      "Your streak is waiting for you. 🔥",
+      "Every glass counts toward your day. 💧",
       "Hydrated body, energized day.",
       "Have you had water in the last few hours?",
       "One more glass and you're closer to your goal."
@@ -164,7 +176,7 @@
     "title": "Apple Health",
     "toggle": "Save to Apple Health",
     "hint": "Every glass you log here also shows up in the Health app, under Nutrition › Water.",
-    "denied": "Access was denied. Turn it on in Settings › Health › Data Access & Devices › Water Tracker.",
+    "denied": "Access was denied. Open the Health app, tap your profile › Apps › Water Tracker and allow writing Water.",
     "unavailable": "Apple Health is not available on this device.",
     "suggestionTitle": "Connect to Apple Health?",
     "suggestionBody": "Automatically save every glass to the Health app. You can turn it off anytime.",
@@ -181,13 +193,13 @@
   "platform": {
     "appName": "Water Tracker",
     "healthUpdateUsage": "Water Tracker saves each glass you log to Apple Health (Water) so your intake shows up alongside your other health data.",
-    "healthShareUsage": "Water Tracker only writes water to Apple Health. It does not read your health data.",
+    "healthShareUsage": "Water Tracker doesn't read your health data. It only writes the water you log, so you can see it all in the Health app.",
     "widgetName": "Water Tracker",
     "widgetDescription": "Today's progress and one tap to log a glass.",
     "intentLogCupTitle": "Log a glass",
     "intentLogTitle": "Log a glass of water",
     "intentLogDescription": "Adds your default glass (or the amount you say) to today's water.",
-    "intentLogAmount": "Amount (ml)",
+    "intentLogAmount": "Amount",
     "intentLogShortTitle": "Log a glass of water",
     "intentTodayTitle": "How much water did I drink today",
     "intentTodayDescription": "Tells how much water you drank today and how far you are from your goal.",

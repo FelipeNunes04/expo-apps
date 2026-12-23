@@ -31,7 +31,9 @@ export function EntryList({ entries, unit, onDelete }: Props) {
           const source = t(`home.source.${e.source}`);
           return (
             <View key={e.id} style={[styles.row, i === entries.length - 1 && styles.last]}>
-              <Text style={styles.drop}>💧</Text>
+              <Text style={styles.drop} importantForAccessibility="no" accessibilityElementsHidden>
+                💧
+              </Text>
               <View style={styles.main}>
                 <Text style={styles.amount}>{formatAmount(e.ml, unit, locale)}</Text>
                 <Text style={styles.meta}>
@@ -43,10 +45,12 @@ export function EntryList({ entries, unit, onDelete }: Props) {
                 onPress={() => confirmDelete(e)}
                 hitSlop={12}
                 accessibilityRole="button"
-                accessibilityLabel={t("common.delete")}
+                accessibilityLabel={`${t("common.delete")}: ${formatAmount(e.ml, unit, locale)}, ${time(e.ts)}`}
                 style={styles.delete}
               >
-                <Text style={styles.deleteText}>✕</Text>
+                <Text style={styles.deleteText} importantForAccessibility="no">
+                  ✕
+                </Text>
               </Pressable>
             </View>
           );
@@ -73,5 +77,5 @@ const styles = StyleSheet.create({
   amount: { color: theme.text, fontWeight: "700", fontSize: 16 },
   meta: { color: theme.textSecondary, fontSize: 13, marginTop: 1 },
   delete: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: "#F1F5F9" },
-  deleteText: { color: theme.muted, fontSize: 13, fontWeight: "700" },
+  deleteText: { color: theme.mutedText, fontSize: 13, fontWeight: "700" },
 });

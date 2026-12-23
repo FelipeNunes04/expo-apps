@@ -2,7 +2,7 @@
   "ios": {
     "CFBundleDisplayName": "Contador de Água",
     "NSHealthUpdateUsageDescription": "O Contador de Água salva cada copo registrado no app Saúde (Água), junto com seus outros dados de saúde.",
-    "NSHealthShareUsageDescription": "O Contador de Água só grava água no app Saúde. Ele não lê seus dados de saúde."
+    "NSHealthShareUsageDescription": "O Contador de Água não lê seus dados de saúde. Ele só grava a água que você registra, para você ver tudo no app Saúde."
   },
   "android": {
     "app_name": "Contador de Água"

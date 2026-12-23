@@ -14,7 +14,9 @@ export function StreakCard({ streak, reachedToday, challengeDay, onOpenChallenge
     <Card theme={theme} style={styles.card}>
       <View style={styles.row}>
         <View style={[styles.flame, streak === 0 && styles.flameOff]}>
-          <Text style={styles.flameEmoji}>🔥</Text>
+          <Text style={styles.flameEmoji} importantForAccessibility="no" accessibilityElementsHidden>
+            🔥
+          </Text>
         </View>
         <View style={styles.main}>
           <Text style={styles.count}>{streak > 0 ? t("home.streak", { count: streak }) : t("home.streakZero")}</Text>

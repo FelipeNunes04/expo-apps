@@ -115,6 +115,7 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
         <Card theme={theme}>
           <Stepper
             large
+            accessibilityName={t("settings.goal")}
             value={formatAmount(settings.goalMl, unit, locale)}
             onDecrement={() => change("goalMl", clamp(settings.goalMl - 100, MIN_GOAL_ML, MAX_GOAL_ML))}
             onIncrement={() => change("goalMl", clamp(settings.goalMl + 100, MIN_GOAL_ML, MAX_GOAL_ML))}
@@ -156,14 +157,16 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
         <Text style={styles.section}>{t("settings.schedule")}</Text>
         <Card theme={theme}>
           <Stepper
-            label={`☀️  ${t("settings.wake")}`}
+            icon="☀️"
+            label={t("settings.wake")}
             value={settings.wakeTime}
             onDecrement={() => change("wakeTime", fromMinutes(toMinutes(settings.wakeTime) - 15))}
             onIncrement={() => change("wakeTime", fromMinutes(toMinutes(settings.wakeTime) + 15))}
           />
           <View style={styles.divider} />
           <Stepper
-            label={`🌙  ${t("settings.sleep")}`}
+            icon="🌙"
+            label={t("settings.sleep")}
             value={settings.sleepTime}
             onDecrement={() => change("sleepTime", fromMinutes(toMinutes(settings.sleepTime) - 15))}
             onIncrement={() => change("sleepTime", fromMinutes(toMinutes(settings.sleepTime) + 15))}
@@ -177,6 +180,7 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             <Switch
               value={settings.notificationsEnabled && notificationStatus !== "denied"}
               onValueChange={toggleReminders}
+              accessibilityLabel={t("settings.remindersEnabled")}
               disabled={notificationStatus === "denied"}
               trackColor={{ true: theme.primary, false: undefined }}
             />
@@ -184,7 +188,7 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
           {notificationStatus === "denied" ? (
             <Pressable onPress={() => Linking.openSettings()} style={styles.denied} accessibilityRole="button">
               <Text style={styles.deniedText}>{t("settings.notificationsDenied")}</Text>
-              <Text style={styles.linkText}>{t("settings.enableInSettings")} ›</Text>
+              <Text style={styles.linkText}>{t(Platform.OS === "android" ? "settings.enableInSettingsAndroid" : "settings.enableInSettings")} ›</Text>
             </Pressable>
           ) : settings.notificationsEnabled ? (
             <>
@@ -209,10 +213,14 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             <Text style={styles.section}>{t(hk("title"))}</Text>
             <Card theme={theme}>
               <View style={styles.switchRow}>
-                <Text style={[styles.label, styles.flex]}>❤️  {t(hk("toggle"))}</Text>
+                <Text style={styles.label} importantForAccessibility="no" accessibilityElementsHidden>
+                  ❤️{"  "}
+                </Text>
+                <Text style={[styles.label, styles.flex]}>{t(hk("toggle"))}</Text>
                 <Switch
                   value={settings.healthKitEnabled && health.authorized}
                   onValueChange={toggleHealth}
+                  accessibilityLabel={t(hk("toggle"))}
                   disabled={!health.available}
                   trackColor={{ true: theme.primary, false: undefined }}
                 />
@@ -231,6 +239,7 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             <Switch
               value={settings.marketingOptIn && granted}
               onValueChange={toggleMarketing}
+              accessibilityLabel={t("settings.marketing")}
               disabled={notificationStatus === "denied"}
               trackColor={{ true: theme.primary, false: undefined }}
             />
@@ -247,6 +256,7 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             <Switch
               value={settings.analyticsEnabled}
               onValueChange={toggleAnalytics}
+              accessibilityLabel={t("settings.analytics")}
               trackColor={{ true: theme.primary, false: undefined }}
             />
           </View>
@@ -261,7 +271,9 @@ export function SettingsScreen({ onClose, onOpenSupport }: Props) {
             style={({ pressed }) => [styles.supportRow, pressed && { opacity: 0.7 }]}
           >
             <Text style={[styles.label, styles.flex]}>{t("support.settingsRow")}</Text>
-            <Text style={styles.chevron}>›</Text>
+            <Text style={styles.chevron} importantForAccessibility="no" accessibilityElementsHidden>
+              ›
+            </Text>
           </Pressable>
         )}
         <Text style={styles.version}>{t("settings.version", { version: snapshot!.appVersion })}</Text>
@@ -274,8 +286,8 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: theme.background },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: spacing.lg, paddingBottom: spacing.sm },
   title: { fontSize: 28, fontWeight: "800", color: theme.text },
-  close: { paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
-  closeText: { color: theme.primary, fontWeight: "700", fontSize: 17 },
+  close: { minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end", paddingHorizontal: spacing.sm },
+  closeText: { color: theme.action, fontWeight: "700", fontSize: 17 },
   content: { padding: spacing.lg, paddingTop: 0, paddingBottom: spacing.xl * 2 },
   section: { ...typography.section, color: theme.textSecondary, marginTop: spacing.lg, marginBottom: spacing.sm },
   hint: { color: theme.textSecondary, marginTop: spacing.md, fontSize: 13 },
@@ -284,11 +296,11 @@ const styles = StyleSheet.create({
   divider: { height: 1, backgroundColor: theme.border, marginVertical: spacing.md },
   switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.md },
   flex: { flex: 1 },
-  link: { alignItems: "center", marginTop: spacing.sm },
-  linkText: { color: theme.primary, fontWeight: "700" },
+  link: { minHeight: 44, alignItems: "center", justifyContent: "center", marginTop: spacing.xs },
+  linkText: { color: theme.action, fontWeight: "700", textAlign: "center" },
   denied: { marginTop: spacing.md, padding: spacing.md, backgroundColor: "#FEF3C7", borderRadius: radius.md },
   deniedText: { color: "#92400E", marginBottom: spacing.xs },
-  version: { color: theme.muted, fontSize: 13 },
+  version: { color: theme.mutedText, fontSize: 13 },
   supportRow: {
     flexDirection: "row",
     alignItems: "center",

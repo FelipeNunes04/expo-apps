@@ -13,7 +13,7 @@ import { SupportScreen } from "./src/screens/SupportScreen";
 import { theme } from "./src/ui";
 import { useScreenView } from "./src/analytics/useScreenView";
 import { openRoute, parseRoute, subscribeRoutes } from "./src/navigation/routes";
-import { region } from "./src/i18n";
+import { region, t } from "./src/i18n";
 import { supportChannel } from "./src/support/tips";
 
 type Sheet = "settings" | "challenge" | "support" | null;
@@ -21,6 +21,8 @@ type Sheet = "settings" | "challenge" | "support" | null;
 function Root() {
   const { snapshot, supported, celebration, dismissCelebration, showNotificationPrompt } = useHydration();
   const [sheet, setSheet] = useState<Sheet>(null);
+  // Support opened from Settings returns there; opened from a deep link it just closes.
+  const [supportFromSettings, setSupportFromSettings] = useState(false);
 
   // Deep links (watertracker://home|challenge|settings from widget, In-App Event) and push
   // payloads (data.screen) both go through the route bus.
@@ -28,6 +30,7 @@ function Root() {
     const unsubscribe = subscribeRoutes((route) => {
       // Support has no screen where neither channel exists (Android outside Brazil).
       if (route === "support" && !supportChannel(Platform.OS, region)) return;
+      setSupportFromSettings(false);
       setSheet(route === "home" ? null : route);
     });
     const fromUrl = (url: string | null | undefined) => {
@@ -50,10 +53,14 @@ function Root() {
     !ready ? null : celebration ? "goal_celebration" : (sheet ?? (notificationPromptVisible ? "notification_prompt" : "home")),
   );
 
+  // Android back from Support returns to Settings, like its Close button. On iOS this also fires
+  // after the swipe-down dismissal, which must close the sheet.
+  const closeSheet = () => setSheet(Platform.OS === "android" && sheet === "support" && supportFromSettings ? "settings" : null);
+
   if (!supported) {
     return (
       <View style={styles.center}>
-        <Text>This platform is not supported yet.</Text>
+        <Text>{t("common.unsupportedPlatform")}</Text>
       </View>
     );
   }
@@ -69,9 +76,12 @@ function Root() {
   return (
     <>
       <HomeScreen onOpenSettings={() => setSheet("settings")} onOpenChallenge={() => setSheet("challenge")} />
-      <Modal visible={sheet !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setSheet(null)}>
-        {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} onOpenSupport={() => setSheet("support")} />}
-        {sheet === "support" && <SupportScreen onClose={() => setSheet("settings")} />}
+      <Modal visible={sheet !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeSheet}>
+        {sheet === "settings" && <SettingsScreen onClose={() => setSheet(null)} onOpenSupport={() => {
+              setSupportFromSettings(true);
+              setSheet("support");
+            }} />}
+        {sheet === "support" && <SupportScreen onClose={() => setSheet(supportFromSettings ? "settings" : null)} />}
         {sheet === "challenge" && <ChallengeScreen onClose={() => setSheet(null)} />}
       </Modal>
       <CelebrationOverlay result={celebration} onClose={dismissCelebration} />

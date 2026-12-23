@@ -34,7 +34,7 @@ export function SupportScreen({ onClose }: Props) {
         <Text style={styles.title} accessibilityRole="header">
           {t("support.title")}
         </Text>
-        <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button">
+        <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button" style={styles.closeButton}>
           <Text style={styles.close}>{t("common.close")}</Text>
         </Pressable>
       </View>
@@ -199,7 +199,8 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: theme.background },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: spacing.lg, paddingBottom: spacing.sm },
   title: { fontSize: 28, fontWeight: "800", color: theme.text, flex: 1 },
-  close: { color: theme.primary, fontWeight: "700", fontSize: 17 },
+  closeButton: { minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "flex-end" },
+  close: { color: theme.action, fontWeight: "700", fontSize: 17 },
   content: { padding: spacing.lg, paddingTop: 0, paddingBottom: spacing.xl * 2 },
   body: { ...typography.body, fontSize: 16, lineHeight: 23, color: theme.text, marginBottom: spacing.lg },
   center: { alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md },
@@ -217,16 +218,16 @@ const styles = StyleSheet.create({
   },
   tipSpaced: { marginTop: spacing.sm },
   tipName: { color: theme.text, fontSize: 16, fontWeight: "700", flexShrink: 1 },
-  tipPrice: { color: theme.primary, fontSize: 16, fontWeight: "800" },
+  tipPrice: { color: theme.action, fontSize: 16, fontWeight: "800" },
   pressed: { opacity: 0.7 },
   dimmed: { opacity: 0.5 },
   notice: { color: theme.textSecondary, fontSize: 14, lineHeight: 20, marginTop: spacing.md },
   error: { color: "#B91C1C" },
   footer: { color: theme.textSecondary, fontSize: 13, lineHeight: 19, marginTop: spacing.lg },
-  link: { color: theme.primary, fontWeight: "700" },
+  link: { color: theme.action, fontWeight: "700" },
   pix: { minHeight: 56 },
   pixKey: { color: theme.text, fontSize: 17, fontWeight: "700", marginTop: spacing.xs },
-  pixHint: { color: theme.primary, fontSize: 14, fontWeight: "700", marginTop: spacing.xs },
+  pixHint: { color: theme.action, fontSize: 14, fontWeight: "700", marginTop: spacing.xs },
   thanks: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.xl },
   thanksEmoji: { fontSize: 64 },
   thanksTitle: { fontSize: 26, fontWeight: "800", color: theme.text, marginTop: spacing.md, textAlign: "center" },

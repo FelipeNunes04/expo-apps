@@ -7,7 +7,10 @@
     "close": "Cerrar",
     "done": "Listo",
     "notNow": "Ahora no",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "decrease": "Disminuir {{label}}",
+    "increase": "Aumentar {{label}}",
+    "unsupportedPlatform": "Esta plataforma todavía no es compatible."
   },
   "onboarding": {
     "step": "Paso {{n}} de {{total}}",
@@ -20,7 +23,7 @@
     },
     "schedule": {
       "title": "¿Cómo es tu rutina?",
-      "subtitle": "Los recordatorios solo aparecen mientras estás despierto.",
+      "subtitle": "Los recordatorios solo aparecen entre la hora en que te despiertas y la hora en que te duermes.",
       "existingTitle": "Nuevo: recordatorios a la hora correcta",
       "existingSubtitle": "Tu meta y tus registros siguen aquí. Dinos a qué hora te despiertas y te duermes para recibir recordatorios solo en ese horario.",
       "wake": "Me despierto a las",
@@ -62,11 +65,13 @@
     },
     "notificationsOffTitle": "Recordatorios desactivados",
     "notificationsOffBody": "Activa las notificaciones en Ajustes para recibir recordatorios.",
-    "openSettings": "Abrir Ajustes"
+    "openSettings": "Abrir Ajustes",
+    "notificationsOffBodyAndroid": "Activa las notificaciones en los Ajustes del dispositivo para recibir recordatorios.",
+    "openSettingsAndroid": "Abrir Ajustes"
   },
   "notificationPrompt": {
-    "title": "¿Quieres que te recuerde tomar agua durante el día?",
-    "body": "Te enviaré un recordatorio suave cada {{interval}}, solo entre las {{wake}} y las {{sleep}}. Cuando cumplas tu meta, paro por hoy.",
+    "title": "¿Quieres recordatorios para tomar agua durante el día?",
+    "body": "Te enviaremos un recordatorio suave cada {{interval}}, solo entre las {{wake}} y las {{sleep}}. Cuando cumplas tu meta, dejamos de avisarte por hoy.",
     "bullet1": "Registra desde la notificación con “Tomé un vaso”",
     "bullet2": "Sin spam: nada mientras duermes",
     "allow": "Sí, recuérdame",
@@ -86,12 +91,18 @@
     "join": "Empezar el desafío hoy",
     "restart": "Reiniciar desafío",
     "progress": "{{done}} de 30 días",
-    "failed": "Un día quedó sin la meta. Reinicia cuando quieras, tu mejor racha sigue guardada.",
+    "failed": "El desafío se detuvo porque un día quedó por debajo de la meta. Reinícialo cuando quieras: tu mejor racha sigue guardada.",
     "finished": "¡Completaste el desafío de 30 días! 🏆",
     "achievements": "Logros",
     "achievement": "{{days}} días",
     "locked": "Bloqueado",
-    "unlocked": "Conseguido"
+    "unlocked": "Conseguido",
+    "day": {
+      "done": "Día {{n}}: meta cumplida",
+      "missed": "Día {{n}}: meta no cumplida",
+      "today": "Día {{n}}: hoy",
+      "future": "Día {{n}}: próximo"
+    }
   },
   "settings": {
     "title": "Configuración",
@@ -122,7 +133,8 @@
     "analyticsHint": "Los datos de uso anónimos (como pantallas y funciones usadas) y los informes de fallos nos ayudan a mejorar la app. Nunca enviamos tu peso exacto ni datos personales.",
     "unit": "Unidad",
     "unitMl": "Mililitros (ml)",
-    "unitOz": "Onzas (oz)"
+    "unitOz": "Onzas (oz)",
+    "enableInSettingsAndroid": "Activar en Ajustes"
   },
   "duration": {
     "minutes": "{{n}} min",
@@ -137,7 +149,7 @@
       "Tu cuerpo te lo agradece 💙",
       "Pausa para el agua",
       "¿Nos hidratamos? 🚰",
-      "Recordatorio amigo 💧",
+      "Recordatorio amistoso 💧",
       "Agua: la mejor pausa del día",
       "Vaso lleno, mente clara"
     ],
@@ -146,7 +158,7 @@
       "¿Qué tal un vaso de agua? Toca “Tomé un vaso” para registrarlo.",
       "Tomar agua te ayuda a concentrarte y tener energía.",
       "Pequeños tragos durante el día hacen la diferencia.",
-      "Tu racha te está esperando. 🔥",
+      "Cada vaso cuenta para tu día. 💧",
       "Hidratación al día, energía al día.",
       "¿Ya tomaste agua en las últimas horas?",
       "Un vaso más y estás más cerca de tu meta."
@@ -164,7 +176,7 @@
     "title": "Apple Health",
     "toggle": "Guardar en Apple Health",
     "hint": "Cada vaso que registras aquí también aparece en la app Salud, en Nutrición › Agua.",
-    "denied": "Se negó el acceso. Actívalo en Ajustes › Salud › Acceso a datos y dispositivos › Beber Agua.",
+    "denied": "Se negó el acceso. Abre la app Salud, toca tu perfil › Apps › Beber Agua y permite registrar Agua.",
     "unavailable": "Apple Health no está disponible en este dispositivo.",
     "suggestionTitle": "¿Conectar con Apple Health?",
     "suggestionBody": "Guarda automáticamente cada vaso en la app Salud. Puedes desactivarlo cuando quieras.",
@@ -181,13 +193,13 @@
   "platform": {
     "appName": "Beber Agua",
     "healthUpdateUsage": "Beber Agua guarda cada vaso que registras en la app Salud (Agua), junto con tus otros datos de salud.",
-    "healthShareUsage": "Beber Agua solo escribe agua en la app Salud. No lee tus datos de salud.",
+    "healthShareUsage": "Beber Agua no lee tus datos de salud. Solo registra el agua que anotas, para que la veas toda en la app Salud.",
     "widgetName": "Beber Agua",
     "widgetDescription": "Tu progreso del día y un toque para registrar un vaso.",
     "intentLogCupTitle": "Registrar un vaso",
     "intentLogTitle": "Registrar un vaso de agua",
     "intentLogDescription": "Agrega tu vaso habitual (o la cantidad que digas) al agua de hoy.",
-    "intentLogAmount": "Cantidad (ml)",
+    "intentLogAmount": "Cantidad",
     "intentLogShortTitle": "Registrar un vaso de agua",
     "intentTodayTitle": "Cuánta agua tomé hoy",
     "intentTodayDescription": "Dice cuánta agua tomaste hoy y cuánto falta para tu meta.",
